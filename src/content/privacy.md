@@ -1,9 +1,9 @@
 # Politique de confidentialité — Foulée
 
-_Dernière mise à jour : 29 octobre 2026_
+_Dernière mise à jour : 1er décembre 2026_
 
 Foulée est une application **locale**. Elle t'aide à entretenir une série de
-sorties — marche ou course — à partir de tes données d'activité. **Aucune
+sorties, quel que soit le sport, à partir de tes données d'activité. **Aucune
 donnée n'est envoyée vers un serveur qui nous appartiendrait, et il n'y a aucun
 compte à créer.** Tout reste sur tes appareils : ton iPhone, ton Apple Watch, et ta
 montre Garmin si tu y installes l'app Connect IQ de Foulée. Seuls tes réglages
@@ -58,9 +58,11 @@ l'occasion.
 
 **Pendant une séance que tu lances sur la montre** — la montre enregistre
 elle-même l'activité, avec son propre enregistreur, comme ses apps de sport :
-durée, distance, **position GPS** et **fréquence cardiaque**. Le GPS et le
-capteur cardiaque ne sont allumés que de « Démarrer » à « Enregistrer » ou
-« Supprimer ». Une séance enregistrée part dans **Garmin Connect** comme
+le sport choisi, durée, distance, **position GPS** et **fréquence cardiaque**.
+Le capteur cardiaque n'est allumé que de « Démarrer » à « Enregistrer » ou
+« Supprimer », et le GPS seulement pour un sport en extérieur (marche, course,
+randonnée, trail). La montre note aussi le sport de Foulée dans le fichier de
+l'activité, pour Garmin Connect. Une séance enregistrée part dans **Garmin Connect** comme
 n'importe quelle activité de ta montre, et Garmin Connect l'écrit dans Santé ;
 une séance supprimée ne laisse aucune trace. L'app Foulée de la montre ne garde
 de la position que le tracé de la séance, allégé, pour ton iPhone (ci-dessous) :
@@ -68,7 +70,7 @@ il ne reste sur la montre que le temps que l'iPhone le reçoive.
 
 **Pendant la séance**, quand ton iPhone est à portée, elle lui envoie aussi
 toutes les dix secondes, ainsi qu'à la pause, à la reprise et à la fin, où en
-est la séance : marche ou course, heure du relevé, durée, distance, pas,
+est la séance : le sport, heure du relevé, durée, distance, pas,
 **fréquence cardiaque du moment**, en pause ou non, terminée ou non. L'iPhone
 l'affiche sur son écran de séance en cours et ne la garde pas une fois la
 séance finie. Seul l'état « terminée » attend que l'iPhone l'ait reçu, pour
@@ -85,8 +87,8 @@ vers ton iPhone par Bluetooth**, au plus une fois toutes les cinq minutes, et
 téléphone n'est pas à portée, la montre n'envoie rien et attend simplement le
 prochain passage.
 
-**À la fin d'une séance enregistrée**, elle envoie aussi son résumé : marche ou
-course, heure de début et de fin, durée, distance, montée et descente, pas et **le tracé de la
+**À la fin d'une séance enregistrée**, elle envoie aussi son résumé : le
+sport, heure de début et de fin, durée, distance, montée et descente, pas et **le tracé de la
 séance**, réduit à 64 points au plus. Il sert à l'iPhone à afficher la sortie
 et sa carte en attendant que Garmin Connect l'écrive dans Santé, qui la reçoit
 sans tracé. Le résumé attend sur la montre que l'iPhone l'ait reçu (avec les
@@ -212,7 +214,7 @@ compte iCloud les reçoivent.
 **Ce qui passe par iCloud** :
 
 - tes **réglages** : jours actifs, créneau de sortie, objectifs de pas et de
-  minutes, marche ou course, thème, notifications (rappels, bilan, séance) et
+  minutes, sports favoris, thème, notifications (rappels, bilan, séance) et
   hydratation (activée ou non, objectif, taille d'un verre, rappels et leur
   créneau) ;
 - tes **fusions de sorties** : les identifiants des séances de Santé qui n'en
