@@ -1,9 +1,9 @@
 # Privacy Policy — Foulée
 
-_Last updated: October 29, 2026_
+_Last updated: December 1, 2026_
 
-Foulée is a **local** app. It helps you keep up a streak of outings — walks or
-runs — from your activity data. **No data is sent to any server of ours, and
+Foulée is a **local** app. It helps you keep up a streak of outings, whatever the
+sport, from your activity data. **No data is sent to any server of ours, and
 there is no account to create.** Everything stays on your devices: your iPhone,
 your Apple Watch, and your Garmin watch if you install Foulée's Connect IQ app
 on it. Only your settings and your outing merges also go through **your
@@ -50,9 +50,11 @@ vigorous active minutes and your calories. Outside a session, no GPS, no heart
 rate, no sensor switched on for the occasion.
 
 **During a session you start on the watch** — the watch records the activity
-itself, with its own recorder, like its sports apps: duration, distance, **GPS
-position** and **heart rate**. GPS and the heart rate sensor are only on from
-"Start" to "Save" or "Discard". A saved session goes to **Garmin Connect** like
+itself, with its own recorder, like its sports apps: the sport you chose,
+duration, distance, **GPS position** and **heart rate**. The heart rate sensor
+is only on from "Start" to "Save" or "Discard", and GPS only for an outdoor
+sport (walk, run, hike, trail). The watch also notes Foulée's sport in the
+activity's file, for Garmin Connect. A saved session goes to **Garmin Connect** like
 any other activity from your watch, and Garmin Connect writes it to Health; a
 discarded session leaves no trace. Of your position, Foulée's watch app keeps
 only the session's route, thinned out, for your iPhone (see below): it stays on
@@ -60,7 +62,7 @@ the watch only until the iPhone receives it.
 
 **During the session**, when your iPhone is in range, it also sends it, every
 ten seconds as well as on pause, resume and finish, where the session stands:
-walk or run, time of the reading, duration, distance, steps, **current heart
+the sport, time of the reading, duration, distance, steps, **current heart
 rate**, paused or not, finished or not. The iPhone shows it on its session
 screen and does not keep it once the session is over. Only the "finished" state
 waits until the iPhone has received it, so that its screen does not stay open.
@@ -74,7 +76,7 @@ your iPhone over Bluetooth**, at most once every five minutes, and **only if
 these values have changed** since the last send. When the phone is out of
 range, the watch sends nothing and simply waits for the next chance.
 
-**At the end of a saved session**, it also sends its summary: walk or run, start
+**At the end of a saved session**, it also sends its summary: the sport, start
 and end time, duration, distance, ascent and descent, steps and **the session's
 route**, reduced to 64 points at most. The iPhone uses it to show the outing and
 its map until Garmin Connect writes it to Health, which receives it without a
@@ -194,8 +196,8 @@ them.
 
 **What goes through iCloud**:
 
-- your **settings**: active days, outing window, step and minute goals, walk or
-  run, theme, notifications (reminders, summary, session) and hydration (on or
+- your **settings**: active days, outing window, step and minute goals, favourite
+  sports, theme, notifications (reminders, summary, session) and hydration (on or
   off, goal, glass size, reminders and their window);
 - your **outing merges**: the identifiers of the Health workouts that make up
   one, and the outing's start time, used to forget the merge once it is too
