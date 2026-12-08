@@ -1,6 +1,6 @@
 # Privacy Policy — Foulée
 
-_Last updated: December 1, 2026_
+_Last updated: December 8, 2026_
 
 Foulée is a **local** app. It helps you keep up a streak of outings, whatever the
 sport, from your activity data. **No data is sent to any server of ours, and
@@ -27,6 +27,14 @@ does not let an app delete data written by another.
 This health data **never leaves your device**: it is neither passed on to a
 third party nor stored anywhere other than Apple's Health app, which you fully
 control.
+
+### Scheduled challenges
+
+When you schedule a challenge from the Bilan, Foulée asks, the first time, for
+permission to schedule workouts. It then hands **WorkoutKit**, on your iPhone,
+the challenge's sport, duration and time, so that it shows up in your Apple
+Watch's Workout app. Nothing else is passed on, and nothing leaves your devices.
+You can delete an upcoming challenge from the Bilan.
 
 ## Garmin watches
 
@@ -115,7 +123,8 @@ your day's counters on the watch.
 ## Location
 
 With your permission ("while using the app"), Foulée uses your location for two
-things, and never anything else:
+things, and never anything else. It does not ask for it at install time, but
+when you first start an outing that traces a route:
 
 - showing the **weather** where you are, on the iPhone;
 - drawing your outing's **route** on a map, on the iPhone or on the Apple
@@ -172,6 +181,9 @@ are kept: they are saved with the session in Health, like its distance.
 Your settings (goal, activity, window, theme, reminders) are stored on your
 device, and follow your other iPhones through your iCloud (see "iCloud").
 
+Foulée only asks to send you notifications **after your first session**, never
+at install time.
+
 The **summary** of the last 7 days and of the month is worked out on your
 iPhone, from the Health data Foulée already reads. Its notification is
 scheduled locally: nothing is sent anywhere to produce it.
@@ -185,6 +197,12 @@ When you **merge two outings**, Foulée remembers on your iPhone which workouts
 make up one, and nothing else: Health is not changed. The merge follows your
 other iPhones through your iCloud (see "iCloud"). Splitting the outings erases
 that link, everywhere.
+
+The **strength sets** (exercise, reps, load) and the **interval steps** you
+note on the Apple Watch go from your watch to your iPhone, directly, when the
+session ends. Health cannot keep them: your iPhone keeps them for the
+session's detail, without sending them anywhere else, not even to iCloud.
+Deleting Foulée erases them.
 
 ## iCloud
 
