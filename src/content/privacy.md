@@ -1,6 +1,6 @@
 # Politique de confidentialité — Foulée
 
-_Dernière mise à jour : 1er décembre 2026_
+_Dernière mise à jour : 8 décembre 2026_
 
 Foulée est une application **locale**. Elle t'aide à entretenir une série de
 sorties, quel que soit le sport, à partir de tes données d'activité. **Aucune
@@ -13,7 +13,7 @@ suivre tes autres iPhone (voir « iCloud »).
 ## Données de santé (HealthKit)
 
 Avec ton autorisation, Foulée **lit** depuis l'app Santé : tes pas, ta distance
-(à pied, à vélo et à la nage), tes minutes d'exercice, tes calories actives, ta fréquence
+(à pied, à vélo, à la nage et sur les pistes), tes minutes d'exercice, tes calories actives, ta fréquence
 cardiaque, l'eau que tu as bue, tes séances et leur parcours. Pendant une sortie
 à vélo sur l'Apple Watch, elle enregistre aussi la vitesse, la cadence et la
 puissance qu'envoie un capteur Bluetooth, si tu en as un ; pendant une séance
@@ -32,6 +32,14 @@ de supprimer les données écrites par une autre.
 Ces données de santé **ne quittent jamais ton appareil** : elles ne sont ni
 transmises à un tiers, ni stockées ailleurs que dans l'app Santé d'Apple, que tu
 contrôles entièrement.
+
+### Défis planifiés
+
+Quand tu planifies un défi depuis le Bilan, Foulée demande, la première fois,
+l'autorisation de planifier des entraînements. Elle confie alors à **WorkoutKit**,
+sur ton iPhone, le sport, la durée et l'heure du défi, pour qu'il apparaisse dans
+l'app Exercice de ton Apple Watch. Rien d'autre n'est transmis, et rien ne
+quitte tes appareils. Tu peux supprimer un défi à venir depuis le Bilan.
 
 ## Montres Garmin
 
@@ -127,7 +135,8 @@ d'afficher tes compteurs du jour sur la montre.
 ## Localisation
 
 Avec ton autorisation (« lorsque l'app est active »), Foulée utilise ta
-position pour deux usages, et jamais en dehors :
+position pour deux usages, et jamais en dehors. Elle ne la demande pas à
+l'installation, mais au premier départ d'une sortie qui trace un parcours :
 
 - afficher la **météo** à ton endroit, sur l'iPhone ;
 - tracer le **parcours** de ta sortie sur une carte, sur l'iPhone ou sur
@@ -189,6 +198,9 @@ Tes réglages (objectif, activité, fenêtre, thème, rappels) sont enregistrés
 sur ton appareil, et suivent tes autres iPhone par ton iCloud (voir
 « iCloud »).
 
+Foulée ne demande à t'envoyer des notifications qu'**après ta première
+séance**, jamais à l'installation.
+
 Le **bilan** des 7 derniers jours et du mois est calculé sur ton iPhone, à partir des
 données Santé que Foulée lit déjà. Sa notification est programmée localement :
 rien n'est envoyé nulle part pour la produire.
@@ -202,6 +214,12 @@ Quand tu **fusionnes deux sorties**, Foulée retient sur ton iPhone quelles
 séances n'en font qu'une, et rien d'autre : Santé n'est pas modifié. La fusion
 suit tes autres iPhone par ton iCloud (voir « iCloud »). Séparer les sorties
 efface ce lien, partout.
+
+Les **séries de renfo** (exercice, répétitions, charge) et les **étapes de tes
+intervalles** que tu notes sur l'Apple Watch passent de ta montre à ton iPhone,
+directement, à la fin de la séance. Santé ne sait pas les garder : ton iPhone
+les conserve pour le détail de la séance, sans les envoyer ailleurs, ni même
+dans iCloud. Supprimer Foulée les efface.
 
 ## iCloud
 
