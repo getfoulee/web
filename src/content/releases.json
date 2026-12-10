@@ -1,5 +1,81 @@
 [
   {
+    "version": "1.62.1",
+    "date": "2026-12-10",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Ta montre ne reste plus bloquée à l'arrêt.",
+          "text": "Après « Arrêter », l'écran « Enregistrement… » pouvait ne jamais se fermer. Si Santé ou ton iPhone ne répondent pas, ta montre passe désormais au résumé en moins de deux minutes, avec « Réessayer » et « Terminer »."
+        }
+      ],
+      "en": [
+        {
+          "title": "Your watch no longer gets stuck when you stop.",
+          "text": "After « Arrêter », the \"Saving…\" screen could stay up for good. If Health or your iPhone doesn't answer, your watch now moves on to the summary within two minutes, with « Réessayer » and « Terminer »."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.62.0",
+    "date": "2026-12-09",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Chaque sport, ses chiffres.",
+          "text": "Le détail d'une séance montre ce qui compte pour son sport : vitesse et vitesse max à vélo, allure aux 100 m en natation, descentes au ski. Tes séances de renfo et de fractionné s'ouvrent sur leurs séries, et le Bilan, les notifications et les cartes de partage parlent ton sport."
+        },
+        {
+          "title": "Renfo libre, à ta façon.",
+          "text": "Sur ta montre, choisis ton premier exercice, ses répétitions et sa charge avant de commencer, ou pars en « Exercice libre » et nomme-le plus tard."
+        },
+        {
+          "title": "Une app plus fluide.",
+          "text": "Aujourd'hui s'affiche tout de suite, le Bilan garde ses données d'une ouverture à l'autre, les chiffres s'animent et tu tires pour rafraîchir. Choisir un sport lance la séance directement, et ta montre démarre sans attendre ton iPhone."
+        },
+        {
+          "title": "Un nouvel accueil.",
+          "text": "La découverte de l'app parle de tous tes sports, te demande tes jours et ton objectif, présente ta montre et Garmin, et chaque autorisation n'est demandée qu'au moment où elle sert."
+        },
+        {
+          "title": "Le créneau devient facultatif.",
+          "text": "Sans créneau, Aujourd'hui et la météo restent là, et le rappel arrive en soirée."
+        },
+        {
+          "title": "En français partout.",
+          "text": "Les demandes d'autorisation de ta montre et de ton iPhone sont désormais en français, et l'accueil de la montre reste lisible."
+        }
+      ],
+      "en": [
+        {
+          "title": "Every sport, its own figures.",
+          "text": "A session's detail shows what matters for its sport: speed and top speed on a ride, pace per 100 m in the pool, runs on the slopes. Strength and interval sessions open on their sets, and the Recap, the notifications and the share cards speak your sport."
+        },
+        {
+          "title": "Free strength, your way.",
+          "text": "On your watch, pick your first exercise, its reps and load before you start, or go for \"Free exercise\" and name it later."
+        },
+        {
+          "title": "A smoother app.",
+          "text": "Today shows at once, the Recap keeps its data between openings, figures animate and you pull to refresh. Picking a sport starts the session straight away, and your watch starts without waiting for your iPhone."
+        },
+        {
+          "title": "A new welcome.",
+          "text": "The introduction covers all your sports, asks for your days and your goal, presents your watch and Garmin, and each permission is asked only when it is needed."
+        },
+        {
+          "title": "The time slot is optional.",
+          "text": "Without one, Today and the weather stay, and the reminder comes in the evening."
+        },
+        {
+          "title": "French everywhere.",
+          "text": "The permission prompts on your watch and your iPhone are now in French, and the watch welcome stays readable."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.61.0",
     "date": "2026-12-08",
     "highlights": {
