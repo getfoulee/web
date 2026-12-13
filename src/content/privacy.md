@@ -160,8 +160,12 @@ Le parcours d'une sortie faite avec l'**Apple Watch** est enregistré **dans
 l'app Santé**, avec la séance, comme le fait l'app Forme d'Apple : c'est ce qui
 permet de le revoir sur une carte dans Foulée, dans Forme ou dans toute app à
 laquelle tu donnes accès à Santé. Il reste sur tes appareils, dans Santé, que
-tu contrôles entièrement, et n'est envoyé à personne. Le parcours tracé par
-l'iPhone, lui, n'est pas conservé après la sortie.
+tu contrôles entièrement, et n'est envoyé à personne. Pendant la sortie, la
+montre en garde aussi une copie dans un fichier de l'app, sur la montre
+seulement, pour retrouver le parcours si l'app s'arrête en cours de route :
+ce fichier est effacé quand tu quittes le résumé de la sortie ou que tu en
+démarres une autre. Le parcours tracé par l'iPhone, lui, n'est pas conservé
+après la sortie.
 
 ## Mouvement et forme
 
@@ -220,6 +224,10 @@ intervalles** que tu notes sur l'Apple Watch passent de ta montre à ton iPhone,
 directement, à la fin de la séance. Santé ne sait pas les garder : ton iPhone
 les conserve pour le détail de la séance, sans les envoyer ailleurs, ni même
 dans iCloud. Supprimer Foulée les efface.
+
+Tes **salles** (leur nom et le poids à vide de leurs machines) et tes
+**routines** restent sur ton iPhone et passent directement à ta montre, sans
+iCloud ni serveur. Supprimer Foulée les efface.
 
 ## iCloud
 

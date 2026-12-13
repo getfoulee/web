@@ -1,5 +1,63 @@
 [
   {
+    "version": "1.63.0",
+    "date": "2026-12-11",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Une séance de renfo qui suit ton rythme.",
+          "text": "Sur ta montre, choisis ta machine, puis ton objectif : répétitions et charge, préremplies avec ta dernière fois. Chaque série attend « Commencer la série » : plus rien ne démarre pendant que tu rejoins la machine."
+        },
+        {
+          "title": "Repos ou autre exercice.",
+          "text": "Après une série, prends ton repos ou passe directement à une autre machine, idéal pour alterner pecs et dos. Pendant le repos, corrige ce que tu as fait et prépare la série suivante."
+        },
+        {
+          "title": "Tes salles et leurs disques.",
+          "text": "Dans Réglages › Salles, note le poids à vide du plateau de la presse ou de la barre guidée : ta montre te fait entrer les disques ajoutés et enregistre le total."
+        },
+        {
+          "title": "Un chrono par moment.",
+          "text": "Le chrono de la série part de 0:00 quand tu la lances, le repos se compte à rebours, et la durée de la séance reste discrète en haut."
+        },
+        {
+          "title": "Le détail de tes séries, toujours.",
+          "text": "Tes séries sont aussi gardées dans Santé : ton iPhone les retrouve même si la montre n'a pas pu les lui envoyer. Le récap de la montre liste chaque exercice."
+        },
+        {
+          "title": "De nouvelles machines.",
+          "text": "Leg curl allongé et assis, machine à squat, squat à la barre guidée et butterfly rejoignent le catalogue."
+        }
+      ],
+      "en": [
+        {
+          "title": "A strength session at your pace.",
+          "text": "On your watch, pick your machine, then your objective: reps and load, filled in with last time's. Each set waits for \"Start set\": nothing runs while you walk to the machine."
+        },
+        {
+          "title": "Rest or another exercise.",
+          "text": "After a set, take your rest or move straight to another machine, ideal to alternate chest and back. During the rest, correct what you did and plan the next set."
+        },
+        {
+          "title": "Your gyms and their plates.",
+          "text": "In Settings › Gyms, note what the leg press sled or the Smith bar weighs empty: your watch asks for the plates added and records the total."
+        },
+        {
+          "title": "One clock per moment.",
+          "text": "The set's clock starts at 0:00 when you start it, the rest counts down, and the session's time stays discreet at the top."
+        },
+        {
+          "title": "Your sets, always.",
+          "text": "Your sets are kept in Health too: your iPhone finds them even when the watch could not send them. The watch's summary lists each exercise."
+        },
+        {
+          "title": "New machines.",
+          "text": "Lying and seated leg curl, hack squat, Smith machine squat and pec deck join the catalogue."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.62.1",
     "date": "2026-12-10",
     "highlights": {
