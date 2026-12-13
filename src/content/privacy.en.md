@@ -1,6 +1,6 @@
 # Privacy Policy — Foulée
 
-_Last updated: December 8, 2026_
+_Last updated: December 13, 2026_
 
 Foulée is a **local** app. It helps you keep up a streak of outings, whatever the
 sport, from your activity data. **No data is sent to any server of ours, and
@@ -13,8 +13,10 @@ iCloud**, at Apple, to follow your other iPhones (see "iCloud").
 
 With your permission, Foulée **reads** from the Health app: your steps, your
 distance, your exercise minutes, your active calories, your heart rate, the
-water you drank, your workouts and their routes. This data is used only to show
-your statistics and your outings in the app, and to work out your streak. The
+water you drank, your weight, your workouts and their routes. This data is used
+only to show your statistics and your outings in the app, and to work out your
+streak. Your weight is used only to estimate the calories of a session started
+on the iPhone; without it, the estimate assumes 70 kg. The
 Hydration screen also shows each of the day's glasses with the name of the app
 that logged it in Health.
 
@@ -146,7 +148,10 @@ The route of an outing made with the **Apple Watch** is saved **in the Health
 app**, with the workout, as Apple's Fitness app does: that is what lets you see
 it again on a map in Foulée, in Fitness or in any app you give access to Health.
 It stays on your devices, in Health, which you fully control, and is sent to no
-one. The route traced by the iPhone, for its part, is not kept after the outing.
+one. During the outing, the watch also keeps a copy in a file of the app, on the
+watch only, to recover the route if the app stops along the way: this file is
+erased when you leave the outing's summary or start another one. The route
+traced by the iPhone, for its part, is not kept after the outing.
 
 ## Motion and fitness
 
@@ -203,6 +208,10 @@ note on the Apple Watch go from your watch to your iPhone, directly, when the
 session ends. Health cannot keep them: your iPhone keeps them for the
 session's detail, without sending them anywhere else, not even to iCloud.
 Deleting Foulée erases them.
+
+Your **gyms** (their name and what their machines weigh empty) and your
+**routines** stay on your iPhone and go straight to your watch, with no
+iCloud and no server. Deleting Foulée erases them.
 
 ## iCloud
 
