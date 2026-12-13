@@ -1,5 +1,63 @@
 [
   {
+    "version": "1.64.0",
+    "date": "2026-12-13",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Choisis, puis lance.",
+          "text": "Sur l'iPhone, « Quel sport ? » sélectionne le sport sans lancer la séance, et ta montre propose aussitôt le même : tu démarres ensuite sur l'un ou l'autre, quand tu es prêt. Les autorisations sont demandées avant le chrono, jamais pendant."
+        },
+        {
+          "title": "Les chiffres de ton sport.",
+          "text": "La fin de séance sur l'iPhone montre les chiffres du sport pratiqué. Sur la montre, le résumé ajoute les calories, la fréquence cardiaque moyenne et, en course, l'allure moyenne."
+        },
+        {
+          "title": "Une montre qui parle de ton sport.",
+          "text": "Une tuile d'allure pour la course ; l'alerte au kilomètre et le plan du parcours seulement quand ils servent ; une séance en salle ou en piscine s'appelle une séance, plus une sortie."
+        },
+        {
+          "title": "Des calories à ton poids.",
+          "text": "Avec ton accord, Foulée lit ton poids dans Santé pour estimer les calories d'une séance lancée sur l'iPhone."
+        },
+        {
+          "title": "Des séances plus solides.",
+          "text": "Après un plantage de l'app, ta montre retrouve le parcours et les séries de la séance en cours. Un double appui sur « Arrêter », ou un arrêt pendant un changement de sport, n'enregistre plus deux séances, et la fin du repos vibre quelle que soit la page affichée."
+        },
+        {
+          "title": "Des mots justes.",
+          "text": "La distance de l'accueil s'appelle « À pied », « Semaine » et « Mois » commencent le lundi et le 1er sur tous les écrans, et l'accueil te dit quand tes pas sont atteints mais pas encore tes minutes."
+        }
+      ],
+      "en": [
+        {
+          "title": "Pick, then start.",
+          "text": "On the iPhone, \"Which sport?\" selects the sport without starting the session, and your watch offers the same one at once: you then start on either, when you are ready. Permissions are asked before the clock, never during."
+        },
+        {
+          "title": "Your sport's figures.",
+          "text": "The end of a session on the iPhone shows the figures of the sport you did. On the watch, the summary adds calories, average heart rate and, for a run, average pace."
+        },
+        {
+          "title": "A watch that speaks your sport.",
+          "text": "A pace tile for running; the kilometre alert and the route map only when they help; a gym or pool session is called a session, no longer an outing."
+        },
+        {
+          "title": "Calories for your weight.",
+          "text": "With your permission, Foulée reads your weight in Health to estimate the calories of a session started on the iPhone."
+        },
+        {
+          "title": "Sturdier sessions.",
+          "text": "After an app crash, your watch finds the route and sets of the session under way. A double tap on \"Stop\", or a stop during a change of sport, no longer saves two sessions, and the end of a rest buzzes whatever page is shown."
+        },
+        {
+          "title": "The right words.",
+          "text": "The home's distance is called \"On foot\", \"Week\" and \"Month\" start on Monday and on the 1st on every screen, and the home tells you when your steps are in but your minutes are not yet."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.63.0",
     "date": "2026-12-11",
     "highlights": {
