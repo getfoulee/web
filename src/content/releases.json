@@ -1,5 +1,171 @@
 [
   {
+    "version": "1.67.0",
+    "date": "2026-12-14",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Passe de la marche à la course sans perdre ta sortie.",
+          "text": "Quand ta montre détecte que tu changes de sport, la sortie continue : elle ne s'arrête plus sur « Sortie non enregistrée dans Santé »."
+        },
+        {
+          "title": "Tes zones cardiaques.",
+          "text": "Avec iOS 27, le détail d'une séance montre le temps passé dans chaque zone. Avec watchOS 27, ta montre et ton iPhone affichent la zone en cours à côté du pouls (« bpm · Z2 »)."
+        },
+        {
+          "title": "Historique Santé limité.",
+          "text": "Si tu n'as ouvert à Foulée qu'une partie de ton historique, la série le dit : « 30+ » sur l'accueil, les widgets et la montre, « au moins 30 jours » dans le Bilan."
+        },
+        {
+          "title": "Annule un verre d'eau.",
+          "text": "Un verre enregistré par erreur avec « J'ai bu un verre » se retire avec « Annuler »."
+        },
+        {
+          "title": "Ta séance dans la Smart Stack.",
+          "text": "La Live Activity de séance s'affiche dans la Smart Stack de ta montre, et reste lisible avec un iPhone en paysage."
+        },
+        {
+          "title": "Entends tes pauses et tes intervalles.",
+          "text": "Ta montre annonce la pause, la reprise et chaque étape d'un fractionné."
+        }
+      ],
+      "en": [
+        {
+          "title": "Go from walking to running without losing your outing.",
+          "text": "When your watch detects that you change sport, the outing goes on: it no longer stops on \"Workout not saved in Health\"."
+        },
+        {
+          "title": "Your heart-rate zones.",
+          "text": "With iOS 27, a session's detail shows the time spent in each zone. With watchOS 27, your watch and your iPhone show the current zone beside the heart rate (\"bpm · Z2\")."
+        },
+        {
+          "title": "Limited Health history.",
+          "text": "If you shared only part of your history with Foulée, the streak says so: \"30+\" on the home, the widgets and the watch, \"at least 30 days\" in the Bilan."
+        },
+        {
+          "title": "Undo a glass of water.",
+          "text": "A glass logged by mistake with \"I had a glass\" comes back out with \"Undo\"."
+        },
+        {
+          "title": "Your session in the Smart Stack.",
+          "text": "The session Live Activity shows in your watch's Smart Stack, and stays readable with an iPhone in landscape."
+        },
+        {
+          "title": "Hear your pauses and intervals.",
+          "text": "Your watch announces the pause, the resume and each step of an interval session."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.66.0",
+    "date": "2026-12-14",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Une séance lancée par erreur ne compte plus.",
+          "text": "Sur la montre, « Annuler la séance » l'arrête sans rien enregistrer dans Santé."
+        },
+        {
+          "title": "Supprime une séance.",
+          "text": "Dans le détail d'une séance que Foulée a enregistrée, sur l'iPhone ou la montre, « Supprimer la séance » la retire de Santé."
+        },
+        {
+          "title": "Mets en pause depuis l'iPhone.",
+          "text": "Pendant une séance lancée sur ton Apple Watch, l'iPhone propose « Mettre en pause » et « Reprendre la séance »."
+        },
+        {
+          "title": "Démarre depuis le cadran.",
+          "text": "La complication « Démarrer » lance ton dernier sport d'un appui."
+        },
+        {
+          "title": "Partage une séance.",
+          "text": "« Partager », dans le détail d'une séance, crée une image carrée ou au format story : le sport, le jour, ses chiffres et la forme du parcours, sans carte."
+        },
+        {
+          "title": "Entends chaque kilomètre.",
+          "text": "Avec Réglages › Objectifs › « Annoncer chaque kilomètre », ta montre te dit ton temps au kilomètre dans tes écouteurs, en course et en marche."
+        }
+      ],
+      "en": [
+        {
+          "title": "A session started by mistake no longer counts.",
+          "text": "On the watch, \"Discard session\" stops it without saving anything to Health."
+        },
+        {
+          "title": "Delete a session.",
+          "text": "In the detail of a session Foulée recorded, on the iPhone or the watch, \"Delete session\" removes it from Health."
+        },
+        {
+          "title": "Pause from the iPhone.",
+          "text": "During a session started on your Apple Watch, the iPhone offers \"Pause\" and \"Resume session\"."
+        },
+        {
+          "title": "Start from the watch face.",
+          "text": "The \"Start\" complication starts your last sport in one tap."
+        },
+        {
+          "title": "Share a session.",
+          "text": "\"Share\", in a session's detail, makes a square or story picture: the sport, the day, its figures and the route's shape, with no map."
+        },
+        {
+          "title": "Hear each kilometre.",
+          "text": "With Settings › Goals › \"Announce each kilometre\", your watch tells you your time per kilometre in your earphones, when running or walking."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.65.0",
+    "date": "2026-12-13",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Le renfo en moins de gestes.",
+          "text": "Sur la montre, le bouton de la phase en cours (« Repos », « Série terminée », « Commencer la série ») reste en bas de l'écran. « Sans exercice » et tes exercices récents arrivent en tête de la liste."
+        },
+        {
+          "title": "Plus lisible en salle.",
+          "text": "Les boutons « − » et « + » sont assez grands pour un doigt ganté, et VoiceOver annonce l'exercice et la série : « Presse à cuisses, série 3 »."
+        },
+        {
+          "title": "Plus d'autonomie.",
+          "text": "Ta montre n'allume plus le podomètre ni le baromètre pour le renfo, le yoga ou la piscine. Pendant une séance lancée sur l'iPhone, elle ne réécrit plus ses réglages toutes les 3 secondes."
+        },
+        {
+          "title": "Un iPhone plus sobre.",
+          "text": "La météo est demandée une fois par demi-heure, l'accueil se rafraîchit une seule fois par vague de données Santé, et les widgets ne se rechargent que quand un chiffre change. Ils restent ainsi à jour jusqu'au soir."
+        },
+        {
+          "title": "Plus rapide.",
+          "text": "Le détail d'une séance commence à se remplir dès qu'il s'ouvre, et le Bilan ne relit plus tes séries à chaque ligne."
+        }
+      ],
+      "en": [
+        {
+          "title": "Strength in fewer taps.",
+          "text": "On the watch, the button for the current phase (\"Rest\", \"Set done\", \"Start set\") stays at the bottom of the screen. \"No exercise\" and your recent exercises come first in the list."
+        },
+        {
+          "title": "Easier to read at the gym.",
+          "text": "The \"−\" and \"+\" buttons are big enough for a gloved finger, and VoiceOver names the exercise and the set: \"Leg press, set 3\"."
+        },
+        {
+          "title": "Longer battery life.",
+          "text": "Your watch no longer turns on the pedometer or the barometer for strength, yoga or the pool. During a session started on the iPhone, it no longer rewrites its settings every 3 seconds."
+        },
+        {
+          "title": "A leaner iPhone.",
+          "text": "The weather is fetched once per half hour, the home refreshes once per wave of Health data, and the widgets reload only when a figure changes. That keeps them up to date until the evening."
+        },
+        {
+          "title": "Faster.",
+          "text": "A session's detail starts filling in as soon as it opens, and the Summary no longer rereads your sets for every row."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.64.0",
     "date": "2026-12-13",
     "highlights": {
