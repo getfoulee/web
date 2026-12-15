@@ -1,5 +1,55 @@
 [
   {
+    "version": "1.68.0",
+    "date": "2026-12-15",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Ton iPhone t'annonce tes kilomètres.",
+          "text": "Pendant une séance lancée sur ton iPhone, avec « Annoncer les kilomètres et les étapes », il dit chaque kilomètre et son temps, la pause et la reprise, même écran verrouillé. Seul l'appareil qui enregistre la séance parle : jamais ta montre et ton iPhone en même temps."
+        },
+        {
+          "title": "Ta musique remonte après chaque annonce.",
+          "text": "Sur ta montre, la musique baisse pendant que la voix annonce un kilomètre, une pause ou une étape, puis remonte seule dès la fin de la phrase. Elle ne reste plus baissée jusqu'à la fin de la séance."
+        },
+        {
+          "title": "Ton délai de rappel, aussi sur ta montre.",
+          "text": "« Rappelle-moi » sur le rappel d'hydratation de ta montre reporte du délai choisi sur ton iPhone, et plus de 15 minutes fixes."
+        },
+        {
+          "title": "Une seule séance par appui.",
+          "text": "Un second appui sur un bouton de départ, pendant que ta montre demande l'accès à Santé, ne lance plus une deuxième séance."
+        },
+        {
+          "title": "L'eau en sarcelle dans le widget.",
+          "text": "Le widget d'hydratation prend la couleur de l'eau dans l'app."
+        }
+      ],
+      "en": [
+        {
+          "title": "Your iPhone announces your kilometres.",
+          "text": "During a session started on your iPhone, with \"Announce kilometres and steps\" on, it says each kilometre and its time, the pause and the resume, even with the screen locked. Only the device recording the session speaks: never your watch and your iPhone at once."
+        },
+        {
+          "title": "Your music comes back up after each announcement.",
+          "text": "On your watch, the music lowers while the voice announces a kilometre, a pause or a step, then rises again as soon as the sentence ends. It no longer stays lowered until the end of the session."
+        },
+        {
+          "title": "Your reminder delay, on your watch too.",
+          "text": "\"Remind me\" on your watch's hydration reminder snoozes by the delay chosen on your iPhone, instead of a fixed 15 minutes."
+        },
+        {
+          "title": "One session per tap.",
+          "text": "A second tap on a start button, while your watch asks for Health access, no longer starts a second session."
+        },
+        {
+          "title": "Teal water in the widget.",
+          "text": "The hydration widget takes the water colour of the app."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.67.0",
     "date": "2026-12-14",
     "highlights": {
