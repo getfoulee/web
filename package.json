@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "assets": "node scripts/generate-assets.mjs",
-    "screenshots": "node scripts/fetch-screenshots.mjs",
+    "screenshots": "node scripts/import-screenshots.mjs",
     "check": "astro check",
     "test": "node scripts/check-site.mjs",
     "links": "node scripts/check-links.mjs",

@@ -9,7 +9,7 @@ import RouteMap from "./RouteMap.astro";
 import ShareCard from "./ShareCard.astro";
 import { site } from "../lib/site";
 import { mobileApplication } from "../lib/structured-data";
-import { screenshots } from "../lib/screenshots";
+import { screenshotFolder, screenshots } from "../lib/screenshots";
 import { latest } from "../lib/releases";
 import { sports } from "../lib/sports";
 import { sportPath } from "../lib/sport-paths";
@@ -17,8 +17,7 @@ import { localePath, locales, pageLocale } from "../lib/i18n";
 
 /* The home page in each language, served at / and /en. Headings keep their
    line breaks and highlights as HTML. The English page links to the French
-   pages that are not translated yet, and leaves out what only exists in
-   French: the App Store screenshots. The « New » banner shows the newest
+   pages that are not translated yet. The « New » banner shows the newest
    version with notes in the page's language. */
 const locale = pageLocale(Astro.currentLocale);
 const { anchors, description, appStore } = locales[locale];
@@ -124,7 +123,7 @@ const copy = {
     shots: {
       kicker: "Captures",
       title: "La vraie app,<br />écran par écran.",
-      text: "Les captures de la fiche App Store, telles que tu les verras avant d'installer.",
+      text: "Les écrans de Foulée, capturés dans l'app elle-même, avec les légendes de sa fiche App Store.",
       label: "Captures de l'app, à faire défiler",
     },
     privacy: {
@@ -239,7 +238,12 @@ const copy = {
         ],
       ],
     },
-    shots: undefined,
+    shots: {
+      kicker: "Screenshots",
+      title: "The real app,<br />screen by screen.",
+      text: "Foulée's screens, captured in the app itself, with the captions of its App Store listing.",
+      label: "App screenshots, scroll through them",
+    },
     privacy: {
       title: "Your data stays with you.",
       text: "Foulée reads your data in Apple Health, on your iPhone, and sends it nowhere.",
@@ -516,11 +520,11 @@ const privacyIcons = ["check", "server", "health"] as const;
             <p>{copy.shots.text}</p>
           </div>
           <ul class="shots" tabindex="0" aria-label={copy.shots.label} data-reveal style="--delay:0.1s">
-            {screenshots.map((shot) => (
+            {screenshots[locale].map((shot) => (
               <li>
                 <img
-                  src={`/captures/${shot.name}-300.webp`}
-                  srcset={`/captures/${shot.name}-300.webp 300w, /captures/${shot.name}-600.webp 600w`}
+                  src={`${screenshotFolder(locale)}/${shot.name}-300.webp`}
+                  srcset={`${screenshotFolder(locale)}/${shot.name}-300.webp 300w, ${screenshotFolder(locale)}/${shot.name}-600.webp 600w`}
                   sizes="(max-width: 560px) 200px, 240px"
                   width="300"
                   height="652"
