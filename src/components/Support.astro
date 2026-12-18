@@ -44,7 +44,13 @@ const copy = {
       {
         question: "Qu'est-ce qui compte pour ma série ?",
         answer:
-          "Un jour compte quand tes minutes d'activité atteignent ton objectif d'activité, réglé dans Réglages › Objectifs. Tes pas n'entrent pas en compte, et toutes tes activités comptent, marche ou course. Un jour que tu n'as pas coché dans Réglages › Planning › Jours actifs ne casse jamais ta série.",
+          "Un jour compte quand tes minutes d'activité atteignent ton objectif d'activité, réglé dans Réglages › Objectifs. Tes pas n'entrent pas en compte. Un jour que tu n'as pas coché dans Réglages › Objectifs › Jours actifs ne casse jamais ta série.",
+      },
+      {
+        id: "sports",
+        question: "Quels sports comptent pour ma série ?",
+        answer:
+          "Tous. Chaque séance enregistrée dans Santé fait avancer ta série, même lancée depuis une autre app ou depuis ta Garmin. Foulée enregistre elle-même la marche, la course, la randonnée, le trail, le vélo, le renfo, le HIIT, le yoga, le rameur, l'elliptique et le tapis, sur l'iPhone comme sur l'Apple Watch. La natation, le triathlon, le ski alpin, le ski de fond et le snowboard se font sur l'Apple Watch. Tes sports favoris, cochés dans Réglages › Objectifs, passent seulement en tête de « Autre sport » : ils ne changent rien à ta série.",
       },
       {
         question: "Mes minutes ne sont pas les mêmes que dans l'app Forme.",
@@ -59,12 +65,12 @@ const copy = {
       {
         question: "Comment Foulée sait-elle si je marche ou si je cours ?",
         answer:
-          "Tu choisis Marche, Course ou Les deux dans Réglages › Objectifs › Activité. Avec Les deux, Foulée reconnaît seule les portions de marche et de course grâce aux capteurs de mouvement. Dans le doute, elle compte de la marche.",
+          "Pendant une marche ou une course sur l'Apple Watch, Foulée suit ton allure avec les capteurs de mouvement : si tu passes de l'une à l'autre, la montre termine la séance et en ouvre une nouvelle, et Santé garde une marche et une course. Sur l'iPhone, les portions sont reconnues après coup. Les autres sports restent celui que tu as lancé : une randonnée ne devient jamais une course.",
       },
       {
         question: "Mon widget n'est pas à jour.",
         answer:
-          "Les widgets se mettent à jour toutes les 10 minutes entre 8 h et 20 h, dans la limite qu'iOS leur accorde, et après chaque sortie ou chaque verre d'eau. Ouvre Foulée : tous tes widgets se mettent à jour aussitôt.",
+          "Les widgets se mettent à jour toutes les 20 minutes entre 8 h et 20 h, dans la limite qu'iOS leur accorde, et après chaque sortie ou chaque verre d'eau. Ouvre Foulée : tous tes widgets se mettent à jour aussitôt.",
       },
       {
         question: "L'app Apple Watch fonctionne-t-elle sans iPhone ?",
@@ -79,7 +85,12 @@ const copy = {
       {
         question: "Je ne reçois plus les rappels.",
         answer:
-          "Le rappel de sortie arrive 10 minutes avant le début de ta fenêtre horaire (Réglages › Planning), et seulement les jours actifs. Si rien n'arrive, ouvre Réglages dans Foulée (l'engrenage sur l'accueil), puis Notifications : la page indique si iOS bloque les notifications de Foulée, et comment les réactiver.",
+          "Sans créneau, le rappel du soir arrive les jours actifs, à 18 h par défaut, si ton objectif du jour n'est pas atteint : son heure se règle dans Réglages › Notifications. Avec un créneau, choisi dans Réglages › Objectifs, le rappel arrive 10 minutes avant son début. Si rien n'arrive, ouvre Réglages dans Foulée (l'engrenage sur l'accueil), puis Notifications : la page indique si iOS bloque les notifications de Foulée, et comment les réactiver.",
+      },
+      {
+        question: "J'ai lancé une séance par erreur.",
+        answer:
+          "Sur l'Apple Watch, « Annuler la séance » l'abandonne : rien n'arrive dans Santé. Une séance déjà enregistrée par Foulée, sur l'iPhone ou la montre, se supprime depuis son détail avec « Supprimer la séance ». Et une sortie coupée en deux se réunit depuis son détail dans le Bilan.",
       },
       {
         question: "Comment effacer mes données ?",
@@ -121,7 +132,13 @@ const copy = {
       {
         question: "What counts for my streak?",
         answer:
-          "A day counts when your activity minutes reach your activity goal, set in Settings › Goals. Your steps don't count towards it, and every activity counts, walk or run. A day you didn't tick in Settings › Schedule › Active days never breaks your streak.",
+          "A day counts when your activity minutes reach your activity goal, set in Settings › Goals. Your steps don't count towards it. A day you didn't tick in Settings › Goals › Active days never breaks your streak.",
+      },
+      {
+        id: "sports",
+        question: "Which sports count for my streak?",
+        answer:
+          "All of them. Every workout saved in Health moves your streak forward, even one started in another app or on your Garmin. Foulée records walking, running, hiking, trail running, cycling, strength, HIIT, yoga, rowing, elliptical and treadmill itself, on the iPhone and on Apple Watch. Swimming, triathlon, downhill skiing, cross-country skiing and snowboarding are recorded on Apple Watch. The favorite sports you tick in Settings › Goals only come first in “Other sport”: they change nothing about your streak.",
       },
       {
         question: "My minutes don't match the Fitness app.",
@@ -136,12 +153,12 @@ const copy = {
       {
         question: "How does Foulée know whether I walk or run?",
         answer:
-          "You choose Walk, Run or Both in Settings › Goals › Activity. With Both, Foulée recognises the walking and running stretches on its own, with the motion sensors. When in doubt, it counts a walk.",
+          "During a walk or a run on Apple Watch, Foulée follows your gait with the motion sensors: when you switch from one to the other, the watch ends the session and opens a new one, and Health keeps a walk and a run. On the iPhone, the stretches are recognised afterwards. Every other sport stays the one you started: a hike never turns into a run.",
       },
       {
         question: "My widget is out of date.",
         answer:
-          "Widgets update every 10 minutes between 8 am and 8 pm, within the limit iOS gives them, and after each workout or glass of water. Open Foulée: all your widgets update straight away.",
+          "Widgets update every 20 minutes between 8 am and 8 pm, within the limit iOS gives them, and after each workout or glass of water. Open Foulée: all your widgets update straight away.",
       },
       {
         question: "Does the Apple Watch app work without an iPhone?",
@@ -156,7 +173,12 @@ const copy = {
       {
         question: "I no longer get reminders.",
         answer:
-          "The workout reminder comes 10 minutes before your time window starts (Settings › Schedule), and only on active days. If nothing comes, open Settings in Foulée (the gear on its main screen), then Notifications: the page tells you whether iOS blocks Foulée's notifications, and how to turn them back on.",
+          "Without a time slot, the evening reminder comes on active days, at 6 pm by default, if you haven't reached today's goal: set its time in Settings › Notifications. With a time slot, chosen in Settings › Goals, the reminder comes 10 minutes before it starts. If nothing comes, open Settings in Foulée (the gear on its main screen), then Notifications: the page tells you whether iOS blocks Foulée's notifications, and how to turn them back on.",
+      },
+      {
+        question: "I started a workout by mistake.",
+        answer:
+          "On Apple Watch, “Discard session” drops it: nothing reaches Health. A workout Foulée already saved, on the iPhone or the watch, is deleted from its detail with “Delete session”. And a workout cut in two is merged back from its detail in the Recap.",
       },
       {
         question: "How do I delete my data?",
@@ -183,7 +205,7 @@ const copy = {
   <div class="faq">
     {
       copy.faq.map((item) => (
-        <details>
+        <details id={item.id}>
           <summary>{item.question}</summary>
           <p>{item.answer}</p>
         </details>
