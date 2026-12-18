@@ -241,3 +241,10 @@ jobs:
       - name: Summary
         run: |
           echo "Deployed: ${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
+
+      # The build can be right and what Cloudflare serves wrong (routing, MIME
+      # type): ask the deployment itself, as iOS and a browser would.
+      - name: Check what the deployment serves
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: node scripts/check-deploy.mjs "$URL"
