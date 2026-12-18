@@ -23,6 +23,11 @@
   --calories: #ff9f0a;
   --walk: #64d2ff;
   --run: #ff9f0a;
+  /* The app's ActivityPalette, deeper shades: white glyphs sit on them. */
+  --ride: #0a84ff;
+  --swim: #bf5af2;
+  --training: #5e5ce6;
+  --snow: #0097b7;
   --water: #40cbe0;
 
   --radius-card: 28px;

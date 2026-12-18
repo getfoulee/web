@@ -20,7 +20,8 @@ export const locales = {
     anchors: { features: "features", watches: "watches" },
     appStore: site.appStoreAnyCountry,
     tagline: "Move a little, every day.",
-    description: "Foulée is the iPhone, Apple Watch and Garmin app that turns today's walk or run into a streak you won't want to break.",
+    description:
+      "Foulée is the iPhone, Apple Watch and Garmin app that turns every active day into a streak you won't want to break: walking, running, cycling, swimming, strength or yoga, it all counts.",
   },
 } as const;
 
