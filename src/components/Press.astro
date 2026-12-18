@@ -15,22 +15,22 @@ const copy = {
     title: "Presse",
     description: "Le kit presse de Foulée : textes prêts à reprendre, faits clés, icône et visuels à télécharger, et le contact presse.",
     lead: "Tu écris sur Foulée ? Tout ce qu'il te faut est ici : des textes à reprendre, l'icône, des visuels, et une adresse pour nous écrire.",
-    kit: ["Tout le kit", "ZIP : icônes, visuels et textes"],
+    kit: ["Tout le kit", "ZIP : icônes, visuels, écrans et textes"],
     store: ["Fiche App Store", "Description et captures de l'app"],
     textsTitle: "Textes à reprendre",
     textsNote: "Libres de reprise, tels quels ou raccourcis.",
-    visualsTitle: "Icône et visuels",
+    visualsTitle: "Icône, visuels et écrans",
     visualsNote: "Merci de ne pas modifier l'icône : ni recadrage, ni changement de couleur.",
   },
   en: {
     title: "Press",
     description: "Foulée's press kit: texts ready to use, key facts, the icon and visuals to download, and the press contact.",
     lead: "Writing about Foulée? Everything you need is here: texts to reuse, the icon, visuals, and an address to write to us.",
-    kit: ["The whole kit", "ZIP: icons, visuals and texts"],
+    kit: ["The whole kit", "ZIP: icons, visuals, screens and texts"],
     store: ["App Store page", "The app's description and screenshots"],
     textsTitle: "Texts to reuse",
     textsNote: "Free to reuse, as they are or shortened.",
-    visualsTitle: "Icon and visuals",
+    visualsTitle: "Icon, visuals and screens",
     visualsNote: "Please don't change the icon: no cropping, no color changes.",
   },
 }[locale];
@@ -77,8 +77,8 @@ const copy = {
     {
       visuals.map((visual) => (
         <li>
-          <a class:list={["preview", { wide: visual.wide }]} href={`/presse/${visual.file}`} download tabindex="-1" aria-hidden="true">
-            <img src={visual.preview} width={visual.wide ? 800 : 320} height={visual.wide ? 420 : 320} alt="" loading="lazy" decoding="async" />
+          <a class:list={["preview", visual.shape]} href={`/presse/${visual.file}`} download tabindex="-1" aria-hidden="true">
+            <img src={visual.preview} width={visual.shape === "wide" ? 800 : 320} height={{ wide: 420, icon: 320, tall: 695 }[visual.shape]} alt="" loading="lazy" decoding="async" />
           </a>
           <LinkCard href={`/presse/${visual.file}`} title={visual.title} detail={visual.detail} download />
         </li>
@@ -133,6 +133,12 @@ const copy = {
   .preview img {
     width: 40%;
     height: auto;
+  }
+
+  .preview.tall img {
+    width: auto;
+    height: 86%;
+    border-radius: 6px;
   }
 
   .preview.wide img {
