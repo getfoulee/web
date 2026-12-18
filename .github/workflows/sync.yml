@@ -9,6 +9,10 @@ name: Sync
 # release reaches /, /en and both release-note pages), so the job captures new
 # reference screenshots and commits them with the copies: the pull request
 # arrives green, and its image diff is part of the review.
+#
+# Two jobs: the copy and the capture run npm packages with a read-only token;
+# the job that pushes and opens the pull request has the write token and runs
+# no npm package at all. It gets their result as an artifact.
 on:
   schedule:
     - cron: "0 4 * * *"
@@ -22,21 +26,14 @@ permissions:
   contents: read
 
 jobs:
-  sync:
+  copy:
     name: Copy the app's documents
     # The image CI's Screenshots job runs on: its references are this rendering.
     runs-on: ubuntu-24.04
-    permissions:
-      # Push the branch, open or close its pull request, and start CI on it:
-      # a pull request opened with this token does not start workflows itself.
-      contents: write
-      pull-requests: write
-      actions: write
-    env:
-      BRANCH: sync-app-docs
+    outputs:
+      changed: ${{ steps.copy.outputs.changed }}
+      app: ${{ steps.copy.outputs.app }}
     steps:
-      # The token stays out of .git/config and reaches only the steps that need
-      # it: the capture runs npm packages, which must not be able to push.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -60,10 +57,11 @@ jobs:
       - name: Copy the documents
         id: copy
         env:
-          # Lifts the releases API's rate limit; no npm package runs here.
+          # Lifts the releases API's rate limit; read-only, and no npm package runs here.
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/sync-content.mjs .foulee
+          echo "app=$(git -C .foulee rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
           if [ -n "$(git status --porcelain -- src/content)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -78,28 +76,60 @@ jobs:
           npx playwright install --with-deps --only-shell chromium
           npm run test:visual -- --update-snapshots
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.copy.outputs.changed
+        with:
+          name: copies
+          path: |
+            src/content/
+            tests/__screenshots__/
+          retention-days: 1
+
+  publish:
+    name: Open or update the pull request
+    needs: copy
+    runs-on: ubuntu-latest
+    permissions:
+      # Push the branch, open or close its pull request, and start CI on it:
+      # a pull request opened with this token does not start workflows itself.
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      BRANCH: sync-app-docs
+      CHANGED: ${{ needs.copy.outputs.changed }}
+      APP: ${{ needs.copy.outputs.app }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The copies and the references, over the checkout: src/content/ and
+      # tests/__screenshots__/ keep their place in the artifact.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.copy.outputs.changed
+        with:
+          name: copies
+
       - name: Open or update the pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           pr=$(gh pr list --state open --head "$BRANCH" --json number --jq '.[0].number')
-          if [ -z "${{ steps.copy.outputs.changed }}" ]; then
+          if [ -z "$CHANGED" ]; then
             if [ -n "$pr" ]; then
               gh pr close "$pr" --delete-branch --comment "The copies match the app's documents again."
             fi
             exit 0
           fi
-          app=$(git -C .foulee rev-parse --short HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
-          # Not --all: .foulee/ is the app's checkout, not part of the site.
           git add src/content tests/__screenshots__
           git commit --quiet --file - <<EOF
           Copy the app's documents again
 
           The privacy policy, the Garmin FAQ, the Garmin watch list or the
-          release notes changed in getfoulee/foulee (getfoulee/foulee@$app);
+          release notes changed in getfoulee/foulee (getfoulee/foulee@$APP);
           the site shows its own copy of each, and the reference screenshots
           of the pages that show them follow.
           EOF
@@ -108,6 +138,6 @@ jobs:
           if [ -z "$pr" ]; then
             gh pr create --base main --head "$BRANCH" \
               --title "Copy the app's documents again" \
-              --body "Copies \`docs/\`, \`FouleeConnectIQ/devices.json\` and the releases from getfoulee/foulee@$app, with the reference screenshots they change. Opened by the Sync workflow: read the diff, images included, before merging."
+              --body "Copies \`docs/\`, \`FouleeConnectIQ/devices.json\` and the releases from getfoulee/foulee@$APP, with the reference screenshots they change. Opened by the Sync workflow: read the diff, images included, before merging."
           fi
           gh workflow run ci.yml --ref "$BRANCH"
