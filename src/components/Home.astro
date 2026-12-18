@@ -25,25 +25,39 @@ const news = latest(locale);
 const copy = {
   fr: {
     title: ["Bouge un peu,", "chaque jour."],
-    sub: "Foulée transforme ta marche ou ta course du jour en une série que tu n'as plus envie de casser. Un rappel avant ton créneau, une sortie suivie jusqu'au poignet, et la journée est validée.",
+    sub: "Marche, course, vélo, natation, renfo ou yoga : chaque jour actif fait grandir une série que tu n'as plus envie de casser. Lance ta séance d'un geste, suis-la jusqu'au poignet, et la journée est validée.",
     note: `Gratuite · iOS ${site.minimumOS} et watchOS ${site.minimumOS} ou plus récents · Sans compte`,
     news: "Nouveau",
     live: "Marche · 1,6 km",
     record: ["Nouveau record", "42 jours d'affilée"],
-    marquee: ["Série", "Marche", "Course", "Apple Watch", "Garmin", "Parcours", "Bilan", "Hydratation", "Santé"],
+    marquee: ["Série", "Marche", "Course", "Vélo", "Natation", "Renfo", "Yoga", "Apple Watch", "Garmin", "Bilan", "Hydratation", "Santé"],
     streak: {
       kicker: "La série",
       title: "Un jour, puis deux.<br />Puis tu ne t'arrêtes plus.",
-      text: "Fixe ton objectif de pas et de minutes d'activité. Remplis tes anneaux, ta série grandit, et ton record t'attend au tournant. Foulée te prévient juste avant ton créneau, pour que la journée ne file pas sans toi.",
+      text: "Fixe ton objectif de minutes d'activité : chaque séance le remplit, quel que soit le sport. Ta série grandit, et ton record t'attend au tournant. Si la journée n'est pas encore validée, Foulée te fait signe le soir, ou juste avant ton créneau si tu en choisis un.",
       count: "42 jours de série",
       label: "jours d'affilée",
       week: "Les sept derniers jours, tous réussis",
       days: ["L", "M", "M", "J", "V", "S", "D"],
     },
+    sports: {
+      kicker: "Tous tes sports",
+      title: `Chaque sport<br /><span class="gradient-text">fait grandir ta série.</span>`,
+      text: "Chaque séance enregistrée dans Santé compte, même lancée depuis une autre app. « Démarrer » relance ton dernier sport d'un geste, tes favoris attendent juste après, et chaque écran parle de ce que tu fais.",
+      families: [
+        ["À pied", "Marche · Course · Randonnée · Trail", "Ton allure en direct, chaque kilomètre et son temps, et le dénivelé en randonnée."],
+        ["Vélo", "Dehors · En salle", "Ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, et une pause toute seule à chaque arrêt."],
+        ["Natation", "Piscine · Eau libre · Triathlon", "Sur l'Apple Watch : tes longueurs, tes mouvements et ton SWOLF, ou ton tracé en eau libre."],
+        ["Renfo et salle", "Renfo · HIIT · Yoga · Rameur · Elliptique · Tapis", "Tes séries comptées au poignet, le repos à rebours, tes routines, et tes records sur l'iPhone."],
+        ["Glisse", "Ski alpin · Ski de fond · Snowboard", "Sur l'Apple Watch, ta journée sur les pistes et chacune de tes descentes."],
+      ],
+      health: "Une séance d'une autre app ou de ta Garmin ? Elle compte aussi.",
+      faq: "Quels sports comptent ? →",
+    },
     sport: {
       kicker: "Marche ou course",
       title: `Tu changes d'allure.<br /><span class="gradient-text">Foulée le remarque.</span>`,
-      text: "Tu pars en marchant, tu finis en courant ? Foulée reconnaît chaque portion et l'enregistre dans Santé sous le bon sport : une marche et une course, pas une sortie mal étiquetée. Tu n'as rien à toucher.",
+      text: "Tu pars en marchant, tu finis en courant ? Sur l'Apple Watch, Foulée reconnaît chaque portion et l'enregistre dans Santé sous le bon sport : une marche et une course, pas une sortie mal étiquetée. Tu n'as rien à toucher.",
       timeline: "Une sortie de 36 minutes : 10 minutes de marche, 18 minutes de course, 8 minutes de marche.",
       walk: "Marche",
       run: "Course",
@@ -52,7 +66,7 @@ const copy = {
     watches: {
       kicker: "Au poignet",
       title: "Lance sur la montre.<br />Retrouve sur l'iPhone.",
-      text: "Sur l'Apple Watch, tu suis ta sortie du poignet : chrono, distance, allure, fréquence cardiaque. L'iPhone l'affiche avec son parcours, et l'inverse marche aussi. Pendant ce temps, une Live Activity garde l'essentiel sur l'écran verrouillé et dans la Dynamic Island.",
+      text: "Sur l'Apple Watch, chaque sport a ses chiffres : l'allure à pied, la vitesse à vélo, tes longueurs à la piscine, tes séries en salle, avec ta fréquence cardiaque. L'iPhone affiche ta séance avec son parcours, et l'inverse marche aussi. Une Live Activity garde l'essentiel sur l'écran verrouillé et dans la Dynamic Island, avec les minutes qu'il te reste avant ton objectif.",
       appleWatch: "Foulée sur Apple Watch →",
       garminTitle: "Une Garmin au poignet ?",
       garmin: "L'app Connect IQ affiche ta série et tes compteurs du jour, met ta série sur ton cadran, lance tes marches et tes courses, et envoie tout à ton iPhone.",
@@ -69,7 +83,7 @@ const copy = {
     recap: {
       kicker: "Bilan",
       title: "Ta semaine, ton mois,<br />en un coup d'œil.",
-      text: "Minutes, pas, distance, jours réussis, et l'écart avec la période d'avant. Remonte jusqu'à douze mois en arrière, puis partage ton bilan en image, au format carré ou story, sans rien qui dise où ni quand tu sors.",
+      text: "Minutes, pas, distance, jours réussis, chaque sortie, et l'écart avec la période d'avant. En salle, tes records et les muscles travaillés. Remonte jusqu'à douze mois en arrière, puis partage ton bilan en image, au format carré ou story, sans rien qui dise où ni quand tu sors.",
       aside: "Chaque dimanche soir et chaque 1er du mois, une notification te l'annonce.",
     },
     hydration: {
@@ -85,10 +99,29 @@ const copy = {
           "Le meilleur de chaque sortie",
           "Un record, une allure plus rapide que d'habitude, une belle tendance : après chaque sortie, Foulée te dit ce qu'elle a de mieux face à tes six derniers mois.",
         ],
-        ["Des rappels qui tombent juste", "Choisis tes jours et ton créneau. Foulée te fait signe juste avant, puis te laisse tranquille."],
-        ["Widgets et complications", "Ta série sur l'écran d'accueil, l'écran verrouillé et le cadran de ta montre."],
         [
-          "Une sortie coupée en deux ?",
+          "Des rappels qui tombent juste",
+          "Un signe le soir si ta journée n'est pas validée, ou juste avant ton créneau si tu en as un. Le reste du temps, Foulée te laisse tranquille.",
+        ],
+        [
+          "Widgets et complications",
+          "Ta série sur l'écran d'accueil, l'écran verrouillé et ton cadran. Le widget « Ta journée » et la complication « Démarrer » lancent ton dernier sport d'un appui.",
+        ],
+        [
+          "Partage ta séance",
+          "Une image carrée ou story : le sport, le jour, le parcours sur sa carte et tes chiffres. Carte complète, départ et arrivée masqués, tracé seul, ou une photo à la place de la carte.",
+        ],
+        [
+          "Les annonces dans tes écouteurs",
+          "Chaque kilomètre et son temps, la pause, la reprise, chaque étape d'un fractionné. Ta musique se met en pause le temps de la phrase.",
+        ],
+        [
+          "Tes intervalles et tes routines",
+          "Compose ton fractionné en durée, en distance ou au bouton, prépare tes séances de salle sur l'iPhone : ta montre te guide étape par étape.",
+        ],
+        ["Un défi au programme", "« Planifier un défi » : un sport, 10 à 60 minutes et une heure, et ton défi t'attend dans l'app Exercice de ta montre."],
+        [
+          "Une sortie coupée en deux ?",
           "Un arrêt par erreur, une app relancée en route : réunis les deux morceaux en une seule sortie, et reviens en arrière quand tu veux.",
         ],
       ],
@@ -103,7 +136,7 @@ const copy = {
       title: "Tes données restent chez toi.",
       text: "Foulée lit tes données dans Santé, sur ton iPhone, et ne les envoie nulle part.",
       points: [
-        ["Aucun compte", "Tu installes, tu sors marcher."],
+        ["Aucun compte", "Tu installes, tu bouges."],
         ["Aucun serveur à nous", "Rien ne quitte tes appareils pour atterrir chez nous."],
         ["Tout passe par Santé", "Tes sorties et tes verres d'eau restent dans l'app Santé d'Apple."],
       ],
@@ -117,25 +150,39 @@ const copy = {
   },
   en: {
     title: ["Move a little,", "every day."],
-    sub: "Foulée turns today's walk or run into a streak you won't want to break. A reminder before your time slot, a workout tracked right to your wrist, and the day is done.",
+    sub: "Walking, running, cycling, swimming, strength or yoga: every active day grows a streak you won't want to break. Start your session in one tap, follow it right to your wrist, and the day is done.",
     note: `Free · iOS ${site.minimumOS} and watchOS ${site.minimumOS} or later · No account`,
     news: "New",
     live: "Walk · 1.6 km",
     record: ["New record", "42 days in a row"],
-    marquee: ["Streak", "Walk", "Run", "Apple Watch", "Garmin", "Route", "Recap", "Hydration", "Health"],
+    marquee: ["Streak", "Walk", "Run", "Cycling", "Swim", "Strength", "Yoga", "Apple Watch", "Garmin", "Recap", "Hydration", "Health"],
     streak: {
       kicker: "The streak",
       title: "One day, then two.<br />Then you don't stop.",
-      text: "Set your goals for steps and active minutes. Close your rings, your streak grows, and your record is waiting for you. Foulée nudges you just before your time slot, so the day doesn't slip by without you.",
+      text: "Set your goal of active minutes: every workout fills it, whatever the sport. Your streak grows, and your record is waiting for you. If the day isn't done yet, Foulée nudges you in the evening, or just before your time slot if you pick one.",
       count: "42-day streak",
       label: "days in a row",
       week: "The last seven days, all completed",
       days: ["M", "T", "W", "T", "F", "S", "S"],
     },
+    sports: {
+      kicker: "Every sport",
+      title: `Every sport<br /><span class="gradient-text">grows your streak.</span>`,
+      text: "Every workout saved in Health counts, even one started in another app. “Start” brings back your last sport in one tap, your favorites wait right after, and every screen speaks of what you're doing.",
+      families: [
+        ["On foot", "Walk · Run · Hike · Trail", "Your live pace, every kilometer and its time, and the climb on a hike."],
+        ["Cycling", "Outdoor · Indoor", "Your speed in km/h, your Bluetooth sensors on Apple Watch, and a pause on its own at every stop."],
+        ["Swimming", "Pool · Open water · Triathlon", "On Apple Watch: your lengths, strokes and SWOLF, or your route in open water."],
+        ["Strength and gym", "Strength · HIIT · Yoga · Rower · Elliptical · Treadmill", "Your sets counted on your wrist, the rest counted down, your routines, and your records on the iPhone."],
+        ["Snow", "Downhill · Cross-country · Snowboard", "On Apple Watch, your day on the slopes and each of your runs."],
+      ],
+      health: "A workout from another app or your Garmin? It counts too.",
+      faq: "Which sports count? →",
+    },
     sport: {
       kicker: "Walk or run",
       title: `You change pace.<br /><span class="gradient-text">Foulée notices.</span>`,
-      text: "Start walking, finish running? Foulée recognizes each stretch and saves it in Apple Health under the right sport: a walk and a run, not one mislabeled workout. Nothing to tap.",
+      text: "Start walking, finish running? On Apple Watch, Foulée recognizes each stretch and saves it in Apple Health under the right sport: a walk and a run, not one mislabeled workout. Nothing to tap.",
       timeline: "A 36-minute workout: 10 minutes of walking, 18 minutes of running, 8 minutes of walking.",
       walk: "Walk",
       run: "Run",
@@ -144,7 +191,7 @@ const copy = {
     watches: {
       kicker: "On your wrist",
       title: "Start on the watch.<br />Find it on the iPhone.",
-      text: "On Apple Watch, you follow your workout from your wrist: time, distance, pace, heart rate. The iPhone shows it with its route, and the other way round works too. Meanwhile, a Live Activity keeps the essentials on the Lock Screen and in the Dynamic Island.",
+      text: "On Apple Watch, every sport has its own figures: pace on foot, speed on a bike, lengths in the pool, sets at the gym, with your heart rate. The iPhone shows your session with its route, and the other way round works too. A Live Activity keeps the essentials on the Lock Screen and in the Dynamic Island, with the minutes left to your goal.",
       appleWatch: "Foulée on Apple Watch →",
       garminTitle: "Got a Garmin?",
       garmin: "The Connect IQ app shows your streak and today's counters, puts your streak on your watch face, starts your walks and runs, and sends everything to your iPhone.",
@@ -161,7 +208,7 @@ const copy = {
     recap: {
       kicker: "Recap",
       title: "Your week, your month,<br />at a glance.",
-      text: "Minutes, steps, distance, days completed, and how they compare with the period before. Go back up to twelve months, then share your recap as an image, square or story, with nothing that says where or when you go out.",
+      text: "Minutes, steps, distance, days completed, every workout, and how they compare with the period before. At the gym, your records and the muscles worked. Go back up to twelve months, then share your recap as an image, square or story, with nothing that says where or when you go out.",
       aside: "Every Sunday evening and on the 1st of each month, a notification lets you know.",
     },
     hydration: {
@@ -177,8 +224,27 @@ const copy = {
           "The best of every workout",
           "A record, a faster pace than usual, a good trend: after each workout, Foulée tells you what stood out against your last six months.",
         ],
-        ["Reminders that land right", "Pick your days and your time slot. Foulée gives you a nudge just before, then leaves you alone."],
-        ["Widgets and complications", "Your streak on the Home Screen, the Lock Screen and your watch face."],
+        [
+          "Reminders that land right",
+          "A nudge in the evening if your day isn't done, or just before your time slot if you have one. The rest of the time, Foulée leaves you alone.",
+        ],
+        [
+          "Widgets and complications",
+          "Your streak on the Home Screen, the Lock Screen and your watch face. The “Your day” widget and the “Start” complication start your last sport in one tap.",
+        ],
+        [
+          "Share your session",
+          "A square or story image: the sport, the day, the route on its map and your figures. Full map, start and finish hidden, route only, or a photo in place of the map.",
+        ],
+        [
+          "Announcements in your earphones",
+          "Every kilometer and its time, the pause, the resume, each step of an interval session. Your music pauses for the sentence.",
+        ],
+        [
+          "Your intervals and routines",
+          "Build your intervals by time, distance or button press, prepare your gym sessions on the iPhone: your watch guides you step by step.",
+        ],
+        ["A challenge on the schedule", "“Schedule a challenge”: a sport, 10 to 60 minutes and a time, and your challenge waits in your watch's Workout app."],
         [
           "A workout cut in two?",
           "Stopped by mistake, the app restarted on the way: merge the two pieces into one workout, and undo it whenever you like.",
@@ -190,7 +256,7 @@ const copy = {
       title: "Your data stays with you.",
       text: "Foulée reads your data in Apple Health, on your iPhone, and sends it nowhere.",
       points: [
-        ["No account", "Install it, go for a walk."],
+        ["No account", "Install it, get moving."],
         ["No server of ours", "Nothing leaves your devices to land with us."],
         ["Everything goes through Health", "Your workouts and glasses of water stay in Apple's Health app."],
       ],
@@ -204,7 +270,10 @@ const copy = {
   },
 }[locale];
 
-const moreIcons = ["sparkles", "bell", "widgets", "merge"] as const;
+const moreIcons = ["sparkles", "bell", "widgets", "share", "sound", "timer", "watch", "merge"] as const;
+/* Each family in its colour from the app's ActivityPalette (global.css). */
+const sportIcons = ["walk", "bike", "swim", "dumbbell", "snow"] as const;
+const sportTints = ["--run", "--ride", "--swim", "--training", "--snow"] as const;
 const privacyIcons = ["check", "server", "health"] as const;
 ---
 
@@ -291,6 +360,36 @@ const privacyIcons = ["check", "server", "health"] as const;
           }
         </ol>
       </div>
+    </div>
+  </section>
+
+  <!-- Every sport -->
+  <section class="section">
+    <div class="container">
+      <div class="center-copy" data-reveal>
+        <p class="kicker">{copy.sports.kicker}</p>
+        <h2 set:html={copy.sports.title} />
+        <p>{copy.sports.text}</p>
+      </div>
+      <div class="sports-grid">
+        {
+          copy.sports.families.map(([name, list, text], index) => (
+            <article class="sport-card glass" data-reveal style={`--delay:${index * 0.06}s; --tint:var(${sportTints[index]})`}>
+              <span class="sport-icon">
+                <Icon name={sportIcons[index]} size={22} />
+              </span>
+              <h3>{name}</h3>
+              <p class="sport-list">{list}</p>
+              <p>{text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="sports-foot" data-reveal>
+        <Icon name="health" size={16} class="health" />
+        <span>{copy.sports.health}</span>
+        <a class="read-more" href={`${localePath("/assistance", locale)}#sports`}>{copy.sports.faq}</a>
+      </p>
     </div>
   </section>
 
@@ -1073,6 +1172,57 @@ const privacyIcons = ["check", "server", "health"] as const;
 
   .js .hydration.is-visible .big-glasses span.full i {
     height: 82%;
+  }
+
+  /* ---------- Every sport ---------- */
+  .sports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+
+  .sport-card {
+    padding: 26px 22px;
+  }
+
+  .sport-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--tint);
+    color: #fff;
+  }
+
+  .sport-card h3 {
+    margin: 18px 0 4px;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .sport-card .sport-list {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .sport-card p {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+
+  .sports-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 12px;
+    margin: 28px 0 0;
+    color: var(--text-2);
+    text-align: center;
   }
 
   /* ---------- More ---------- */

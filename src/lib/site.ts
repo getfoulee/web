@@ -4,7 +4,7 @@ export const site = {
   url: "https://getfoulee.app",
   tagline: "Bouge un peu, chaque jour.",
   description:
-    "Foulée est l'app iPhone, Apple Watch et Garmin qui transforme ta marche ou ta course du jour en une série que tu n'as plus envie de casser.",
+    "Foulée est l'app iPhone, Apple Watch et Garmin qui transforme chaque jour actif en une série que tu n'as plus envie de casser : marche, course, vélo, natation, renfo ou yoga, tout compte.",
   appStoreId: "6774594192",
   /** The oldest iOS and watchOS the app runs on: they share a number since 26. */
   minimumOS: 26,
