@@ -259,6 +259,17 @@ for (const pattern of ["/captures/*", "/apercus/*", "/badges/*", "/partage/*", "
 // FLoC is gone: Chrome warns about interest-cohort on every page.
 if (headers.includes("interest-cohort")) failures.push("_headers: Permissions-Policy still names interest-cohort");
 
+// The headers every page carries, besides the Content-Security-Policy.
+for (const header of [
+  "X-Content-Type-Options: nosniff",
+  "Referrer-Policy: strict-origin-when-cross-origin",
+  "X-Frame-Options: DENY",
+  "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+]) {
+  if (!rules.get("/*")?.includes(header)) failures.push(`_headers: /* without ${header}`);
+}
+if (!rules.get("/*")?.some((header) => header.startsWith("Permissions-Policy:"))) failures.push("_headers: /* without Permissions-Policy");
+
 // Universal Links: the association file ships as JSON and names the app.
 const association = ".well-known/apple-app-site-association";
 if (!existsSync(join(dist, association))) failures.push(`${association}: missing`);
