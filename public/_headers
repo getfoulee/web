@@ -6,11 +6,31 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The rest keeps its name when its content changes, so no immutable: a day
+# fresh, then served at once while the next copy is fetched, for a week.
+/captures/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apercus/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/badges/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/partage/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/presse/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/app-icon-*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 # Universal Links: iOS reads this file as JSON, served as is (no extension, no
 # redirect). Paths and Team ID come from the app (getfoulee/foulee#627).
