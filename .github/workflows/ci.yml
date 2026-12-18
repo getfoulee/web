@@ -45,6 +45,11 @@ jobs:
 
       - run: npm ci
 
+      # A high or critical advisory in what the site is built with fails the
+      # run; npm audit fix, or an update, before anything else.
+      - name: Audit the dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Type-check
         run: npm run check
 

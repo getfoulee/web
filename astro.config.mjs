@@ -9,6 +9,9 @@ import { alternates, defaultLocale, locales } from "./src/lib/i18n";
 export default defineConfig({
   site: "https://getfoulee.app",
   trailingSlash: "never",
+  // Astro 7's default, "jsx", drops the space at a line break before an element
+  // (« sur GitHub » became « surGitHub »): keep Astro 6's lossless compression.
+  compressHTML: true,
   build: {
     format: "file",
   },
