@@ -228,7 +228,7 @@ const privacyIcons = ["check", "server", "health"] as const;
             <a class="eyebrow news" href={localePath("/nouveautes", locale)} data-reveal="load" style="--delay:0.36s">
               <span class="news-tag">{copy.news}</span>
               <span>
-                Foulée {news.version} · {news.highlights[0].title.replace(/\.$/, "")}
+                Foulée {news.version} · {news.highlights[0].title.replace(/ ?[.:]$/, "")}
               </span>
             </a>
           )
