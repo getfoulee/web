@@ -1,5 +1,187 @@
 [
   {
+    "version": "1.72.0",
+    "date": "2026-12-17",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Plus de montre figée.",
+          "text": "En fin de sortie, au passage de la course à la marche, la montre pouvait se bloquer puis refuser de se relancer : elle n'attend plus Santé en bloquant l'écran."
+        },
+        {
+          "title": "Ta musique repart après chaque annonce.",
+          "text": "Avec tes AirPods, la musique reprend toute seule dès que la phrase est dite, à chaque kilomètre."
+        },
+        {
+          "title": "Des annonces justes quand tu changes de sport.",
+          "text": "« Kilomètre 2 en 7 minutes 10, dont 600 mètres de course à 5 minutes 16 par kilomètre » : la portion de course ne compte plus le temps de marche, et la montre dit à voix haute quand elle passe de la marche à la course."
+        },
+        {
+          "title": "Renfo : le repos à ta main.",
+          "text": "Pendant le repos, « −15 s », « +15 s » ou « Passer ». Hors routine, ta durée sert aux repos suivants."
+        },
+        {
+          "title": "La montre se lit en courant.",
+          "text": "Des chiffres plus grands, « km de course », la cadence en direct, une seule courbe cardio. Les actions principales restent en bas de l'écran, une double tape les lance, et « Verrouiller » bloque l'écran sous la pluie."
+        },
+        {
+          "title": "L'eau plus simple.",
+          "text": "Un verre noté sur la montre répond tout de suite et s'annule pendant 5 s ; sur l'iPhone, « Annuler » reprend un verre depuis la fiche de l'eau, qui règle aussi tes rappels."
+        },
+        {
+          "title": "Un accueil plus parlant.",
+          "text": "Les deux anneaux sont nommés (pas, minutes d'activité), ta série s'affiche en jours, et « Objectif atteint » reste jusqu'à ta prochaine sortie."
+        },
+        {
+          "title": "Partir plus vite.",
+          "text": "Chaque sport se lance depuis sa ligne, tes routines suivent la liste des sports."
+        },
+        {
+          "title": "Une sortie qui ne s'enregistre pas",
+          "text": "ne disparaît plus sans prévenir : la montre te demande avant d'annuler la séance."
+        }
+      ],
+      "en": [
+        {
+          "title": "No more frozen watch.",
+          "text": "At the end of an outing, switching from running to walking could freeze the watch, which then refused to relaunch: it no longer waits on Health while holding the screen."
+        },
+        {
+          "title": "Your music comes back after every announcement.",
+          "text": "With your AirPods, the music resumes on its own as soon as the sentence is said, at every kilometre."
+        },
+        {
+          "title": "Right announcements when you change sport.",
+          "text": "\"Kilometre 2 in 7 minutes 10, including 600 metres of running at 5 minutes 16 per kilometre\": the running stretch no longer counts walking time, and the watch says aloud when it switches between walking and running."
+        },
+        {
+          "title": "Strength: your rest, your call.",
+          "text": "During a rest, \"−15 s\", \"+15 s\" or \"Skip\". Outside a routine, your length is kept for the next rests."
+        },
+        {
+          "title": "A watch you can read while running.",
+          "text": "Bigger figures, \"km running\", live cadence, a single heart rate curve. The main actions stay at the bottom of the screen, a double tap runs them, and \"Lock\" holds the screen in the rain."
+        },
+        {
+          "title": "Simpler water.",
+          "text": "A glass logged on the watch answers at once and can be taken back for 5 s; on the iPhone, \"Undo\" takes a glass back from the water sheet, which also sets your reminders."
+        },
+        {
+          "title": "A clearer home.",
+          "text": "Both rings are named (steps, activity minutes), your streak shows in days, and \"Goal reached\" stays until your next outing."
+        },
+        {
+          "title": "Start faster.",
+          "text": "Every sport starts from its own row, your routines follow the list of sports."
+        },
+        {
+          "title": "An outing that fails to save",
+          "text": "no longer vanishes silently: the watch asks before cancelling the session."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.71.0",
+    "date": "2026-12-16",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Ton allure en marche, juste dès le départ.",
+          "text": "Fini le 0'40\" au démarrage ou le tiret qui ne part plus : la montre attend d'avoir assez de mètres pour annoncer une allure, et la garde quand Santé livre la distance par paquets. Après un changement de sport, l'allure repart du bon pied."
+        },
+        {
+          "title": "Un dénivelé qui colle au terrain.",
+          "text": "Le baromètre est lissé avant de compter et, quand la montre connaît son altitude par le GPS, il ne dérive plus : une boucle redonne autant de montée que de descente."
+        },
+        {
+          "title": "Les annonces dans tes écouteurs.",
+          "text": "Avec tes AirPods sur la montre, les annonces vocales passent là où joue ta musique, qui se met en pause le temps de la phrase."
+        },
+        {
+          "title": "Le liseré garde ses coins",
+          "text": "quand tu changes de page sur la montre."
+        },
+        {
+          "title": "Masquer tes chiffres sur l'écran verrouillé :",
+          "text": "un nouveau réglage cache tes minutes et ton allure dans la Live Activity tant que l'iPhone est verrouillé."
+        }
+      ],
+      "en": [
+        {
+          "title": "Your walking pace, right from the start.",
+          "text": "No more 0'40\" as you set off or a dash that never leaves: the watch waits for enough metres before stating a pace, and keeps it when Health delivers the distance in batches. After a change of sport, the pace starts afresh."
+        },
+        {
+          "title": "A climb that matches the ground.",
+          "text": "The barometer is smoothed before counting and, when the watch knows its altitude from GPS, it no longer drifts: a loop gives back as much climb as descent."
+        },
+        {
+          "title": "Announcements in your earphones.",
+          "text": "With your AirPods on the watch, spoken announcements play where your music plays, which pauses for the sentence."
+        },
+        {
+          "title": "The sport border keeps its corners",
+          "text": "when you change page on the watch."
+        },
+        {
+          "title": "Hide your figures on the Lock Screen:",
+          "text": "a new setting hides your minutes and pace in the Live Activity while the iPhone is locked."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.70.0",
+    "date": "2026-12-16",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Un accueil plus clair.",
+          "text": "Un seul gros bouton pour partir, le reste en liens. Ta journée et ta semaine dans la même carte, ta dernière sortie avec son parcours, ton eau en une ligne. Quand tu fais défiler, « Démarrer » reste à portée de pouce."
+        },
+        {
+          "title": "Ta sortie en cours dit l'objectif.",
+          "text": "L'anneau compte les minutes qu'il te reste, ton allure s'affiche en direct, ton parcours est à l'écran, et chaque sport mène avec son chiffre. Pour arrêter, tu maintiens le bouton : un effleurement ne termine plus rien. Les minutes et l'allure sont aussi sur l'écran verrouillé et la Dynamic Island."
+        },
+        {
+          "title": "La fin de sortie raconte ta sortie :",
+          "text": "le parcours, les chiffres, ton objectif du jour, et l'accès direct au détail ou au partage. Le détail montre d'abord les chiffres, puis chaque kilomètre avec son temps."
+        },
+        {
+          "title": "Ton bilan liste toutes les sorties",
+          "text": "de la semaine ou du mois."
+        },
+        {
+          "title": "Nouveau widget « Ta journée » :",
+          "text": "ton anneau, la météo, le bon moment pour sortir et un bouton pour démarrer ton dernier sport."
+        }
+      ],
+      "en": [
+        {
+          "title": "A clearer home.",
+          "text": "One big button to head out, the rest as links. Your day and your week on the same card, your last outing with its route, your water on one line. As you scroll, « Start » stays within thumb's reach."
+        },
+        {
+          "title": "Your outing in progress tells the goal.",
+          "text": "The ring counts the minutes left, your pace shows live, your route is on screen, and each sport leads with its own figure. To stop, hold the button: a brush no longer ends anything. The minutes and the pace are on the Lock Screen and in the Dynamic Island too."
+        },
+        {
+          "title": "The end of an outing tells your outing:",
+          "text": "its route, its figures, today's goal, and a straight way to its detail or to share it. The detail starts with the figures, then each kilometre with its time."
+        },
+        {
+          "title": "Your recap lists every outing",
+          "text": "of the week or the month."
+        },
+        {
+          "title": "New « Your day » widget:",
+          "text": "your ring, the weather, the right time to head out and a button that starts your last sport."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.68.0",
     "date": "2026-12-15",
     "highlights": {
