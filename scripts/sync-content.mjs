@@ -50,17 +50,18 @@ for (const { from, to, links = {} } of copies) {
 
 /**
  * A release's notes as highlights: each line is `- **Title.** Text`, the
- * format the app's release workflow writes. Anything else stops the sync
- * rather than show half a note.
+ * format the app's release workflow writes, or `- **Title** : text` (`- **Title**:
+ * text` in English), whose colon then ends the title. Anything else stops the
+ * sync rather than show half a note.
  */
 function highlights(tag, body) {
   return body
     .split(/\r?\n/)
     .filter((line) => line.trim() !== "")
     .map((line) => {
-      const match = line.match(/^- \*\*(.+?)\*\* (.+)$/);
-      if (!match || /[*_`[\]<>]/.test(match[1] + match[2])) throw new Error(`${tag}: a note line the site cannot show: ${line}`);
-      return { title: match[1], text: match[2] };
+      const match = line.match(/^- \*\*(.+?)\*\*( ?:)? (.+)$/);
+      if (!match || /[*_`[\]<>]/.test(match[1] + match[3])) throw new Error(`${tag}: a note line the site cannot show: ${line}`);
+      return { title: match[1] + (match[2] ?? ""), text: match[3] };
     });
 }
 
