@@ -1,5 +1,6 @@
 import { site } from "./site";
 import { address } from "./pages.mjs";
+import { sportTranslations } from "./sport-paths";
 
 /** The site's languages, also their hreflang: French at the root, English under /en.
  *  The tagline and description are a page's defaults in that language; the
@@ -49,6 +50,7 @@ export const translations: Record<string, string> = {
   "/mentions-legales": "/en/legal-notice",
   "/nouveautes": "/en/whats-new",
   "/presse": "/en/press",
+  ...sportTranslations,
 };
 
 /** A French page's address in `locale`: its translation, or the French page itself while it has none. */

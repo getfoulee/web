@@ -1,0 +1,147 @@
+{
+  "order": 4,
+  "tint": "training",
+  "icon": "dumbbell",
+  "fr": {
+    "slug": "renfo",
+    "name": "Renfo et salle",
+    "title": "Le renfo et la salle avec Foulée",
+    "description": "Le renfo et la salle avec Foulée : tes séries comptées sur l'Apple Watch, le repos à rebours, tes salles, tes routines, et tes records sur l'iPhone.",
+    "lead": "Une séance de muscu, un HIIT, du yoga ou un passage au rameur : chaque séance en salle fait avancer ta série, et ta montre compte tes séries pour toi.",
+    "summary": "Tes séries comptées au poignet, le repos à rebours, tes routines, et tes records sur l'iPhone.",
+    "sports": [
+      "Renfo",
+      "HIIT",
+      "Yoga",
+      "Rameur",
+      "Elliptique",
+      "Tapis"
+    ],
+    "live": "Renfo · 38:40",
+    "main": [
+      "Série 3",
+      "sur 4"
+    ],
+    "figures": [
+      [
+        "Répétitions",
+        "10"
+      ],
+      [
+        "Charge",
+        "40 kg"
+      ],
+      [
+        "Repos",
+        "1:30"
+      ]
+    ],
+    "highlights": [
+      [
+        "Ton exercice :",
+        "choisis-le parmi plus de soixante, par muscle ou parmi les derniers, ou pars « Sans exercice ». Ton objectif, répétitions et charge, reprend ta dernière fois."
+      ],
+      [
+        "Chaque série, à ton rythme :",
+        "elle commence sur « Commencer la série », jamais toute seule. Après, le repos se décompte, avec « −15 s », « +15 s » ou « Passer »."
+      ],
+      [
+        "Tes salles :",
+        "dans Réglages › Salles, le poids à vide de leurs barres et machines : ta montre compte les disques ajoutés et enregistre le total."
+      ],
+      [
+        "Intervalles :",
+        "un effort et une récup qui finissent après un temps, une distance ou un appui sur « Suivant », répétés autant que tu veux."
+      ],
+      [
+        "Routines :",
+        "préparées sur l'iPhone dans Réglages › Routines, guidées série par série sur ta montre."
+      ],
+      [
+        "Sur l'iPhone :",
+        "tes séries, que tu peux corriger, et dans le Bilan la progression de chaque exercice, tes records et les muscles travaillés."
+      ]
+    ],
+    "devices": [
+      [
+        "iPhone",
+        "Toutes, avec le chrono et les calories estimées"
+      ],
+      [
+        "Apple Watch",
+        "Toutes, avec tes séries, tes intervalles et tes routines"
+      ]
+    ]
+  },
+  "en": {
+    "slug": "strength",
+    "name": "Strength and gym",
+    "title": "Strength and the gym with Foulée",
+    "description": "Strength and the gym with Foulée: your sets counted on Apple Watch, the rest counted down, your gyms, your routines, and your records on the iPhone.",
+    "lead": "A weights session, HIIT, yoga or a turn on the rower: every gym session moves your streak forward, and your watch counts your sets for you.",
+    "summary": "Your sets counted on your wrist, the rest counted down, your routines, and your records on the iPhone.",
+    "sports": [
+      "Strength",
+      "HIIT",
+      "Yoga",
+      "Rower",
+      "Elliptical",
+      "Treadmill"
+    ],
+    "live": "Strength · 38:40",
+    "main": [
+      "Set 3",
+      "of 4"
+    ],
+    "figures": [
+      [
+        "Reps",
+        "10"
+      ],
+      [
+        "Load",
+        "40 kg"
+      ],
+      [
+        "Rest",
+        "1:30"
+      ]
+    ],
+    "highlights": [
+      [
+        "Your exercise:",
+        "pick it among more than sixty, by muscle or among the recent ones, or go “No exercise”. Your target, reps and load, picks up from last time."
+      ],
+      [
+        "Each set, at your pace:",
+        "it starts on “Start set”, never on its own. After it, the rest counts down, with “−15 s”, “+15 s” or “Skip”."
+      ],
+      [
+        "Your gyms:",
+        "in Settings › Gyms, what their bars and machines weigh empty: your watch counts the plates added and records the total."
+      ],
+      [
+        "Intervals:",
+        "an effort and a recovery that end after a time, a distance or a press on “Next”, repeated as often as you like."
+      ],
+      [
+        "Routines:",
+        "prepared on the iPhone in Settings › Routines, guided set by set on your watch."
+      ],
+      [
+        "On the iPhone:",
+        "your sets, which you can correct, and in the Recap each exercise's progress, your records and the muscles worked."
+      ]
+    ],
+    "devices": [
+      [
+        "iPhone",
+        "All of them, with the timer and estimated calories"
+      ],
+      [
+        "Apple Watch",
+        "All of them, with your sets, intervals and routines"
+      ]
+    ]
+  }
+}

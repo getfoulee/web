@@ -11,6 +11,8 @@ import { site } from "../lib/site";
 import { mobileApplication } from "../lib/structured-data";
 import { screenshots } from "../lib/screenshots";
 import { latest } from "../lib/releases";
+import { sports } from "../lib/sports";
+import { sportPath } from "../lib/sport-paths";
 import { localePath, locales, pageLocale } from "../lib/i18n";
 
 /* The home page in each language, served at / and /en. Headings keep their
@@ -44,13 +46,6 @@ const copy = {
       kicker: "Tous tes sports",
       title: `Chaque sport<br /><span class="gradient-text">fait grandir ta série.</span>`,
       text: "Chaque séance enregistrée dans Santé compte, même lancée depuis une autre app. « Démarrer » relance ton dernier sport d'un geste, tes favoris attendent juste après, et chaque écran parle de ce que tu fais.",
-      families: [
-        ["À pied", "Marche · Course · Randonnée · Trail", "Ton allure en direct, chaque kilomètre et son temps, et le dénivelé en randonnée."],
-        ["Vélo", "Dehors · En salle", "Ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, et une pause toute seule à chaque arrêt."],
-        ["Natation", "Piscine · Eau libre · Triathlon", "Sur l'Apple Watch : tes longueurs, tes mouvements et ton SWOLF, ou ton tracé en eau libre."],
-        ["Renfo et salle", "Renfo · HIIT · Yoga · Rameur · Elliptique · Tapis", "Tes séries comptées au poignet, le repos à rebours, tes routines, et tes records sur l'iPhone."],
-        ["Glisse", "Ski alpin · Ski de fond · Snowboard", "Sur l'Apple Watch, ta journée sur les pistes et chacune de tes descentes."],
-      ],
       health: "Une séance d'une autre app ou de ta Garmin ? Elle compte aussi.",
       faq: "Quels sports comptent ? →",
     },
@@ -169,13 +164,6 @@ const copy = {
       kicker: "Every sport",
       title: `Every sport<br /><span class="gradient-text">grows your streak.</span>`,
       text: "Every workout saved in Health counts, even one started in another app. “Start” brings back your last sport in one tap, your favorites wait right after, and every screen speaks of what you're doing.",
-      families: [
-        ["On foot", "Walk · Run · Hike · Trail", "Your live pace, every kilometer and its time, and the climb on a hike."],
-        ["Cycling", "Outdoor · Indoor", "Your speed in km/h, your Bluetooth sensors on Apple Watch, and a pause on its own at every stop."],
-        ["Swimming", "Pool · Open water · Triathlon", "On Apple Watch: your lengths, strokes and SWOLF, or your route in open water."],
-        ["Strength and gym", "Strength · HIIT · Yoga · Rower · Elliptical · Treadmill", "Your sets counted on your wrist, the rest counted down, your routines, and your records on the iPhone."],
-        ["Snow", "Downhill · Cross-country · Snowboard", "On Apple Watch, your day on the slopes and each of your runs."],
-      ],
       health: "A workout from another app or your Garmin? It counts too.",
       faq: "Which sports count? →",
     },
@@ -271,9 +259,8 @@ const copy = {
 }[locale];
 
 const moreIcons = ["sparkles", "bell", "widgets", "share", "sound", "timer", "watch", "merge"] as const;
-/* Each family in its colour from the app's ActivityPalette (global.css). */
-const sportIcons = ["walk", "bike", "swim", "dumbbell", "snow"] as const;
-const sportTints = ["--run", "--ride", "--swim", "--training", "--snow"] as const;
+/* The sport families, from src/content/sports/, each in its app colour. */
+const families = await sports(locale);
 const privacyIcons = ["check", "server", "health"] as const;
 ---
 
@@ -373,15 +360,15 @@ const privacyIcons = ["check", "server", "health"] as const;
       </div>
       <div class="sports-grid">
         {
-          copy.sports.families.map(([name, list, text], index) => (
-            <article class="sport-card glass" data-reveal style={`--delay:${index * 0.06}s; --tint:var(${sportTints[index]})`}>
+          families.map((sport, index) => (
+            <a class="sport-card glass" href={sportPath(sport.slug, locale)} data-reveal style={`--delay:${index * 0.06}s; --tint:var(--${sport.tint})`}>
               <span class="sport-icon">
-                <Icon name={sportIcons[index]} size={22} />
+                <Icon name={sport.icon} size={22} />
               </span>
-              <h3>{name}</h3>
-              <p class="sport-list">{list}</p>
-              <p>{text}</p>
-            </article>
+              <h3>{sport.name}</h3>
+              <p class="sport-list">{sport.sports.join(" · ")}</p>
+              <p>{sport.summary}</p>
+            </a>
           ))
         }
       </div>
@@ -1183,6 +1170,16 @@ const privacyIcons = ["check", "server", "health"] as const;
 
   .sport-card {
     padding: 26px 22px;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      translate 0.3s,
+      border-color 0.3s;
+  }
+
+  .sport-card:hover {
+    translate: 0 -4px;
+    border-color: var(--tint);
   }
 
   .sport-icon {

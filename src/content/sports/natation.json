@@ -1,0 +1,117 @@
+{
+  "order": 3,
+  "tint": "swim",
+  "icon": "swim",
+  "fr": {
+    "slug": "natation",
+    "name": "Natation",
+    "title": "La natation avec Foulée",
+    "description": "La natation avec Foulée sur Apple Watch : tes longueurs, tes mouvements et ton SWOLF en piscine, ton tracé en eau libre, et le triathlon.",
+    "lead": "Des longueurs à la piscine, une traversée en eau libre ou un triathlon : ta montre mesure ta nage, et ta série avance.",
+    "summary": "Sur l'Apple Watch : tes longueurs, tes mouvements et ton SWOLF, ou ton tracé en eau libre.",
+    "sports": [
+      "Piscine",
+      "Eau libre",
+      "Triathlon"
+    ],
+    "live": "Piscine · 31:05",
+    "main": [
+      "1 250",
+      "m"
+    ],
+    "figures": [
+      [
+        "Longueurs",
+        "50"
+      ],
+      [
+        "Allure",
+        "2'29\" /100 m"
+      ],
+      [
+        "SWOLF",
+        "38"
+      ]
+    ],
+    "highlights": [
+      [
+        "En piscine :",
+        "ta montre te demande la longueur du bassin, verrouille l'écran, puis compte tes longueurs, tes mouvements et ton SWOLF."
+      ],
+      [
+        "En eau libre :",
+        "ton tracé sur la carte et ton allure aux 100 m."
+      ],
+      [
+        "Le triathlon :",
+        "natation en eau libre, transition, vélo, deuxième transition et course, en une seule séance dans Santé. « Suivant » passe d'une discipline à l'autre, chacune mesurée comme elle-même."
+      ],
+      [
+        "Dans le détail :",
+        "tes mètres et ton allure aux 100 m, jamais un « 0,0 km » qui ne veut rien dire."
+      ]
+    ],
+    "devices": [
+      [
+        "Apple Watch",
+        "Piscine, eau libre et triathlon"
+      ]
+    ]
+  },
+  "en": {
+    "slug": "swimming",
+    "name": "Swimming",
+    "title": "Swimming with Foulée",
+    "description": "Swimming with Foulée on Apple Watch: your lengths, strokes and SWOLF in the pool, your route in open water, and triathlon.",
+    "lead": "Lengths in the pool, a crossing in open water or a triathlon: your watch measures your swim, and your streak moves forward.",
+    "summary": "On Apple Watch: your lengths, strokes and SWOLF, or your route in open water.",
+    "sports": [
+      "Pool",
+      "Open water",
+      "Triathlon"
+    ],
+    "live": "Pool · 31:05",
+    "main": [
+      "1,250",
+      "m"
+    ],
+    "figures": [
+      [
+        "Lengths",
+        "50"
+      ],
+      [
+        "Pace",
+        "2'29\" /100 m"
+      ],
+      [
+        "SWOLF",
+        "38"
+      ]
+    ],
+    "highlights": [
+      [
+        "In the pool:",
+        "your watch asks for the pool's length, locks the screen, then counts your lengths, strokes and SWOLF."
+      ],
+      [
+        "In open water:",
+        "your route on the map and your pace per 100 m."
+      ],
+      [
+        "Triathlon:",
+        "open-water swim, transition, bike, second transition and run, as a single session in Health. “Next” moves from one discipline to the next, each measured as itself."
+      ],
+      [
+        "In the detail:",
+        "your meters and your pace per 100 m, never a meaningless “0.0 km”."
+      ]
+    ],
+    "devices": [
+      [
+        "Apple Watch",
+        "Pool, open water and triathlon"
+      ]
+    ]
+  }
+}

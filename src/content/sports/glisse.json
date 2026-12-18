@@ -1,0 +1,109 @@
+{
+  "order": 5,
+  "tint": "snow",
+  "icon": "snow",
+  "fr": {
+    "slug": "glisse",
+    "name": "Glisse",
+    "title": "Le ski et le snowboard avec Foulée",
+    "description": "Le ski alpin, le ski de fond et le snowboard avec Foulée sur Apple Watch : chacune de tes descentes, ta vitesse, et ta série.",
+    "lead": "Une journée sur les pistes compte comme n'importe quelle séance : ta montre la suit du premier télésiège à la dernière descente.",
+    "summary": "Sur l'Apple Watch, ta journée sur les pistes et chacune de tes descentes.",
+    "sports": [
+      "Ski alpin",
+      "Ski de fond",
+      "Snowboard"
+    ],
+    "live": "Ski alpin · 2:14:00",
+    "main": [
+      "12",
+      "descentes"
+    ],
+    "figures": [
+      [
+        "Vitesse max",
+        "58 km/h"
+      ],
+      [
+        "Moyenne",
+        "31 km/h"
+      ],
+      [
+        "Cardio",
+        "128 bpm"
+      ]
+    ],
+    "highlights": [
+      [
+        "Tes descentes :",
+        "ta montre les compte, grâce au baromètre."
+      ],
+      [
+        "Ta vitesse :",
+        "moyenne et maximale en km/h dans le détail de ta journée."
+      ],
+      [
+        "Ta série :",
+        "une journée de ski alpin, de ski de fond ou de snowboard la fait avancer comme une sortie."
+      ]
+    ],
+    "devices": [
+      [
+        "Apple Watch",
+        "Ski alpin, ski de fond et snowboard"
+      ]
+    ]
+  },
+  "en": {
+    "slug": "snow",
+    "name": "Snow",
+    "title": "Skiing and snowboarding with Foulée",
+    "description": "Downhill skiing, cross-country skiing and snowboarding with Foulée on Apple Watch: each of your runs, your speed, and your streak.",
+    "lead": "A day on the slopes counts like any session: your watch follows it from the first chairlift to the last run.",
+    "summary": "On Apple Watch, your day on the slopes and each of your runs.",
+    "sports": [
+      "Downhill",
+      "Cross-country",
+      "Snowboard"
+    ],
+    "live": "Downhill · 2:14:00",
+    "main": [
+      "12",
+      "runs"
+    ],
+    "figures": [
+      [
+        "Top speed",
+        "58 km/h"
+      ],
+      [
+        "Average",
+        "31 km/h"
+      ],
+      [
+        "Heart",
+        "128 bpm"
+      ]
+    ],
+    "highlights": [
+      [
+        "Your runs:",
+        "your watch counts them, with the barometer."
+      ],
+      [
+        "Your speed:",
+        "average and top speed in km/h in the detail of your day."
+      ],
+      [
+        "Your streak:",
+        "a day of downhill, cross-country or snowboarding moves it forward like any outing."
+      ]
+    ],
+    "devices": [
+      [
+        "Apple Watch",
+        "Downhill, cross-country and snowboard"
+      ]
+    ]
+  }
+}
