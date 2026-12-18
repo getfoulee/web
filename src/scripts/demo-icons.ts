@@ -1,0 +1,52 @@
+// SF Symbol look-alikes for the demo, drawn on a 24-point grid like
+// src/components/Icon.astro. Each is the inside of an <svg>; `icon()` wraps it.
+const paths: Record<string, string> = {
+  walk: `<circle cx="13" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M10.5 21l2-5.5-2.5-2.5 1-5 3 3h3M8 11l2-3.5M13 15.5l3 5.5"/>`,
+  run: `<circle cx="15" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M5 21l4-4.5 2.5 1L13 13l-3-2.5 3.5-3 2.5 3h3.5M10 10.5l-3 1.5M13 13l3.5 3-1.5 5"/>`,
+  hike: `<circle cx="11" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M9 21l1.5-6-2-2.5 1-5 3 2.5 2.5 1M8 11.5l1-4M10.5 15l3 6M17 9v12"/>`,
+  bike: `<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9.5h6.5l3 7M9 9.5l3 7h-6.5M12.5 6.5H15l.5 3"/>`,
+  dumbbell: `<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>`,
+  bolt: `<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z" fill="currentColor" stroke="none"/>`,
+  yoga: `<circle cx="12" cy="4.5" r="2" fill="currentColor" stroke="none"/><path d="M12 8v6M5 10.5l7 1.5 7-1.5M7.5 20.5l4.5-6.5 4.5 6.5"/>`,
+  rower: `<circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M3 19h18M8 9l2 5h5M10 14l-3 5M15 14l5-6"/>`,
+  flame: `<path fill="currentColor" stroke="none" d="M12.6 2.3c.3 2.9-1 4.6-2.4 6.3C8.7 10.4 7 12.4 7 15.3 7 18.7 9.3 21.5 12.3 21.5c3.3 0 5.7-2.6 5.7-6.1 0-2.6-1.2-4.6-2.4-6.1-.2 1.4-.8 2.4-1.8 3 .3-3.4-.6-7-1.2-10z"/>`,
+  gear: `<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.7.2 1.3.5 1.9.9l2.4-1.1 2.4 2.4-1.1 2.4c.4.6.7 1.2.9 1.9l2.6.5v3.4l-2.6.5c-.2.7-.5 1.3-.9 1.9l1.1 2.4-2.4 2.4-2.4-1.1c-.6.4-1.2.7-1.9.9l-.5 2.6h-3.4l-.5-2.6c-.7-.2-1.3-.5-1.9-.9l-2.4 1.1-2.4-2.4 1.1-2.4c-.4-.6-.7-1.2-.9-1.9L2 13.7v-3.4l2.6-.5c.2-.7.5-1.3.9-1.9L4.4 5.5l2.4-2.4 2.4 1.1c.6-.4 1.2-.7 1.9-.9zM12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z"/>`,
+  sparkles: `<path fill="currentColor" stroke="none" d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/>`,
+  list: `<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>`,
+  shoe: `<path d="M3 16.5V9.2c0-.7.6-1.2 1.3-1l2.2.6 1.4-2.3c.3-.5 1-.6 1.4-.2l1.4 1.2c1 .9 2.2 1.6 3.5 2l3.8 1.2c1.8.6 3 2.2 3 4.1v1.7c0 .6-.4 1-1 1H4c-.6 0-1-.4-1-1z M3 14h18"/>`,
+  timer: `<path d="M12 4a8 8 0 1 1-7.4 5"/><path d="M12 8v4.5l3 2"/><path d="M4 4.5v4.5h4.5"/>`,
+  location: `<path d="M20.5 3.5L3.5 10.5l7 2.5 2.5 7z"/>`,
+  drop: `<path fill="currentColor" stroke="none" d="M12 2.8s-6.3 7.1-6.3 11.6a6.3 6.3 0 0 0 12.6 0C18.3 9.9 12 2.8 12 2.8z"/>`,
+  dropOutline: `<path d="M12 3.5s-5.5 6.3-5.5 10.3a5.5 5.5 0 0 0 11 0c0-4-5.5-10.3-5.5-10.3z"/>`,
+  bottle: `<path fill="currentColor" stroke="none" d="M9.5 2h5v3h-5zM8.5 6h7a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 15.5 22h-7A1.5 1.5 0 0 1 7 20.5v-13A1.5 1.5 0 0 1 8.5 6zm3.5 5s-2.3 2.6-2.3 4.2a2.3 2.3 0 0 0 4.6 0C14.3 13.6 12 11 12 11z"/>`,
+  chevronRight: `<path d="M9 5l7 7-7 7"/>`,
+  chevronLeft: `<path d="M15 5l-7 7 7 7"/>`,
+  xmark: `<path d="M6 6l12 12M18 6L6 18"/>`,
+  share: `<path d="M12 3.5v11M8 7.5l4-4 4 4M7 11H5.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H17"/>`,
+  pause: `<path fill="currentColor" stroke="none" d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/>`,
+  play: `<path fill="currentColor" stroke="none" d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/>`,
+  check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
+  checkCircle: `<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#fff"/>`,
+  target: `<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>`,
+  sun: `<circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>`,
+  arrowUp: `<path d="M12 20V5M6 11l6-6 6 6"/>`,
+  arrowDown: `<path d="M12 4v15M6 13l6 6 6-6"/>`,
+  map: `<path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20"/>`,
+  heart: `<path fill="currentColor" stroke="none" d="M12 20.7S3 15.3 3 9.1A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 9 1.7c0 6.2-9 11.6-9 11.6z"/>`,
+  sliders: `<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>`,
+  calendar: `<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>`,
+  bell: `<path fill="currentColor" stroke="none" d="M12 2.5a6 6 0 0 0-6 6v5l-2 3h16l-2-3v-5a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z"/>`,
+  hand: `<path fill="currentColor" stroke="none" d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10h.5V4a1.5 1.5 0 0 1 3 0v6h.5V5.5a1.5 1.5 0 0 1 3 0v8.5c0 4-2.7 7-6.5 7-2.7 0-4.4-1.4-5.6-3.6L4 13.3a1.4 1.4 0 0 1 2.3-1.5L8 14z"/>`,
+  circleHalf: `<circle cx="12" cy="12" r="8.5"/><path fill="currentColor" stroke="none" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/>`,
+  watch: `<rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-3h4.8L15 6M9 18l.6 3h4.8l.6-3"/>`,
+  info: `<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>`,
+  building: `<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 8h1.5M13.5 8H15M9 12h1.5M13.5 12H15M10.5 20.5v-4h3v4"/>`,
+  figureStrength: `<circle cx="12" cy="4.5" r="2" fill="currentColor" stroke="none"/><path d="M3 9.5h4M17 9.5h4M5 7.5v4M19 7.5v4M7 9.5h10M12 9.5V15M9 21l3-6 3 6"/>`,
+  figureArms: `<circle cx="12" cy="4.5" r="2" fill="currentColor" stroke="none"/><path d="M5 7.5l7 2.5 7-2.5M12 10v5M8.5 21l3.5-6 3.5 6"/>`,
+  rabbit: `<path d="M5 15.5c0-2.5 2.5-4 5.5-4h3c2.8 0 5 1.7 5 4 0 1.4-1.1 2.5-2.5 2.5H8.5M7 18h1.5M16 11.5c1.5-1 2.5-3.5 2-6.5-1.5.5-3 2.5-3.5 5M13 11c.5-2 0-4.5-1.5-6.5-1 1.5-1 4 0 6.5"/>`,
+};
+
+/** An icon as markup, `size` in em of the surrounding text, hidden from assistive technology. */
+export function icon(name: string, size = 1, className = ""): string {
+  return `<svg class="ic ${className}" viewBox="0 0 24 24" width="${size}em" height="${size}em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? ""}</svg>`;
+}

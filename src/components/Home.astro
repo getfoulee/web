@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import PhoneToday from "./PhoneToday.astro";
+import DemoApp from "./DemoApp.astro";
 import Watches from "./Watches.astro";
 import StoreButtons from "./StoreButtons.astro";
 import Icon from "./Icon.astro";
@@ -26,11 +26,10 @@ const news = latest(locale);
 const copy = {
   fr: {
     title: ["Bouge un peu,", "chaque jour."],
+    demo: "Touche l'écran : c'est l'app, en démo.",
     sub: "Marche, course, vélo, natation, renfo ou yoga : chaque jour actif fait grandir une série que tu n'as plus envie de casser. Lance ta séance d'un geste, suis-la jusqu'au poignet, et la journée est validée.",
     note: `Gratuite · iOS ${site.minimumOS} et watchOS ${site.minimumOS} ou plus récents · Sans compte`,
     news: "Nouveau",
-    live: "Marche · 1,6 km",
-    record: ["Nouveau record", "42 jours d'affilée"],
     marquee: ["Série", "Marche", "Course", "Vélo", "Natation", "Renfo", "Yoga", "Apple Watch", "Garmin", "Bilan", "Hydratation", "Santé"],
     streak: {
       kicker: "La série",
@@ -144,11 +143,10 @@ const copy = {
   },
   en: {
     title: ["Move a little,", "every day."],
+    demo: "Tap the screen: it's the app, as a demo.",
     sub: "Walking, running, cycling, swimming, strength or yoga: every active day grows a streak you won't want to break. Start your session in one tap, follow it right to your wrist, and the day is done.",
     note: `Free · iOS ${site.minimumOS} and watchOS ${site.minimumOS} or later · No account`,
     news: "New",
-    live: "Walk · 1.6 km",
-    record: ["New record", "42 days in a row"],
     marquee: ["Streak", "Walk", "Run", "Cycling", "Swim", "Strength", "Yoga", "Apple Watch", "Garmin", "Recap", "Hydration", "Health"],
     streak: {
       kicker: "The streak",
@@ -297,17 +295,9 @@ const privacyIcons = ["check", "server", "health"] as const;
 
       <div class="hero-visual">
         <div class="phone-wrap" data-reveal="load" style="--delay:0.15s">
-          <div class="floating"><PhoneToday /></div>
+          <DemoApp />
         </div>
-        <div class="float live theme-dark" data-reveal="load" style="--delay:0.6s" aria-hidden="true">
-          <span class="live-icon"><Icon name="walk" size={16} /></span>
-          <span class="live-text"><b class="numeric">18:42</b><small>{copy.live}</small></span>
-          <span class="live-ring"></span>
-        </div>
-        <div class="float record glass" data-reveal="load" style="--delay:0.8s" aria-hidden="true">
-          <Icon name="sparkles" size={16} />
-          <span><b>{copy.record[0]}</b><small>{copy.record[1]}</small></span>
-        </div>
+        <p class="demo-hint" data-reveal="load" style="--delay:0.5s"><Icon name="play" size={12} />{copy.demo}</p>
       </div>
     </div>
   </section>
@@ -720,75 +710,23 @@ const privacyIcons = ["check", "server", "health"] as const;
   .hero-visual {
     position: relative;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     font-size: min(16px, 3.9vw);
   }
 
-  .floating {
-    animation: float 7s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    50% { translate: 0 -14px; }
-  }
-
-  .float {
-    position: absolute;
+  .demo-hint {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: 20px;
+    justify-content: center;
+    gap: 8px;
+    margin: 22px 0 0;
+    color: var(--text-3);
     font-size: 0.85rem;
-    background: var(--glass);
   }
 
-  .float b {
-    display: block;
-    font-size: 0.95rem;
-  }
-
-  .float small {
-    display: block;
-    color: var(--text-2);
-    font-size: 0.75rem;
-  }
-
-  .live {
-    top: 30%;
-    left: -12%;
-    padding: 8px 12px 8px 8px;
-    border-radius: 999px;
-    background: #000;
-    box-shadow: 0 16px 40px rgb(0 0 0 / 0.6);
-  }
-
-  .live-icon {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: rgb(100 210 255 / 0.18);
-    color: var(--walk);
-  }
-
-  .live-ring {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: conic-gradient(var(--minutes) 0 72%, rgb(255 255 255 / 0.12) 72%);
-    mask: radial-gradient(circle, transparent 8px, #000 9px);
-  }
-
-  .record {
-    bottom: 20%;
-    right: -8%;
-    color: var(--streak-start);
-  }
-
-  .record b {
-    color: var(--text);
+  .demo-hint :global(svg) {
+    color: var(--accent-text);
   }
 
   /* ---------- Marquee ---------- */
@@ -1448,14 +1386,6 @@ const privacyIcons = ["check", "server", "health"] as const;
 
     .copy {
       max-width: none;
-    }
-
-    .live {
-      left: 0;
-    }
-
-    .record {
-      right: 0;
     }
 
     .privacy-points {
