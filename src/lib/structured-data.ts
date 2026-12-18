@@ -20,7 +20,7 @@ export const mobileApplication = {
   image: `${site.url}/app-icon-512.png`,
   operatingSystem: `iOS ${site.minimumOS}, watchOS ${site.minimumOS}`,
   applicationCategory: "HealthApplication",
-  inLanguage: "fr",
+  inLanguage: ["fr", "en"],
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   publisher: { "@id": organization["@id"] },
 };

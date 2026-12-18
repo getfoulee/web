@@ -19,6 +19,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // The Universal Links' fallback pages: a heading and the App Store, not for search.
+      filter: (page) => !/\/(ouvrir|bilan|hydratation)$/.test(page),
       // A page published in both languages lists both, as its hreflang links do.
       serialize(item) {
         const links = alternates(new URL(item.url).pathname).map(({ locale, path }) => ({
