@@ -270,6 +270,23 @@ for (const header of [
 }
 if (!rules.get("/*")?.some((header) => header.startsWith("Permissions-Policy:"))) failures.push("_headers: /* without Permissions-Policy");
 
+// The pages that show the app's documents run the same inline scripts as the
+// legal notice, which shows none: a script from a synced document would
+// otherwise pass, its hash added to the policy by the build.
+for (const [page, reference] of [
+  ["confidentialite.html", "mentions-legales.html"],
+  ["assistance/garmin.html", "mentions-legales.html"],
+  ["nouveautes.html", "mentions-legales.html"],
+  ["en/privacy.html", "en/legal-notice.html"],
+  ["en/support/garmin.html", "en/legal-notice.html"],
+  ["en/whats-new.html", "en/legal-notice.html"],
+]) {
+  const known = new Set(inlineScriptHashes(readFileSync(join(dist, reference), "utf8")));
+  for (const hash of inlineScriptHashes(readFileSync(join(dist, page), "utf8"))) {
+    if (!known.has(hash)) failures.push(`${page}: inline script ${hash} that ${reference} does not run, from the app's documents?`);
+  }
+}
+
 // Universal Links: the association file ships as JSON and names the app.
 const association = ".well-known/apple-app-site-association";
 if (!existsSync(join(dist, association))) failures.push(`${association}: missing`);

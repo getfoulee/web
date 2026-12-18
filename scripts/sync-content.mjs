@@ -45,6 +45,11 @@ for (const { from, to, links = {} } of copies) {
   }
   const unmapped = text.match(/\]\((?!https?:|\/|#)[^)]*\.md\)/);
   if (unmapped) throw new Error(`${from} links to another document with no address on the site: ${unmapped[0]}`);
+  // Astro keeps raw HTML in markdown, and the build allows every inline script
+  // it writes (src/integrations/csp.ts): a tag stops the copy instead. An
+  // autolink like <https://…> is not a tag.
+  const tag = from.endsWith(".md") && text.match(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>|<!--/i);
+  if (tag) throw new Error(`${from} holds raw HTML, which the site does not copy: ${tag[0]}`);
   update(to, text, from);
 }
 
