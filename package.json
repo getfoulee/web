@@ -23,7 +23,7 @@
     "test:visual": "playwright test visual"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "7.5.2"
   },
   "devDependencies": {
