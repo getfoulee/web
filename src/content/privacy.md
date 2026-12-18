@@ -44,7 +44,7 @@ détail de la séance : on y voit où elle a eu lieu, départ et arrivée
 compris. Pour dessiner cette carte, ton iPhone demande à Apple Plans les
 tuiles du quartier parcouru, comme pour toute carte de l'app.
 
-Tu choisis ce que l'image montre, dans Réglages › Apparence › « Parcours
+Tu choisis ce que l'image montre, dans Réglages › Confidentialité › « Parcours
 partagé » : la carte complète, la carte sans les 200 premiers et derniers
 mètres (pour ne pas montrer d'où tu pars, ton domicile par exemple), ou le
 tracé seul, sans carte. Au moment de partager, tu peux aussi mettre une
@@ -209,7 +209,8 @@ dans Santé. Rien n'est transmis, rien n'est conservé en dehors de la séance
 elle-même.
 
 Pendant une séance, le **baromètre** de l'iPhone et de l'Apple Watch mesure le
-dénivelé que tu gravis et celui que tu descends. Seuls ces deux totaux sont
+dénivelé que tu gravis et celui que tu descends, recalé sur l'altitude que
+l'appareil déduit du GPS quand il la connaît. Seuls ces deux totaux sont
 gardés : ils sont enregistrés avec la séance dans Santé, comme sa distance.
 
 ## Ce que Foulée ne fait pas
