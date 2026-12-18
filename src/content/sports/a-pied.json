@@ -1,0 +1,143 @@
+{
+  "order": 1,
+  "tint": "run",
+  "icon": "walk",
+  "fr": {
+    "slug": "a-pied",
+    "name": "À pied",
+    "title": "Marche, course, randonnée et trail",
+    "description": "Marche, course, randonnée et trail avec Foulée : l'allure en direct, chaque kilomètre, le dénivelé, et une série qui grandit à chaque sortie.",
+    "lead": "Une promenade, quelques kilomètres de course ou une journée en montagne : chaque sortie à pied fait avancer ta série, et Foulée te donne les chiffres qui comptent.",
+    "summary": "Ton allure en direct, chaque kilomètre et son temps, et le dénivelé en randonnée.",
+    "sports": [
+      "Marche",
+      "Course",
+      "Randonnée",
+      "Trail"
+    ],
+    "live": "Course · 24:18",
+    "main": [
+      "5'48\"",
+      "/km"
+    ],
+    "figures": [
+      [
+        "Distance",
+        "4,12 km"
+      ],
+      [
+        "Cadence",
+        "168 pas/min"
+      ],
+      [
+        "Cardio",
+        "152 bpm"
+      ]
+    ],
+    "highlights": [
+      [
+        "Marche ou course :",
+        "sur l'Apple Watch, Foulée suit ton allure. Si tu passes de l'une à l'autre, la montre ouvre une nouvelle séance, et Santé garde une marche et une course, pas une sortie mal étiquetée."
+      ],
+      [
+        "Ton allure, juste :",
+        "en direct dès que la montre a assez de mètres, avec ta cadence, et l'allure de chaque sport sur toute la sortie."
+      ],
+      [
+        "Chaque kilomètre :",
+        "un tapotement au poignet et, si tu veux, son temps annoncé dans tes écouteurs, portion de course comprise."
+      ],
+      [
+        "Ton parcours :",
+        "sur la carte, coloré par sport, avec un repère à chaque kilomètre et des flèches pour le sens."
+      ],
+      [
+        "En randonnée et en trail :",
+        "le dénivelé, lu par le baromètre et calé sur l'altitude GPS : une boucle redonne autant de montée que de descente. Une randonnée ne devient jamais une course."
+      ]
+    ],
+    "devices": [
+      [
+        "iPhone",
+        "Marche, course, randonnée, trail"
+      ],
+      [
+        "Apple Watch",
+        "Marche, course, randonnée, trail"
+      ],
+      [
+        "Garmin",
+        "Marche et course, avec l'app Connect IQ"
+      ]
+    ]
+  },
+  "en": {
+    "slug": "on-foot",
+    "name": "On foot",
+    "title": "Walking, running, hiking and trail",
+    "description": "Walking, running, hiking and trail with Foulée: your live pace, every kilometer, the climb, and a streak that grows with every outing.",
+    "lead": "A stroll, a few kilometers of running or a day in the mountains: every outing on foot moves your streak forward, and Foulée gives you the figures that matter.",
+    "summary": "Your live pace, every kilometer and its time, and the climb on a hike.",
+    "sports": [
+      "Walk",
+      "Run",
+      "Hike",
+      "Trail"
+    ],
+    "live": "Run · 24:18",
+    "main": [
+      "5'48\"",
+      "/km"
+    ],
+    "figures": [
+      [
+        "Distance",
+        "4.12 km"
+      ],
+      [
+        "Cadence",
+        "168 spm"
+      ],
+      [
+        "Heart",
+        "152 bpm"
+      ]
+    ],
+    "highlights": [
+      [
+        "Walk or run:",
+        "on Apple Watch, Foulée follows your gait. When you switch from one to the other, the watch opens a new session, and Health keeps a walk and a run, not one mislabeled outing."
+      ],
+      [
+        "The right pace:",
+        "live as soon as the watch has enough meters, with your cadence, and each sport's pace over the whole outing."
+      ],
+      [
+        "Every kilometer:",
+        "a tap on your wrist and, if you like, its time announced in your earphones, running stretch included."
+      ],
+      [
+        "Your route:",
+        "on the map, colored by sport, with a marker at each kilometer and arrows for the direction."
+      ],
+      [
+        "Hiking and trail:",
+        "the climb, read by the barometer and set against the GPS altitude: a loop gives back as much climb as descent. A hike never turns into a run."
+      ]
+    ],
+    "devices": [
+      [
+        "iPhone",
+        "Walk, run, hike, trail"
+      ],
+      [
+        "Apple Watch",
+        "Walk, run, hike, trail"
+      ],
+      [
+        "Garmin",
+        "Walk and run, with the Connect IQ app"
+      ]
+    ]
+  }
+}

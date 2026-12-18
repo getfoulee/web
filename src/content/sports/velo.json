@@ -1,0 +1,131 @@
+{
+  "order": 2,
+  "tint": "ride",
+  "icon": "bike",
+  "fr": {
+    "slug": "velo",
+    "name": "Vélo",
+    "title": "Le vélo avec Foulée",
+    "description": "Le vélo avec Foulée, dehors ou en salle : ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, la pause automatique, et ta série.",
+    "lead": "Un trajet, une balade ou une séance de home trainer : chaque sortie à vélo compte pour ta série, mesurée là où sont les capteurs.",
+    "summary": "Ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, et une pause toute seule à chaque arrêt.",
+    "sports": [
+      "Dehors",
+      "En salle"
+    ],
+    "live": "Vélo · 42:10",
+    "main": [
+      "24,6",
+      "km/h"
+    ],
+    "figures": [
+      [
+        "Distance",
+        "17,3 km"
+      ],
+      [
+        "Cadence",
+        "82 tr/min"
+      ],
+      [
+        "Puissance",
+        "165 W"
+      ]
+    ],
+    "highlights": [
+      [
+        "Ta vitesse :",
+        "en km/h pendant la sortie, puis la moyenne et la vitesse max dans son détail."
+      ],
+      [
+        "Tes capteurs :",
+        "sur l'Apple Watch, la vitesse, la cadence et la puissance que t'envoient tes capteurs Bluetooth de vélo."
+      ],
+      [
+        "La pause automatique :",
+        "dehors, ta sortie se met en pause à chaque arrêt et repart avec toi. Réglages › Objectifs › « Pause automatique » la coupe."
+      ],
+      [
+        "Sur l'iPhone :",
+        "une sortie dehors s'enregistre au GPS, avec son parcours ; ta montre apporte le reste."
+      ],
+      [
+        "En salle :",
+        "home trainer ou vélo d'appartement, sur l'Apple Watch, avec tes capteurs."
+      ]
+    ],
+    "devices": [
+      [
+        "iPhone",
+        "Dehors, au GPS"
+      ],
+      [
+        "Apple Watch",
+        "Dehors et en salle, avec tes capteurs"
+      ]
+    ]
+  },
+  "en": {
+    "slug": "cycling",
+    "name": "Cycling",
+    "title": "Cycling with Foulée",
+    "description": "Cycling with Foulée, outdoor or indoor: your speed in km/h, your Bluetooth sensors on Apple Watch, auto-pause, and your streak.",
+    "lead": "A commute, a ride or a session on the trainer: every ride counts for your streak, measured where the sensors are.",
+    "summary": "Your speed in km/h, your Bluetooth sensors on Apple Watch, and a pause on its own at every stop.",
+    "sports": [
+      "Outdoor",
+      "Indoor"
+    ],
+    "live": "Cycling · 42:10",
+    "main": [
+      "24.6",
+      "km/h"
+    ],
+    "figures": [
+      [
+        "Distance",
+        "17.3 km"
+      ],
+      [
+        "Cadence",
+        "82 rpm"
+      ],
+      [
+        "Power",
+        "165 W"
+      ]
+    ],
+    "highlights": [
+      [
+        "Your speed:",
+        "in km/h during the ride, then the average and top speed in its detail."
+      ],
+      [
+        "Your sensors:",
+        "on Apple Watch, the speed, cadence and power your Bluetooth bike sensors send."
+      ],
+      [
+        "Auto-pause:",
+        "outdoors, your ride pauses at every stop and starts again with you. Settings › Goals › “Auto-pause” turns it off."
+      ],
+      [
+        "On the iPhone:",
+        "an outdoor ride is recorded with GPS, with its route; your watch brings the rest."
+      ],
+      [
+        "Indoors:",
+        "trainer or exercise bike, on Apple Watch, with your sensors."
+      ]
+    ],
+    "devices": [
+      [
+        "iPhone",
+        "Outdoor, with GPS"
+      ],
+      [
+        "Apple Watch",
+        "Outdoor and indoor, with your sensors"
+      ]
+    ]
+  }
+}

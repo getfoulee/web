@@ -1,0 +1,258 @@
+---
+import Prose from "../layouts/Prose.astro";
+import LinkCard from "./LinkCard.astro";
+import Icon from "./Icon.astro";
+import { campaignLink } from "../lib/site";
+import { localePath, locales, pageLocale } from "../lib/i18n";
+import { sportPath } from "../lib/sport-paths";
+import { sports, type Sport } from "../lib/sports";
+
+/* One sport family's page, in each language: /sports/<slug> and
+   /en/sports/<slug>. Its text comes from src/content/sports/; the mockup is
+   drawn in the family's colour token, the app's own for that sport. */
+interface Props {
+  sport: Sport;
+}
+
+const { sport } = Astro.props;
+const locale = pageLocale(Astro.currentLocale);
+const others = (await sports(locale)).filter((other) => other.slug !== sport.slug);
+
+const copy = {
+  fr: {
+    kicker: "Tous tes sports",
+    store: "Gratuite, pour iPhone et Apple Watch",
+    watch: ["Apple Watch", "Foulée au poignet"],
+    faq: ["Ta série", "Quels sports comptent ?"],
+    measureTitle: "Ce que Foulée mesure",
+    whereTitle: "Où l'enregistrer",
+    counts: "Lancée dans Foulée ou dans une autre app, chaque séance enregistrée dans Santé fait avancer ta série.",
+    othersTitle: "Tes autres sports",
+  },
+  en: {
+    kicker: "Every sport",
+    store: "Free, for iPhone and Apple Watch",
+    watch: ["Apple Watch", "Foulée on your wrist"],
+    faq: ["Your streak", "Which sports count?"],
+    measureTitle: "What Foulée measures",
+    whereTitle: "Where to record it",
+    counts: "Started in Foulée or in another app, every workout saved in Health moves your streak forward.",
+    othersTitle: "Your other sports",
+  },
+}[locale];
+
+const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([label, value]) => `${label} ${value}`).join(", ")}`;
+---
+
+<Prose title={sport.title} description={sport.description}>
+  <p class="sport-kicker" style={`--tint:var(--${sport.tint})`}>
+    <span class="sport-icon"><Icon name={sport.icon} size={18} /></span>
+    {copy.kicker}
+  </p>
+  <h1>{sport.title}</h1>
+  <p class="lead">{sport.lead}</p>
+  <ul class="chips">
+    {sport.sports.map((name) => <li>{name}</li>)}
+  </ul>
+
+  <div class="mockup theme-dark" style={`--tint:var(--${sport.tint})`} role="img" aria-label={mockup}>
+    <p class="mock-head">
+      <span class="sport-icon"><Icon name={sport.icon} size={16} /></span>
+      {sport.live}
+    </p>
+    <p class="mock-main"><b class="numeric">{sport.main[0]}</b> <small>{sport.main[1]}</small></p>
+    <div class="mock-figures">
+      {
+        sport.figures.map(([label, value]) => (
+          <span>
+            <small>{label}</small>
+            <b class="numeric">{value}</b>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="cards">
+    <LinkCard href={campaignLink(locales[locale].appStore, "sport")} title="App Store" detail={copy.store} external />
+    <LinkCard href={localePath("/apple-watch", locale)} title={copy.watch[0]} detail={copy.watch[1]} />
+    <LinkCard href={`${localePath("/assistance", locale)}#sports`} title={copy.faq[0]} detail={copy.faq[1]} />
+  </div>
+
+  <h2>{copy.measureTitle}</h2>
+  <ul>
+    {
+      sport.highlights.map(([label, text]) => (
+        <li>
+          <strong>{label}</strong> {text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>{copy.whereTitle}</h2>
+  <dl class="facts">
+    {
+      sport.devices.map(([device, detail]) => (
+        <div>
+          <dt>{device}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p>{copy.counts}</p>
+
+  <h2>{copy.othersTitle}</h2>
+  <ul class="others">
+    {
+      others.map((other) => (
+        <li style={`--tint:var(--${other.tint})`}>
+          <a href={sportPath(other.slug, locale)}>
+            <span class="sport-icon">
+              <Icon name={other.icon} size={16} />
+            </span>
+            {other.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Prose>
+
+<style>
+  .sport-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: var(--accent-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sport-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--tint);
+    color: #fff;
+  }
+
+  /* Doubled to win over the prose lists' indent and bullets. */
+  .chips.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 0.5px solid var(--hairline);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .mockup {
+    max-width: 360px;
+    margin: 36px auto;
+    padding: 22px 24px 24px;
+    border-radius: var(--radius-card);
+    background: #000;
+    border: 0.5px solid var(--hairline);
+    box-shadow: var(--shadow);
+    color: #fff;
+  }
+
+  .mock-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: color-mix(in srgb, var(--tint) 70%, #fff);
+    font-weight: 700;
+  }
+
+  .mock-main {
+    margin: 18px 0 16px;
+    color: #fff;
+  }
+
+  .mock-main b {
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .mock-main small {
+    color: color-mix(in srgb, var(--tint) 70%, #fff);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .mock-figures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .mock-figures span {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .mock-figures small {
+    color: rgb(255 255 255 / 0.62);
+    font-size: 0.75rem;
+  }
+
+  .mock-figures b {
+    color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .others.others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .others li {
+    margin: 0;
+  }
+
+  .others a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 0.5px solid var(--hairline);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .others a:hover {
+    border-color: var(--tint);
+  }
+</style>

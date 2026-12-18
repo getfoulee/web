@@ -1,0 +1,12 @@
+---
+import SportPage from "../../components/SportPage.astro";
+import { sports, type Sport } from "../../lib/sports";
+
+export async function getStaticPaths() {
+  return (await sports("fr")).map((sport) => ({ params: { slug: sport.slug }, props: { sport } }));
+}
+
+const { sport } = Astro.props as { sport: Sport };
+---
+
+<SportPage sport={sport} />

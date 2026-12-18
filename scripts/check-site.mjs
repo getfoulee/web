@@ -1,7 +1,7 @@
 // Checks the built site in dist/: every page we publish is there, every
 // internal link and asset it points to exists, and each page carries the
 // metadata a share or a search needs. Run after `npm run build`.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { address, htmlFiles } from "./pages.mjs";
 import { inlineScriptHashes, policyLine } from "../src/lib/csp.mjs";
@@ -32,6 +32,11 @@ const pages = [
   "en/whats-new.html",
   "en/404.html",
 ];
+// One page per sport family in each language, from src/content/sports/.
+for (const file of readdirSync("src/content/sports").filter((name) => name.endsWith(".json"))) {
+  const sport = JSON.parse(readFileSync(join("src/content/sports", file), "utf8"));
+  pages.push(`sports/${sport.fr.slug}.html`, `en/sports/${sport.en.slug}.html`);
+}
 const failures = [];
 const analytics = process.env.ANALYTICS === "true";
 const headers = readFileSync(join(dist, "_headers"), "utf8");
