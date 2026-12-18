@@ -1,4 +1,5 @@
 import { site } from "./site";
+import { address } from "./pages.mjs";
 
 /** The site's languages, also their hreflang: French at the root, English under /en.
  *  The tagline and description are a page's defaults in that language; the
@@ -62,7 +63,7 @@ export function alternates(path: string): { locale: Locale; path: string }[] {
 
 /** The address a page is served at: the build writes /assistance.html and /index.html, Cloudflare serves them as /assistance and /. */
 export function servedPath(pathname: string): string {
-  return pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
+  return address(pathname).replace(/(.)\/$/, "$1");
 }
 
 /** Where the language switch leads from `path`: the same page in the other language, or that language's home while it has none. */

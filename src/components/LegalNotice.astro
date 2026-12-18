@@ -1,0 +1,69 @@
+---
+import Prose from "../layouts/Prose.astro";
+import { site } from "../lib/site";
+import { localePath, pageLocale } from "../lib/i18n";
+
+const locale = pageLocale(Astro.currentLocale);
+
+const copy = {
+  fr: {
+    title: "Mentions légales",
+    description: "L'éditeur et l'hébergeur de getfoulee.app.",
+    publisher: "Éditeur",
+    publisherText: "Ce site est édité par Matthieu Marquette, développeur de l'application Foulée, à titre personnel.",
+    contact: "Contact :",
+    host: "Hébergeur",
+    address: "101 Townsend St, San Francisco, CA 94107, États-Unis",
+    property: "Propriété intellectuelle",
+    propertyText:
+      "Le nom Foulée, son icône et les contenus de ce site appartiennent à leur auteur. Le code source de l'application est publié sous licence MIT sur",
+    trademarks:
+      "Apple, Apple Watch, iPhone et App Store sont des marques d'Apple Inc. Garmin et Connect IQ sont des marques de Garmin Ltd.",
+    data: "Données personnelles",
+    dataText: "Ce site mesure son audience sans cookie et ne collecte aucune donnée personnelle. Tout est détaillé dans la",
+    privacy: "politique de confidentialité",
+  },
+  en: {
+    title: "Legal notice",
+    description: "The publisher and the host of getfoulee.app.",
+    publisher: "Publisher",
+    publisherText: "This website is published by Matthieu Marquette, the developer of the Foulée app, in a personal capacity.",
+    contact: "Contact:",
+    host: "Host",
+    address: "101 Townsend St, San Francisco, CA 94107, United States",
+    property: "Intellectual property",
+    propertyText:
+      "The Foulée name, its icon and the content of this website belong to their author. The app's source code is published under the MIT license on",
+    trademarks: "Apple, Apple Watch, iPhone and App Store are trademarks of Apple Inc. Garmin and Connect IQ are trademarks of Garmin Ltd.",
+    data: "Personal data",
+    dataText: "This website measures its audience without cookies and collects no personal data. It is all explained in the",
+    privacy: "privacy policy",
+  },
+}[locale];
+---
+
+<Prose title={copy.title} description={copy.description}>
+  <h1>{copy.title}</h1>
+
+  <h2>{copy.publisher}</h2>
+  <p>
+    {copy.publisherText}<br />
+    {copy.contact} <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+
+  <h2>{copy.host}</h2>
+  <p>
+    Cloudflare, Inc.<br />
+    {copy.address}<br />
+    <a href={site.host} rel="noopener">cloudflare.com</a>
+  </p>
+
+  <h2>{copy.property}</h2>
+  <p>
+    {copy.propertyText}
+    <a href={site.repository} rel="noopener">GitHub</a>. {copy.trademarks}
+  </p>
+
+  <h2>{copy.data}</h2>
+  <p>{copy.dataText} <a href={localePath("/confidentialite", locale)}>{copy.privacy}</a>.</p>
+</Prose>

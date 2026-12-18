@@ -6,7 +6,4 @@ export const htmlFiles = readdirSync("dist", { recursive: true, encoding: "utf8"
   .map((file) => file.replaceAll("\\", "/"))
   .sort();
 
-/** The address a page is served at: `/`, `/assistance/garmin`. */
-export function address(file) {
-  return `/${file.replace(/(index)?\.html$/, "")}`;
-}
+export { address } from "../src/lib/pages.mjs";

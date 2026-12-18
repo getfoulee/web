@@ -7,6 +7,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site } from "../lib/site";
 import { shareCard } from "../lib/share-card.mjs";
+import { htmlFile } from "../lib/pages.mjs";
 
 const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
 
@@ -23,7 +24,7 @@ export default function shareImages(): AstroIntegration {
       "astro:build:done": async ({ dir, pages, logger }) => {
         let count = 0;
         for (const { pathname } of pages) {
-          const html = await readFile(new URL(`${pathname.replace(/\/$/, "") || "index"}.html`, dir), "utf8");
+          const html = await readFile(new URL(htmlFile(pathname), dir), "utf8");
           const image = meta(html, "og:image");
           const title = meta(html, "og:image:alt");
           const url = meta(html, "og:url");
