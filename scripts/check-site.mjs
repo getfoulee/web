@@ -250,6 +250,15 @@ for (const [pattern, headers] of rules) {
   if (!pattern.includes("pages.dev") && headers.some((header) => header.startsWith("X-Robots-Tag"))) failures.push(`_headers: ${pattern} hides getfoulee.app from search engines`);
 }
 
+// Files without a hash in their name: cached a day, never immutable.
+for (const pattern of ["/captures/*", "/apercus/*", "/badges/*", "/partage/*", "/presse/*", "/app-icon-*"]) {
+  const cache = rules.get(pattern)?.find((header) => header.startsWith("Cache-Control:"));
+  if (!cache?.includes("max-age=86400")) failures.push(`_headers: ${pattern} is not cached a day`);
+  if (cache?.includes("immutable")) failures.push(`_headers: ${pattern} is immutable but keeps its name when it changes`);
+}
+// FLoC is gone: Chrome warns about interest-cohort on every page.
+if (headers.includes("interest-cohort")) failures.push("_headers: Permissions-Policy still names interest-cohort");
+
 // Universal Links: the association file ships as JSON and names the app.
 const association = ".well-known/apple-app-site-association";
 if (!existsSync(join(dist, association))) failures.push(`${association}: missing`);
