@@ -1,5 +1,195 @@
 [
   {
+    "version": "1.74.1",
+    "date": "2026-12-23",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Le bouton « Démarrer » reste en bas.",
+          "text": "En faisant défiler l'accueil, le bouton du bas pouvait ne pas apparaître, ou apparaître puis disparaître aussitôt. Il s'affiche maintenant dès que celui du haut quitte l'écran, et il y reste."
+        }
+      ],
+      "en": [
+        {
+          "title": "The start button stays at the bottom.",
+          "text": "When you scrolled the home, the bottom button could fail to show, or show and vanish at once. It now appears as soon as the top one leaves the screen, and stays."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.74.0",
+    "date": "2026-12-23",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Plus rien ne se perd.",
+          "text": "Si Santé refuse une sortie, l'écran de fin la garde et propose « Réessayer » ; un verre non enregistré te dit pourquoi."
+        },
+        {
+          "title": "Ton domicile reste caché.",
+          "text": "« Départ et arrivée masqués » efface tout ce qui passe à moins de 200 m du départ et de l'arrivée, même sur une boucle ; avec « Parcours seul », la carte n'est plus proposée."
+        },
+        {
+          "title": "Partager une photo.",
+          "text": "Tu choisis la photo avant de partager, et Foulée te prévient si elle ne peut pas être lue."
+        },
+        {
+          "title": "Grand texte, rien de coupé.",
+          "text": "À toutes les tailles de texte, la fin de l'accueil, les feuilles, les rangées de chiffres et les boutons de fin de séance restent entiers."
+        },
+        {
+          "title": "Plus lisible.",
+          "text": "« J'ai bu » et les messages sur fond sarcelle ou orange sont écrits en encre."
+        },
+        {
+          "title": "Un accueil qui suit l'heure.",
+          "text": "La cloche des rappels reste là avec une Apple Watch, le compte à rebours avance tout seul, et ta dernière sortie dit quand elle a eu lieu."
+        },
+        {
+          "title": "Plus sobre.",
+          "text": "Moins de lectures dans Santé, des widgets rechargés seulement quand ils changent, une position réutilisée pendant 15 minutes, et une séance plus légère pour la batterie, sur l'iPhone comme sur la montre."
+        },
+        {
+          "title": "Finitions.",
+          "text": "La séance suivie depuis la montre et les écrans vides prennent la nouvelle police, chaque feuille suit le thème choisi, et les dates suivent la langue de l'app."
+        },
+        {
+          "title": "Confidentialité.",
+          "text": "La politique dit précisément ce que Foulée écrit dans Santé et garde sur ton iPhone."
+        }
+      ],
+      "en": [
+        {
+          "title": "Nothing gets lost.",
+          "text": "If Health refuses an outing, the end screen keeps it and offers \"Try again\"; a glass that was not saved tells you why."
+        },
+        {
+          "title": "Your home stays hidden.",
+          "text": "\"Start and finish hidden\" removes everything within 200 m of the start and the finish, even on a loop; with \"Route only\", the map is no longer offered."
+        },
+        {
+          "title": "Share a photo.",
+          "text": "You pick the photo before sharing, and Foulée tells you when it cannot be read."
+        },
+        {
+          "title": "Large text, nothing cut off.",
+          "text": "At every text size, the end of the home screen, the sheets, the rows of figures and the end-of-session buttons stay whole."
+        },
+        {
+          "title": "Easier to read.",
+          "text": "\"Had a glass\" and the messages on teal or orange are written in ink."
+        },
+        {
+          "title": "A home that keeps time.",
+          "text": "The reminders' bell stays with an Apple Watch, the countdown moves on its own, and your last outing says when it was."
+        },
+        {
+          "title": "Lighter.",
+          "text": "Fewer Health reads, widgets reloaded only when they change, a location reused for 15 minutes, and a session easier on the battery, on the iPhone and on the watch."
+        },
+        {
+          "title": "Finishing touches.",
+          "text": "The session followed from the watch and the empty screens take the new typeface, every sheet follows the chosen theme, and dates follow the app's language."
+        },
+        {
+          "title": "Privacy.",
+          "text": "The policy says exactly what Foulée writes to Health and keeps on your iPhone."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.73.0",
+    "date": "2026-12-23",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Une nouvelle allure.",
+          "text": "L'iPhone change de visage : des couleurs plus chaudes (encre, piste, lilas, soleil), une nouvelle police, et une illustration pour chacun de tes sports."
+        },
+        {
+          "title": "Un accueil centré sur ta journée.",
+          "text": "Ta carte d'objectif montre les minutes et les pas en deux pistes, « Démarrer » juste dessous, puis les jours de ta semaine et ta dernière sortie illustrée."
+        },
+        {
+          "title": "Choisir avant de partir.",
+          "text": "« Quel sport ? » sépare le choix du sport du départ : tu choisis, puis tu lances."
+        },
+        {
+          "title": "Une séance qui se lit d'un coup d'œil.",
+          "text": "La durée d'abord, « Pause » en jaune à gauche, « Arrêter » à part à droite, toujours en appui long."
+        },
+        {
+          "title": "Un Bilan plus clair.",
+          "text": "Tes jours d'affilée en tête sur l'illustration de ta dernière sortie, puis ta semaine en barres et tes séances."
+        },
+        {
+          "title": "Une fin de séance à ton image.",
+          "text": "Le résumé et le détail s'ouvrent sur l'illustration de ton sport, avec la durée en grand et tes chiffres dessous."
+        },
+        {
+          "title": "Widgets et écran verrouillé assortis.",
+          "text": "Les widgets et l'activité en direct prennent les mêmes couleurs ; mets en pause ou reprends ta sortie depuis l'écran verrouillé."
+        },
+        {
+          "title": "Plus lisible pour tout le monde.",
+          "text": "Les petits textes et les widgets suivent la taille de texte choisie, chaque bouton répond sur 44 pt, et rien ne bouge sous « Réduire les animations »."
+        },
+        {
+          "title": "Des mots simples et constants.",
+          "text": "Une seule façon de dire chaque action, « jours d'affilée » pour ta série, « séance » sauf dehors, et un conseil clair quand Santé ne répond pas."
+        },
+        {
+          "title": "Sur la montre.",
+          "text": "Le résumé s'affiche tout de suite, le sport détecté reste jusqu'au bout, l'eau est à deux balayages, et la montre te prévient avant que la batterie n'arrête ta sortie."
+        }
+      ],
+      "en": [
+        {
+          "title": "A new look.",
+          "text": "The iPhone gets a new face: warmer colours (ink, track, lilac, sun), a new typeface, and an illustration for each of your sports."
+        },
+        {
+          "title": "A home built around your day.",
+          "text": "Your goal card shows minutes and steps as two tracks, \"Start\" right below, then your week's days and your last outing, illustrated."
+        },
+        {
+          "title": "Choose before you go.",
+          "text": "\"Which sport?\" keeps choosing a sport apart from starting it: you pick, then you start."
+        },
+        {
+          "title": "A session you read at a glance.",
+          "text": "Duration first, \"Pause\" in yellow on the left, \"Stop\" apart on the right, still held."
+        },
+        {
+          "title": "A clearer Summary.",
+          "text": "Your days in a row up top over your last outing's illustration, then your week as bars and your sessions."
+        },
+        {
+          "title": "An end of session that looks like you.",
+          "text": "The summary and the detail open on your sport's illustration, the duration large and your figures below."
+        },
+        {
+          "title": "Matching widgets and Lock Screen.",
+          "text": "Widgets and the Live Activity take the same colours; pause or resume your outing from the Lock Screen."
+        },
+        {
+          "title": "Easier to read for everyone.",
+          "text": "Small text and widgets follow your text size, every button answers on 44 pt, and nothing moves under Reduce Motion."
+        },
+        {
+          "title": "Plain, consistent words.",
+          "text": "One way to say each action, \"days in a row\" for your streak, and clear advice when Health doesn't answer."
+        },
+        {
+          "title": "On the watch.",
+          "text": "The summary shows at once, the detected sport stays until the end, water is two swipes away, and the watch warns you before the battery ends your outing."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.72.0",
     "date": "2026-12-17",
     "highlights": {
