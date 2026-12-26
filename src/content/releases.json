@@ -1,5 +1,129 @@
 [
   {
+    "version": "1.76.0",
+    "date": "2026-12-25",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Foulée en anglais, jusqu'aux unités.",
+          "text": "Miles, pieds, livres et onces selon ta région : sur l'iPhone, la montre, les widgets, les annonces vocales et la montre Garmin. En France, rien ne change."
+        },
+        {
+          "title": "Les sports de ta montre depuis l'iPhone.",
+          "text": "Dans « Autre sport », la section « Sur ta montre » lance au poignet la piscine, l'eau libre, le triathlon, le ski ou le vélo d'intérieur."
+        },
+        {
+          "title": "Un badge « Bêta ».",
+          "text": "Il marque les sports et la montre Garmin encore en rodage : natation, triathlon, sports de neige."
+        },
+        {
+          "title": "« Démarrer » toujours à portée.",
+          "text": "Quand tu fais défiler l'accueil, le bouton te suit en bas de l'écran, sans clignoter."
+        },
+        {
+          "title": "Des portions au mile.",
+          "text": "Là où l'on compte en miles, tes temps intermédiaires et leurs annonces tombent à chaque mile."
+        }
+      ],
+      "en": [
+        {
+          "title": "Foulée in English, down to the units.",
+          "text": "Miles, feet, pounds and fluid ounces where your region uses them: on the iPhone, the watch, the widgets, the spoken announcements and the Garmin watch."
+        },
+        {
+          "title": "Your watch's sports from the iPhone.",
+          "text": "In \"Other sport\", the \"On your watch\" section starts a pool swim, open water, a triathlon, skiing or an indoor ride on your wrist."
+        },
+        {
+          "title": "A \"Beta\" badge.",
+          "text": "It marks the sports and the Garmin watch still being broken in: swimming, triathlon, snow sports."
+        },
+        {
+          "title": "\"Start\" always within reach.",
+          "text": "When you scroll the home screen, the button follows you at the bottom, without flickering."
+        },
+        {
+          "title": "Splits per mile.",
+          "text": "Where distances are in miles, your split times and their announcements come at every mile."
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.75.0",
+    "date": "2026-12-25",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Un nouveau visage.",
+          "text": "Foulée a son symbole : une chaussure, une vague, un soleil. Il est sur l'icône, sur l'accueil et sur ta montre. Six couleurs d'icône au choix dans Réglages, Affichage."
+        },
+        {
+          "title": "Une sortie ne se perd plus.",
+          "text": "Sur l'iPhone, ta sortie est écrite pendant qu'elle se déroule : si l'app se ferme, elle reprend avec sa distance et son parcours. Si une séance démarre sur ta montre, la sortie de l'iPhone est enregistrée avant de lui céder la place. « Arrêter » ne reste plus bloqué."
+        },
+        {
+          "title": "La montre, plus sûre.",
+          "text": "Une pause pendant un changement de sport garde le bon sport, un changement de sport ne peut plus bloquer « Arrêter », et une montée lente à vélo ne se met plus en pause."
+        },
+        {
+          "title": "Des chiffres justes.",
+          "text": "Une séance à cheval sur minuit est partagée entre les deux jours, ta série tient dans tous les fuseaux horaires, et une lecture ratée de Santé ne remet plus l'accueil à zéro."
+        },
+        {
+          "title": "Un accueil plus léger.",
+          "text": "Sous ta dernière sortie, une seule ligne : distance et calories. Touche tes minutes ou tes pas pour ouvrir leurs statistiques. La cloche dit si les rappels sont autorisés."
+        },
+        {
+          "title": "Des widgets qui disent vrai.",
+          "text": "Les pas affichés ont été mesurés, « Il y a 3 min » donne l'heure de la mesure, et l'activité en direct prévient quand elle n'est plus à jour."
+        },
+        {
+          "title": "Des réglages plus clairs.",
+          "text": "Apparence et confidentialité sont réunies dans « Affichage », le rappel de séance se règle dans Notifications, et « Ta montre » dit ce qui manque."
+        },
+        {
+          "title": "Séance suivie depuis la montre.",
+          "text": "Le même écran que pour une séance sur l'iPhone, avec les chiffres de ton sport, et un message quand ta montre ne répond plus."
+        }
+      ],
+      "en": [
+        {
+          "title": "A new face.",
+          "text": "Foulée has its symbol: a shoe, a wave, a sun. It is on the icon, on the home screen and on your watch. Six icon colours to choose from in Settings, Display."
+        },
+        {
+          "title": "An outing no longer gets lost.",
+          "text": "On the iPhone, your outing is written down while it runs: if the app closes, it picks up again with its distance and its route. If a session starts on your watch, the iPhone's outing is saved before it steps aside. \"Stop\" no longer hangs."
+        },
+        {
+          "title": "A safer watch.",
+          "text": "A pause during a change of sport keeps the right sport, a change of sport can no longer block \"Stop\", and a slow climb on a bike no longer pauses."
+        },
+        {
+          "title": "Figures you can trust.",
+          "text": "A session across midnight is shared between the two days, your streak holds in every time zone, and a failed Health read no longer resets the home screen to zero."
+        },
+        {
+          "title": "A lighter home screen.",
+          "text": "Under your last outing, a single line: distance and calories. Tap your minutes or your steps to open their statistics. The bell tells you whether reminders are allowed."
+        },
+        {
+          "title": "Widgets that tell the truth.",
+          "text": "The steps shown were measured, \"3 min ago\" gives the time of the measurement, and the Live Activity says when it is out of date."
+        },
+        {
+          "title": "Clearer settings.",
+          "text": "Appearance and privacy are together under \"Display\", the session reminder is set in Notifications, and \"Your watch\" says what is missing."
+        },
+        {
+          "title": "Session followed from the watch.",
+          "text": "The same screen as a session on the iPhone, with your sport's figures, and a message when your watch stops answering."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.74.1",
     "date": "2026-12-23",
     "highlights": {
