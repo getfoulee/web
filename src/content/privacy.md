@@ -21,26 +21,32 @@ en piscine, tes longueurs et tes mouvements de bras. Ces données servent unique
 afficher tes statistiques et tes séances dans l'app, et à compter tes jours d'affilée. Ton
 poids sert seulement à estimer les calories d'une séance lancée sur l'iPhone ; sans
 lui, l'estimation suppose 70 kg.
+Pendant une sortie lancée sur l'iPhone, si tu as jumelé une ceinture, un brassard ou
+des écouteurs qui mesurent ta fréquence cardiaque, iOS l'enregistre dans Santé et Foulée
+la lit pour l'afficher en direct.
 L'écran Hydratation affiche aussi chaque verre du jour avec le nom de l'app qui
 l'a enregistré dans Santé.
 
 Foulée **écrit** aussi dans l'app Santé, si tu le souhaites : tes séances
 (avec leur parcours quand ce sont des sorties enregistrées sur
-l'Apple Watch) et l'eau que tu enregistres dans le suivi d'hydratation.
+l'Apple Watch ou l'iPhone) et l'eau que tu enregistres dans le suivi d'hydratation.
 Pendant une séance lancée sur l'**Apple Watch**, la montre y écrit aussi les
 mesures prises pendant la séance, selon le sport : fréquence cardiaque,
 calories actives, pas, distance (à pied, à vélo, à la nage ou sur les
 pistes), et, pour le vélo, la vitesse, la cadence et la puissance d'un
 capteur Bluetooth ; pour la nage, tes mouvements de bras. Une séance lancée
-sur l'iPhone n'écrit que la séance elle-même, pour ne pas compter deux fois
+sur l'iPhone n'écrit que la séance elle-même et son parcours, pour ne pas compter deux fois
 tes pas et ta distance.
 Quand tu **annules un verre**, Foulée supprime de Santé l'enregistrement
 qu'elle vient d'écrire, et seulement celui-là : Santé ne permet pas à une app
 de supprimer les données écrites par une autre.
 De même, « Supprimer la séance » dans le détail d'une séance n'existe que
 pour une séance que Foulée a écrite, sur l'iPhone ou l'Apple Watch : la
-séance elle-même part de Santé et des écrans de Foulée ; les mesures prises
-pendant (pas, distance, fréquence cardiaque) restent dans Santé. Une séance annulée sur la montre avant d'être enregistrée n'est
+séance elle-même part de Santé et des écrans de Foulée, avec les mesures que
+Foulée a écrites pendant (pas, distance, calories, fréquence cardiaque). iOS te
+demande alors l'autorisation pour ces mesures ; si tu refuses, seule la séance
+part. Les mesures que Santé attribue à ta montre elle-même restent dans Santé :
+Foulée n'a pas le droit de les retirer. Une séance annulée sur la montre avant d'être enregistrée n'est
 jamais écrite dans Santé.
 
 Quand tu **partages une séance** ou ton Bilan, Foulée dessine l'image sur
@@ -72,7 +78,7 @@ La **copie des widgets** est ce que l'app range dans son groupe d'apps, sur
 ton iPhone, pour que ses widgets l'affichent même écran verrouillé : les
 chiffres du jour (pas, minutes, distance, calories actives, eau) et l'heure
 de leur relevé, tes jours
-d'affilée, tes objectifs et tes réglages d'hydratation, ton choix marche /
+d'affilée et les dates de ta pause en cours, tes objectifs et tes réglages d'hydratation, ton choix marche /
 course, ton créneau de sortie, le sport que « Démarrer » lance et la dernière
 météo affichée (température et ciel, avec son heure, sans ta position). Elle ne quitte pas
 ton iPhone ; supprimer Foulée l'efface.
@@ -181,6 +187,14 @@ série, et restent sur ton appareil.
 **Elle ne sert à rien sans l'app iPhone.** Installée seule, elle se contente
 d'afficher tes compteurs du jour sur la montre.
 
+## Capteur de foulée
+
+Si tu choisis un capteur de foulée dans Réglages › Ta montre › Capteurs, ton iPhone s'y
+connecte **en Bluetooth**, directement, pendant tes marches et tes courses. Foulée y lit
+ta vitesse, ta cadence et ta puissance pour les afficher ; elles ne sont ni enregistrées
+ni envoyées. Foulée ne garde que le nom du capteur et son identifiant sur cet iPhone,
+jusqu'à ce que tu touches « Oublier ». Sans capteur choisi, elle n'en cherche aucun.
+
 ## Localisation
 
 Avec ton autorisation (« lorsque l'app est active »), Foulée utilise ta
@@ -206,7 +220,8 @@ environ) est transmise à **Apple WeatherKit**, qui
 renvoie les conditions locales (voir la
 [politique de confidentialité d'Apple](https://www.apple.com/legal/privacy/)).
 
-Le parcours d'une sortie faite avec l'**Apple Watch** est enregistré **dans
+Le parcours d'une sortie faite avec l'**Apple Watch** ou avec
+l'**iPhone** est enregistré **dans
 l'app Santé**, avec la séance, comme le fait l'app Forme d'Apple : c'est ce qui
 permet de le revoir sur une carte dans Foulée, dans Forme ou dans toute app à
 laquelle tu donnes accès à Santé. Il reste sur tes appareils, dans Santé, que
@@ -219,8 +234,9 @@ même façon, dans un fichier de l'app sur l'iPhone, ce que la sortie a mesuré
 jusque-là (heure de début, sport, durée, distance, dénivelé, pas, pauses et
 parcours, et ton poids lu au départ pour estimer les calories), pour le retrouver si l'app s'arrête en cours de route. Ce fichier est
 effacé quand la sortie est enregistrée dans Santé, annulée ou abandonnée ; si
-Santé refuse la sortie, elle y attend jusqu'à ce que Santé l'ait. Le parcours
-tracé par l'iPhone n'est pas conservé après la sortie.
+Santé refuse la sortie, elle y attend, avec son parcours, jusqu'à ce que Santé
+l'ait. Si tu refuses à Foulée d'écrire les parcours dans Santé, la sortie y est
+enregistrée sans carte, et son parcours n'est conservé nulle part.
 
 ## Mouvement et forme
 
@@ -302,7 +318,8 @@ compte iCloud les reçoivent.
 
 **Ce qui passe par iCloud** :
 
-- tes **réglages** : jours actifs, créneau, objectifs de pas et de
+- tes **réglages** : jours actifs, dates de tes pauses (jamais leur raison,
+  que Foulée ne demande pas), créneau, objectifs de pas et de
   minutes, choix marche / course, sports favoris, thème, notifications
   (rappels, bilan, séance), hydratation (activée ou non, objectif, taille d'un
   verre, rappels et leurs horaires), « Parcours partagé », la pause automatique

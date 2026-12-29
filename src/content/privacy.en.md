@@ -19,25 +19,29 @@ the speed, cadence and power a Bluetooth sensor sends, if you have one; during
 a pool session, your lengths and your arm strokes. This data is used
 only to show your statistics and your sessions in the app, and to work out your
 streak. Your weight is used only to estimate the calories of a session started
-on the iPhone; without it, the estimate assumes 70 kg. The
+on the iPhone; without it, the estimate assumes 70 kg. During an
+outing started on the iPhone, if you paired a strap, an armband or earphones that
+measure your heart rate, iOS saves it to Health and Foulée reads it to show it live. The
 Hydration screen also shows each of the day's glasses with the name of the app
 that logged it in Health.
 
 Foulée also **writes** to the Health app, if you want it to: your sessions (as
-workouts, with their route when they are outings recorded on the Apple Watch) and the
+workouts, with their route when they are outings recorded on the Apple Watch or the iPhone) and the
 water you log in the hydration tracker. During a session started on the **Apple
 Watch**, the watch also writes the samples taken during it, depending on the
 sport: heart rate, active calories, steps, distance (on foot, cycling,
 swimming or on the slopes), and, for a ride, the speed, cadence and power of a
 Bluetooth sensor; for a swim, your arm strokes. A session started on the
-iPhone writes only the workout itself, so your steps and distance are not
+iPhone writes only the workout itself and its route, so your steps and distance are not
 counted twice. When you **undo a glass**, Foulée
 deletes from Health the entry it has just written, and only that one: Health
 does not let an app delete data written by another.
 Likewise, "Supprimer la séance" in a session's detail exists only for a
 session Foulée wrote, on the iPhone or the Apple Watch: the workout itself
-leaves Health and Foulée's screens; the samples taken during it (steps,
-distance, heart rate) stay in Health. A session
+leaves Health and Foulée's screens, with the samples Foulée wrote during it
+(steps, distance, calories, heart rate). iOS then asks you for permission over
+those samples; if you refuse, only the workout goes. The samples Health credits
+to your watch itself stay in Health: Foulée may not remove them. A session
 cancelled on the watch before it is saved is never written to Health.
 
 When you **share a session** or your Bilan, Foulée draws the picture on
@@ -66,7 +70,7 @@ last three are described below.
 The **widgets' copy** is what the app puts in its app group, on your iPhone,
 so that its widgets can show it even with the screen locked: the day's figures
 (steps, minutes, distance, active calories, water) and the time they were
-read, your streak, your goals
+read, your streak and the dates of the break under way, your goals
 and your hydration settings, your walk / run choice, your outing window, the
 sport "Démarrer" starts and the last weather shown (temperature and sky,
 with its time, without your location). It does not leave your iPhone; deleting Foulée erases
@@ -169,6 +173,14 @@ your device.
 **It is of no use without the iPhone app.** Installed on its own, it only shows
 your day's counters on the watch.
 
+## Foot pod
+
+If you choose a foot pod in Settings › Your watch › Sensors, your iPhone connects to it
+**over Bluetooth**, directly, during your walks and runs. Foulée reads your speed, cadence
+and power from it to show them; they are neither saved nor sent. Foulée keeps only the
+sensor's name and its identifier on this iPhone, until you tap "Forget". Without a chosen
+sensor, it looks for none.
+
 ## Location
 
 With your permission ("while using the app"), Foulée uses your location for two
@@ -192,8 +204,8 @@ a kilometre) is sent to **Apple WeatherKit**, which
 returns the local conditions (see
 [Apple's privacy policy](https://www.apple.com/legal/privacy/)).
 
-The route of an outing made with the **Apple Watch** is saved **in the Health
-app**, with the workout, as Apple's Fitness app does: that is what lets you see
+The route of an outing made with the **Apple Watch** or the **iPhone** is saved
+**in the Health app**, with the workout, as Apple's Fitness app does: that is what lets you see
 it again on a map in Foulée, in Fitness or in any app you give access to Health.
 It stays on your devices, in Health, which you fully control, and is sent to no
 one. During the outing, the watch also keeps a copy in a file of the app, on the
@@ -205,7 +217,8 @@ distance, elevation, steps, pauses and route, and your weight read at the
 start to estimate the calories), to recover it if the app stops
 along the way. This file is erased when the outing is saved in Health,
 cancelled or abandoned; if Health refuses the outing, it waits there until
-Health has it. The route traced by the iPhone is not kept after the outing.
+Health has it, with its route. If you don't allow Foulée to write routes to
+Health, the outing is saved there without a map, and its route is kept nowhere.
 
 ## Motion and fitness
 
@@ -285,7 +298,8 @@ them.
 
 **What goes through iCloud**:
 
-- your **settings**: active days, time slot, step and minute goals, walk / run
+- your **settings**: active days, the dates of your breaks (never their
+  reason, which Foulée does not ask for), time slot, step and minute goals, walk / run
   choice, favourite sports, theme, notifications (reminders, summary, session),
   hydration (on or off, goal, glass size, reminders and their hours),
   "Shared route", the ride's automatic pause at stops and the kilometre

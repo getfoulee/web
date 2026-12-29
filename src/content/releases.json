@@ -1,5 +1,47 @@
 [
   {
+    "version": "1.77.0",
+    "date": "2026-12-28",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Ta série à sauver.",
+          "text": "À partir de 18 h, un jour où tu as prévu de bouger, le widget Série et la complication de la montre te préviennent si ton objectif n'est pas encore atteint. Jamais un jour de repos."
+        },
+        {
+          "title": "Reprise à vélo plus fiable.",
+          "text": "Si l'app de la montre redémarre pendant une sortie à vélo, elle attend de retrouver le GPS avant de se mettre en pause toute seule."
+        },
+        {
+          "title": "Lisible en très grand.",
+          "text": "Avec les plus grandes tailles de texte, le titre de l'accueil et les légendes de la séance ne sont plus coupés."
+        },
+        {
+          "title": "Plus clair sur tes données.",
+          "text": "La demande d'accès à Santé précise que seuls les liens entre tes séances fusionnées passent par ton iCloud."
+        }
+      ],
+      "en": [
+        {
+          "title": "Your streak to save.",
+          "text": "From 6 pm, on a day you planned to move, the Streak widget and the watch complication let you know if your goal isn't met yet. Never on a rest day."
+        },
+        {
+          "title": "More reliable rides after a restart.",
+          "text": "If the watch app restarts during a ride, it waits to find GPS again before pausing by itself."
+        },
+        {
+          "title": "Readable at the largest sizes.",
+          "text": "With the largest text sizes, the home title and the session captions are no longer cut."
+        },
+        {
+          "title": "Clearer about your data.",
+          "text": "The Health access request says that only the links between the workouts you merged go through your iCloud."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.76.1",
     "date": "2026-12-26",
     "highlights": {
