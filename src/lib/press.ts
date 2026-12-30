@@ -48,20 +48,20 @@ export const press = {
       {
         title: "En une phrase",
         paragraphs: [
-          "Foulée est une app gratuite pour iPhone, Apple Watch et Garmin qui transforme chaque jour actif en une série qu'on n'a plus envie de casser : marche, course, vélo, natation, renfo ou yoga, tout compte.",
+          "Foulée est une app gratuite pour iPhone, Apple Watch et Garmin qui aide à bouger un peu chaque jour et compte les jours d'affilée où l'objectif est tenu : marche, course, vélo, natation, renfo ou yoga, tout compte.",
         ],
       },
       {
         title: "En un paragraphe",
         paragraphs: [
-          "Foulée est une app gratuite pour iPhone, Apple Watch et Garmin qui aide à bouger un peu chaque jour. On fixe un objectif de minutes d'activité, et chaque séance enregistrée dans Santé le remplit, quel que soit le sport : chaque journée réussie fait grandir la série. Foulée enregistre elle-même la marche, la course, la randonnée, le vélo, la natation, le renfo, le yoga ou le ski, et montre pour chaque sport les chiffres qui comptent, jusqu'au poignet. Sans compte ni serveur : les données restent sur les appareils, et le code est ouvert.",
+          "Foulée est une app gratuite pour iPhone, Apple Watch et Garmin qui aide à bouger un peu chaque jour. On fixe un objectif de minutes d'activité, et chaque séance enregistrée dans Santé le remplit, quel que soit le sport : chaque journée réussie s'ajoute aux jours d'affilée. Foulée enregistre elle-même la marche, la course, la randonnée, le vélo, la natation, le renfo, le yoga ou le ski, et montre pour chaque sport les chiffres qui comptent, jusqu'au poignet. Sans compte ni serveur : les données restent sur les appareils, et le code est ouvert.",
         ],
       },
       {
         title: "En détail",
         paragraphs: [
-          "Foulée est une app gratuite pour iPhone et Apple Watch, avec une app Connect IQ pour les montres Garmin. Son idée tient en une phrase : bouger un peu, chaque jour. On fixe un objectif de minutes d'activité ; chaque séance enregistrée dans Santé le remplit, même lancée depuis une autre app, et chaque jour où il est atteint allonge la série. Si la journée n'est pas validée, un rappel arrive le soir, ou juste avant le créneau choisi.",
-          "« Démarrer » relance le dernier sport d'un geste. Foulée enregistre la marche, la course, la randonnée, le trail, le vélo dehors ou en salle, la natation en piscine ou en eau libre, le triathlon, le ski, le renfo, le HIIT, le yoga et les machines de salle, et chaque écran parle du sport pratiqué : l'allure à pied, la vitesse à vélo, les longueurs à la piscine, les séries et le repos en salle. Sur l'Apple Watch, Foulée reconnaît quand on passe de la marche à la course : Santé reçoit une marche et une course, chacune sous le bon sport. Une séance lancée sur la montre s'affiche sur l'iPhone, et l'inverse ; une Live Activity garde l'essentiel sur l'écran verrouillé. Sur une Garmin, l'app Connect IQ affiche la série, la met sur le cadran, lance marches et courses et les envoie à l'iPhone.",
+          "Foulée est une app gratuite pour iPhone et Apple Watch, avec une app Connect IQ pour les montres Garmin. Son idée tient en une phrase : bouger un peu, chaque jour. On fixe un objectif de minutes d'activité ; chaque séance enregistrée dans Santé le remplit, même lancée depuis une autre app, et chaque jour où il est atteint s'ajoute aux jours d'affilée. Si la journée n'est pas validée, un rappel arrive le soir, ou juste avant le créneau choisi.",
+          "« Démarrer » relance le dernier sport d'un geste. Foulée enregistre la marche, la course, la randonnée, le trail, le vélo dehors ou en salle, la natation en piscine ou en eau libre, le triathlon, le ski, le renfo, le HIIT, le yoga et les machines de salle, et chaque écran parle du sport pratiqué : l'allure à pied, la vitesse à vélo, les longueurs à la piscine, les séries et le repos en salle. Sur l'Apple Watch, Foulée reconnaît quand on passe de la marche à la course : Santé reçoit une marche et une course, chacune sous le bon sport. Une séance lancée sur la montre s'affiche sur l'iPhone, et l'inverse ; une Live Activity garde l'essentiel sur l'écran verrouillé. Sur une Garmin, l'app Connect IQ affiche les jours d'affilée, les met sur le cadran, lance marches et courses et les envoie à l'iPhone.",
           "Le Bilan fait le point sur la semaine ou le mois : minutes, pas, distance, jours réussis, chaque sortie, et en salle les records et les muscles travaillés, sur douze mois. Le bilan comme chaque séance se partagent en image, sans rien qui dise où ni quand on sort. Foulée suit aussi l'hydratation, un verre par tape.",
           "Foulée n'a ni compte ni serveur : elle lit et écrit dans l'app Santé d'Apple, et rien ne quitte les appareils pour un serveur de Foulée. Son code est ouvert, sous licence MIT. L'app parle français et anglais ; elle est conçue et développée en France.",
         ],

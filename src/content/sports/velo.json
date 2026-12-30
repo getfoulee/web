@@ -7,8 +7,8 @@
     "slug": "velo",
     "name": "Vélo",
     "title": "Le vélo avec Foulée",
-    "description": "Le vélo avec Foulée, dehors ou en salle : ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, la pause automatique, et ta série.",
-    "lead": "Un trajet, une balade ou une séance de home trainer : chaque sortie à vélo compte pour ta série, mesurée là où sont les capteurs.",
+    "description": "Le vélo avec Foulée, dehors ou en salle : ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, la pause automatique, et tes jours d'affilée.",
+    "lead": "Un trajet, une balade ou une séance de home trainer : chaque sortie à vélo compte pour tes jours d'affilée, mesurée là où sont les capteurs.",
     "summary": "Ta vitesse en km/h, tes capteurs Bluetooth sur l'Apple Watch, et une pause toute seule à chaque arrêt.",
     "sports": [
       "Dehors",
