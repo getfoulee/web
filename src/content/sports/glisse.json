@@ -7,7 +7,7 @@
     "slug": "glisse",
     "name": "Glisse",
     "title": "Le ski et le snowboard avec Foulée",
-    "description": "Le ski alpin, le ski de fond et le snowboard avec Foulée sur Apple Watch : chacune de tes descentes, ta vitesse, et ta série.",
+    "description": "Le ski alpin, le ski de fond et le snowboard avec Foulée sur Apple Watch : chacune de tes descentes, ta vitesse, et tes jours d'affilée.",
     "lead": "Une journée sur les pistes compte comme n'importe quelle séance : ta montre la suit du premier télésiège à la dernière descente.",
     "summary": "Sur l'Apple Watch, ta journée sur les pistes et chacune de tes descentes.",
     "sports": [
@@ -44,8 +44,8 @@
         "moyenne et maximale en km/h dans le détail de ta journée."
       ],
       [
-        "Ta série :",
-        "une journée de ski alpin, de ski de fond ou de snowboard la fait avancer comme une sortie."
+        "Tes jours d'affilée :",
+        "une journée de ski alpin, de ski de fond ou de snowboard y compte comme une sortie."
       ]
     ],
     "devices": [
