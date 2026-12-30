@@ -1,8 +1,9 @@
 // The interactive demo in the home page's phone (src/components/DemoApp.astro):
-// the app's screens redrawn from its v1.72.0 captures, with what they do. Today,
-// « Quel sport ? », a session that runs (ten times faster than life), its end,
-// the Bilan, the hydration sheet, the settings and an outing's detail. Nothing
-// leaves the page: the numbers are the demo's, and a reload starts over.
+// the app's screens redrawn from its SwiftUI views (v1.78.0), with what they do.
+// Today, « Quel sport ? », a session that runs (ten times faster than life), its
+// end, the Bilan, the hydration sheet, the settings, an outing's detail and the
+// statistics. Nothing leaves the page: the numbers are the demo's, and a reload
+// starts over.
 import { icon } from "./demo-icons";
 import type { demoCopy, demoSports } from "../lib/demo-copy";
 
@@ -10,32 +11,35 @@ type Copy = (typeof demoCopy)["fr"];
 type SportData = (typeof demoSports)[number];
 interface Sport {
   id: string;
-  kind: "foot" | "ride" | "gym";
+  lead: SportData["lead"];
+  /** Outdoors: an outing with a route, not a session. */
+  isOuting: boolean;
   icon: string;
   tint: string;
+  kcal: number;
   favorite: boolean;
   label: string;
-  title: string;
   noun: string;
 }
 interface Leg {
-  tint: string;
+  sport: string;
   share: number;
 }
 interface Outing {
   title: string;
-  icon: string;
-  tint: string;
+  sport: Sport;
   seconds: number;
   km: number;
   climb: number;
   kcal: number;
   steps: number;
   start: number;
+  /** « Hier », and the detail's line with the hours. */
   when: string;
+  range: string;
   legs: Leg[];
-  isToday: boolean;
-  noun?: string;
+  /** Average heart rate; none without a watch or a sensor. */
+  bpm?: number;
 }
 interface Session {
   sport: Sport;
@@ -47,9 +51,13 @@ interface Session {
   climb: number;
 }
 type Sheet = "sport" | "recap" | "hydration" | "settings" | "detail" | "steps" | "minutes";
+type Menu = "bell" | "break";
 
 const NOW = 9 * 60 + 41; // 09:41, the status bar's time, as on the store boards
+const SLOT = 12 * 60; // the day's time slot opens at noon
+const TODAY = 3; // Thursday, in a week that starts on Monday
 const SPEED = 10; // a session runs ten times faster than life
+const CANCEL = 10 * SPEED; // « Annuler » stays for the first ten seconds
 const GLASS = 250;
 
 for (const root of document.querySelectorAll<HTMLElement>("[data-demo]")) setUp(root);
@@ -63,27 +71,31 @@ function setUp(root: HTMLElement) {
   const { copy, locale } = data;
   const sports: Sport[] = data.sports.map((sport) => ({
     id: sport.id,
-    kind: sport.kind as Sport["kind"],
+    lead: sport.lead,
+    isOuting: sport.lead !== "calories",
     icon: sport.icon,
     tint: sport.tint,
+    kcal: sport.kcal,
     favorite: sport.favorite,
     label: sport[locale][0],
-    title: sport[locale][1],
-    noun: sport[locale][2],
+    noun: sport[locale][1],
   }));
+  const sportNamed = (id: string) => sports.find((sport) => sport.id === id) ?? sports[0]!;
   const app = root.querySelector<HTMLElement>(".app")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Formats, in the page's language ----------
   const tag = locale === "fr" ? "fr-FR" : "en-US";
   const integer = new Intl.NumberFormat(tag);
+  const whole = (value: number) => integer.format(Math.round(value));
   const decimal = (value: number, digits = 1) => value.toLocaleString(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w)\}/g, (_, key: string) => String(values[key] ?? ""));
   const pad = (value: number) => String(value).padStart(2, "0");
+  const percent = (value: number) => (locale === "fr" ? `${value} %` : `${value}%`);
   const clock = (seconds: number) => {
-    const whole = Math.floor(seconds);
-    const hours = Math.floor(whole / 3600);
-    return hours > 0 ? `${hours}:${pad(Math.floor((whole % 3600) / 60))}:${pad(whole % 60)}` : `${pad(Math.floor(whole / 60))}:${pad(whole % 60)}`;
+    const total = Math.floor(seconds);
+    const hours = Math.floor(total / 3600);
+    return hours > 0 ? `${hours}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}` : `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
   };
   const span = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
@@ -97,12 +109,17 @@ function setUp(root: HTMLElement) {
     if (locale === "fr") return `${pad(hours)}:${rest}`;
     return `${hours % 12 || 12}:${rest} ${hours < 12 ? "AM" : "PM"}`;
   };
-  const pace = (secondsPerKm: number) => `${Math.floor(secondsPerKm / 60)}'${pad(Math.round(secondsPerKm % 60))}"`;
+  const pace = (secondsPerKm: number) => {
+    const total = Math.round(secondsPerKm);
+    return `${Math.floor(total / 60)}'${pad(total % 60)}"`;
+  };
   const litres = (millilitres: number) => decimal(millilitres / 1000);
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+  const minutesOf = (outing: Outing) => Math.max(1, Math.round(outing.seconds / 60));
 
   // ---------- The demo's day: Thursday, May 14, 09:41 ----------
   const state = {
-    sport: sports[0]!,
+    sport: sportNamed("running"),
     steps: 6420,
     stepsGoal: 10000,
     minutes: 22,
@@ -111,7 +128,12 @@ function setUp(root: HTMLElement) {
     kcal: 286,
     streak: 34,
     record: 41,
-    week: { minutes: [38, 33, 36], steps: [10450, 9120, 10720], km: [7.1, 6.4, 8.9], kcal: [352, 330, 364] },
+    remindersOn: true,
+    /** The break chosen in « Faire une pause », as its place in copy.breaks. */
+    pausedFor: null as number | null,
+    week: { minutes: [38, 33, 42], steps: [10450, 9120, 10720], km: [7.1, 6.4, 8.9] },
+    /** The month before this week: May 1 (a Friday) to May 10. */
+    month: { minutes: [34, 12, 18, 41, 33, 38, 30, 36, 20, 14], steps: 74300, km: 52.6 },
     water: [
       { at: 8 * 60 + 10, ml: 250, source: copy.measuredBy },
       { at: 8 * 60 + 55, ml: 500, source: "Apple Watch" },
@@ -121,9 +143,8 @@ function setUp(root: HTMLElement) {
     waterWeek: [1.2, 2.0, 2.2],
     outings: [
       {
-        title: copy.lastOutingTitle,
-        icon: "figureArms",
-        tint: "run",
+        title: copy.walkAndRun,
+        sport: sportNamed("running"),
         seconds: 42 * 60,
         km: 4.2,
         climb: 12,
@@ -131,504 +152,537 @@ function setUp(root: HTMLElement) {
         steps: 5640,
         start: 12 * 60 + 5,
         when: copy.yesterday,
+        range: copy.yesterdayRange,
         legs: [
-          { tint: "walk", share: 0.43 },
-          { tint: "run", share: 0.57 },
+          { sport: "walking", share: 0.43 },
+          { sport: "running", share: 0.57 },
         ],
-        isToday: false,
+        bpm: 114,
       },
     ] as Outing[],
     session: null as Session | null,
     finished: null as Outing | null,
     sheets: [] as Sheet[],
+    menu: null as Menu | null,
     detail: null as Outing | null,
     recapTab: "week" as "week" | "month",
+    recapDay: TODAY,
+    yearShown: false,
   };
-  const today = () => ({
-    walked: state.outings.some((outing) => outing.isToday),
-    reached: state.minutes >= state.goal,
-  });
-  const streak = () => state.streak + (today().reached ? 1 : 0);
-  const waterTotal = () => state.water.reduce((sum, entry) => sum + entry.ml, 0);
+  const reached = () => state.minutes >= state.goal;
+  const streak = () => state.streak + (reached() ? 1 : 0);
+  const waterTotal = () => sum(state.water.map((entry) => entry.ml));
+  const weekMinutes = () => [...state.week.minutes, state.minutes];
+  const outingsToday = () => state.outings.length - 1;
 
   // ---------- Pieces ----------
-  const ring = (size: number, width: number, progress: number, stroke: string, track = "var(--track)", extra = "") => {
+  /** The share of a goal reached, from 0 to 1. */
+  const share = (value: number, goal: number) => Math.max(0, Math.min(value / goal, 1));
+  const ring = (size: number, width: number, progress: number, stroke: string, extra = "", track = "var(--track)") => {
     const radius = (size - width) / 2;
     const length = 2 * Math.PI * radius;
-    const clamped = Math.max(0, Math.min(progress, 1));
     return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size / 10}em" height="${size / 10}em" aria-hidden="true">
       <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${track}" stroke-width="${width}"/>
-      <circle class="arc" ${extra} cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"
-        stroke-dasharray="${length}" stroke-dashoffset="${length * (1 - clamped)}" transform="rotate(-90 ${size / 2} ${size / 2})" data-length="${length}"/>
+      ${progress >= 1 ? `<circle cx="${size / 2}" cy="${size / 2}" r="${radius - width * 1.1}" fill="${stroke === "var(--water)" ? stroke : "var(--success)"}" opacity=".16"/>` : ""}
+      <circle class="arc" ${extra} cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="${progress > 0 ? "round" : "butt"}"
+        stroke-dasharray="${length}" stroke-dashoffset="${length * (1 - Math.min(progress, 1))}" transform="rotate(-90 ${size / 2} ${size / 2})" data-length="${length}"/>
     </svg>`;
   };
-  const gradients = `<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
-    <linearGradient id="demo-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d97aff"/><stop offset=".5" stop-color="#bf5af2"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-    <linearGradient id="demo-activity" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--activity-1)"/><stop offset=".5" stop-color="var(--activity-2)"/><stop offset="1" stop-color="var(--activity-3)"/></linearGradient>
-  </defs></svg>`;
-  const header = (eyebrow: string, title: string, actions = "") => `
+  const round = (action: string, label: string, glyph: string, role = "", extra = "") =>
+    `<button type="button" class="round ${role}" data-action="${action}" aria-label="${label}" ${extra}>${icon(glyph, 1.7)}</button>`;
+  /** A button the demo draws but leaves out: sharing, the picture of a map. */
+  const roundStill = (glyph: string, role = "") => `<span class="round ${role}" aria-hidden="true">${icon(glyph, 1.7)}</span>`;
+  const closeButton = () => round("close", copy.close, "xmark");
+  const header = (title: string, eyebrow = "") => `
     <div class="sheet-head">
-      <div><p class="eyebrow">${eyebrow}</p><h2 class="large-title">${title}</h2></div>
-      <div class="head-actions">${actions}<button class="round" type="button" data-action="close" aria-label="${copy.close}">${icon("xmark", 1)}</button></div>
+      <div>${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}<h2 class="large-title">${title}</h2></div>
+      ${closeButton()}
     </div>`;
-  const legsBar = (legs: Leg[]) => `<span class="legs" aria-hidden="true">${legs.map((leg) => `<i style="flex:${leg.share};background:var(--sport-${leg.tint})"></i>`).join("")}</span>`;
-  const outingLine = (outing: Outing) =>
-    [outing.when, outing.km > 0 ? `${decimal(outing.km)} km` : "", outing.climb > 0 ? `↑ ${outing.climb} m` : ""].filter(Boolean).join(" · ");
+  const glyphTile = (sport: Sport) => `<span class="tile" style="--tint:var(--${sport.tint})">${icon(sport.icon, 2.3)}</span>`;
+  const legsBar = (outing: Outing, thick = false) =>
+    `<span class="legs${thick ? " thick" : ""}" aria-hidden="true">${outing.legs
+      .map((leg) => {
+        const sport = sportNamed(leg.sport);
+        return `<i style="flex:${leg.share};background:var(--${sport.tint})">${thick ? "" : icon(sport.icon, 0.9)}</i>`;
+      })
+      .join("")}</span>`;
+  const panorama = (sport: Sport, body: string, corner = "") =>
+    `<span class="panorama"><img src="/illustrations/${sport.id}-640.webp" alt="" width="640" height="261" /><span class="over">${body}</span>${corner}</span>`;
+  const columns = (figures: [string, string][]) => `<dl class="columns">${figures.map(([value, caption]) => `<div><dt>${caption}</dt><dd class="numeric">${value}</dd></div>`).join("")}</dl>`;
+  const menu = (name: Menu, body: string) => (state.menu === name ? `<div class="menu" role="group">${body}</div>` : "");
+  /** The glass cards' ring row: seven days, their initial and their figure. */
+  const segmented = (label: string, tabs: [string, string, boolean][]) =>
+    `<div class="segmented" role="group" aria-label="${label}">${tabs.map(([text, action, on]) => (action ? `<button type="button" aria-pressed="${on}" data-action="${action}">${text}</button>` : `<span class="${on ? "on" : ""}">${text}</span>`)).join("")}</div>`;
+
+  /** A town block and an outing's route on it, one colour per sport. */
+  const routeMap = (legs: Leg[], live = false) => {
+    let from = 0;
+    const strokes = legs
+      .map((leg) => {
+        const stroke = `<path ${live ? 'data-bind="route"' : ""} pathLength="1" d="M52 168 L52 122 Q52 112 62 112 L118 112 Q130 112 130 100 L130 66 Q130 54 142 54 L214 54 C 262 40, 300 56, 316 92 S 300 152, 262 150" fill="none" stroke="var(--${sportNamed(leg.sport).tint})" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${live ? "0 1" : `${leg.share} 1`}" stroke-dashoffset="${-from}"/>`;
+        from += leg.share;
+        return stroke;
+      })
+      .join("");
+    return `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="210" fill="var(--map-block)"/><path d="M236 60 Q330 20 344 92 T262 172 Q226 150 236 60z" fill="var(--map-park)"/><path d="M0 196 Q120 176 210 196 T400 186 V210 H0z" fill="var(--map-water)"/>
+      <path d="M52 0V188M130 0V184M214 0V190M0 54H400M0 112H226M372 0V188" fill="none" stroke="var(--map-road)" stroke-width="9"/>
+      <path d="M92 0V112M172 54V184M0 20H400M0 150H214" fill="none" stroke="var(--map-lane)" stroke-width="5"/>
+      ${strokes}<circle cx="52" cy="168" r="6" fill="#fff" stroke="var(--${sportNamed(legs[0]!.sport).tint})" stroke-width="3.5"/></svg>`;
+  };
+
+  // ---------- The goal card's two tracks (GoalTracks) ----------
+  /** One course, in the card's points: up from the bottom, a bend, then level.
+   *  With the point where `progress` stops, for its marker. */
+  function track(startX: number, level: number, progress: number, tint: string) {
+    const [end, bottom, slant] = [369.5, 151, 0.36];
+    const rise = bottom - level;
+    const bend = rise * 0.48;
+    const a = [startX + slant * (rise - bend), level + bend] as const;
+    const control = [a[0] + slant * bend, level] as const;
+    const b = [a[0] + 1.42 * bend, level] as const;
+    const curve = (t: number) => [0, 1].map((axis) => (1 - t) ** 2 * a[axis]! + 2 * t * (1 - t) * control[axis]! + t * t * b[axis]!) as [number, number];
+    const points: [number, number][] = [[startX, bottom], ...Array.from({ length: 41 }, (_, index) => curve(index / 40)), [end, level]];
+    const lengths = points.slice(1).map((point, index) => Math.hypot(point[0] - points[index]![0], point[1] - points[index]![1]));
+    let left = sum(lengths) * progress;
+    let at = points[0]!;
+    lengths.some((length, index) => {
+      const [from, to] = [points[index]!, points[index + 1]!];
+      const part = Math.min(left / length, 1);
+      at = [from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part];
+      left -= length;
+      return left <= 0;
+    });
+    const course = `M${startX} ${bottom} L${a.join(" ")} Q${control.join(" ")} ${b.join(" ")} L${end} ${level}`;
+    return `<path class="course" d="${course}"/>${progress > 0 ? `<path d="${course}" pathLength="1" stroke="${tint}" stroke-dasharray="${progress} 2"/><circle cx="${at[0]}" cy="${at[1]}" r="4.2" fill="${progress >= 1 ? "var(--ink-surface)" : "var(--highlight)"}"/>` : ""}`;
+  }
 
   // ---------- Today ----------
   function todayView() {
-    const { walked, reached } = today();
-    const sport = state.sport;
-    const outing = state.outings[0];
+    const { sport } = state;
+    const outing = state.outings[0]!;
     const water = waterTotal();
-    const weekSteps = state.week.steps.reduce((a, b) => a + b, 0) + state.steps;
-    const weekMinutes = state.week.minutes.reduce((a, b) => a + b, 0) + state.minutes;
-    const weekKm = state.week.km.reduce((a, b) => a + b, 0) + state.km;
-    const weekKcal = state.week.kcal.reduce((a, b) => a + b, 0) + state.kcal;
-    const left = Math.max(state.goal - state.minutes, 0);
-    const minutesText = `<span class="green">${span(walked ? state.minutes : left)}</span>`;
-    const heroText = walked ? fill(copy.wellDone, { a: minutesText }) : fill(copy.toGo, { a: minutesText });
-    const chip = walked
-      ? `<span class="chip green-chip">${icon("check", 1.1)}${copy.finished}</span>`
-      : reached
-        ? `<span class="chip green-chip">${icon("target", 1.1)}${copy.goalReached}</span>`
-        : `<span class="chip purple-chip">${icon("target", 1.1)}${copy.dayGoal}</span>`;
-    const center = walked
-      ? `<span class="ring-center done">${icon("check", 3, "accent")}<b>${copy.done}</b></span>`
-      : `<span class="ring-center">${icon(sport.icon, 3, "accent")}</span>`;
-    const segments = Math.round(state.waterGoal / GLASS);
+    const done = reached();
+    const paused = state.pausedFor !== null && !done;
+    const title = done
+      ? outingsToday() === 0 ? copy.goalReached : outing.sport.isOuting ? copy.outingDone : copy.sessionDone
+      : paused ? copy.paused : fill(copy.toGo, { a: span(state.goal - state.minutes) });
+    const line = done ? fill(copy.wellDone, { a: span(state.minutes) }) : paused ? copy.pausedLine : copy.toGoLine;
+    const weekday = (day: string, index: number) => {
+      const number = 11 + index;
+      const isToday = index === TODAY;
+      const kept = index < TODAY || (isToday && done);
+      return `<li class="${kept ? "kept" : ""}${isToday ? " today" : ""}"><b>${day}</b><span>${kept ? icon("check", 1.1) : number}</span></li>`;
+    };
     return `
       <div class="scroll" data-scroll="today">
         <header class="today-head">
-          <div><p class="eyebrow">${copy.date}</p><h2 class="large-title">${copy.today}</h2></div>
-          <div class="today-actions">
-            <button class="streak-badge" type="button" data-action="open-recap-month" aria-label="${fill(copy.streakLabel, { v: fill(copy.streakDays, { n: streak() }), n: streak() })}">${icon("flame", 1)}<b>${fill(copy.streakDays, { n: streak() })}</b></button>
-            <button class="gear" type="button" data-action="open-settings" aria-label="${copy.settings}">${icon("gear", 1)}</button>
+          <div class="today-top">
+            <div><p class="signature">${brand}Foulée</p><p class="date">${copy.date}</p></div>
+            <p class="weather">${icon("sun", 1.2, "sun")}21°</p>
+            ${round("open-settings", copy.settings, "gearOutline")}
+          </div>
+          <div class="today-title">
+            <h2 class="large-title">${copy.today}</h2>
+            <button class="streak-badge" type="button" data-action="open-recap-month" aria-label="${fill(copy.streakLabel, { v: fill(copy.streakDays, { n: streak() }), n: streak(), r: Math.max(state.record, streak()) })}">${icon(paused ? "pause" : "flame", 1)}<b class="numeric">${fill(copy.streakDays, { n: streak() })}</b></button>
           </div>
         </header>
 
-        <section class="card hero" data-hero>
-          <div class="hero-row">
-            <div class="hero-ring">
-              <div class="dual-ring">
-                ${ring(128, 13, state.steps / state.stepsGoal, "url(#demo-accent)")}
-                <span class="inner">${ring(100, 13, state.minutes / state.goal, "url(#demo-activity)")}</span>
-                ${center}
-              </div>
-              <p class="legend"><i class="dot steps-dot"></i>${fill(copy.legendSteps, { n: integer.format(state.steps) })}<br /><i class="dot minutes-dot"></i>${fill(copy.legendMinutes, { n: state.minutes })}</p>
-            </div>
-            <div class="hero-copy">
-              ${chip}
-              <p class="title3">${heroText}</p>
-              <p class="weather">${icon("sun", 1.1, "sun")}${copy.weather}</p>
-            </div>
+        <section class="goal-card theme-dark" data-hero>
+          <div class="goal-text">
+            ${done || paused ? "" : `<p class="starts-in">${fill(copy.startsIn, { a: span(SLOT - NOW) })}</p>`}
+            <p class="goal-title">${title}</p>
+            <p class="goal-line">${line}</p>
           </div>
-          <button class="primary" type="button" data-action="start">${icon(sport.icon, 1.1)}${fill(copy.start, { a: sport.label })}</button>
-          <div class="hero-links">
-            <button type="button" data-action="open-recap">${icon("sparkles", 1)}${copy.recap}</button>
-            <span class="divider" aria-hidden="true"></span>
-            <button type="button" data-action="open-sport">${icon("list", 1)}${copy.otherSport}</button>
+          <div class="tracks">
+            <svg viewBox="0 0 400 136" aria-hidden="true">${track(10, 35.5, done ? 1 : share(state.minutes, state.goal), "var(--piste)")}${track(48, 94.5, share(state.steps, state.stepsGoal), "var(--lilas)")}</svg>
+            <button type="button" data-action="open-minutes">${fill(copy.minutesTrack, { a: state.minutes, b: state.goal })}</button>
+            <button type="button" data-action="open-steps">${fill(copy.stepsTrack, { a: whole(state.steps), b: whole(state.stepsGoal) })}</button>
           </div>
         </section>
 
-        <section class="card stats">
-          <button type="button" class="stat" data-action="open-steps">
-            <span class="stat-label steps">${icon("shoe", 1.1)}${copy.steps}</span>
-            <span class="stat-value"><b>${integer.format(state.steps)}</b><small> / ${integer.format(state.stepsGoal)}</small></span>
-            <span class="stat-week">${copy.week} <b>${integer.format(weekSteps)}</b></span>
-          </button>
-          <button type="button" class="stat" data-action="open-minutes">
-            <span class="stat-label minutes">${icon("timer", 1.1)}${copy.minutes}</span>
-            <span class="stat-value"><b>${state.minutes}</b><small> / ${state.goal}</small></span>
-            <span class="stat-week">${copy.week} <b>${span(weekMinutes)}</b></span>
-          </button>
-          <div class="stat">
-            <span class="stat-label distance">${icon("location", 1.1)}${copy.onFoot}</span>
-            <span class="stat-value"><b>${decimal(state.km)} km</b></span>
-            <span class="stat-week">${copy.week} <b>${decimal(weekKm)} km</b></span>
+        <div class="start-row">
+          <button class="pill primary" type="button" data-action="start">${icon("play", 1)}${fill(copy.start, { a: sport.label })}</button>
+          <div class="has-menu">
+            ${round("menu-bell", copy.reminders, state.remindersOn ? "bellOutline" : "bellSlash", `regular${state.remindersOn ? "" : " off"}`, `aria-expanded="${state.menu === "bell"}"`)}
+            ${menu("bell", `${state.remindersOn && !done ? `<p>${copy.later}</p><button type="button" data-action="snooze" data-minutes="30">${icon("clock", 1.1)}${copy.in30}</button><button type="button" data-action="snooze" data-minutes="60">${icon("clock", 1.1)}${copy.in60}</button>` : ""}<button type="button" class="${state.remindersOn ? "danger" : ""}" data-action="toggle-reminders">${icon(state.remindersOn ? "bellSlash" : "bellOutline", 1.1)}${state.remindersOn ? copy.remindersOff : copy.remindersOn}</button>`)}
           </div>
-          <div class="stat">
-            <span class="stat-label calories">${icon("flame", 1.1)}${copy.calories}</span>
-            <span class="stat-value"><b>${integer.format(state.kcal)}</b><small> kcal</small></span>
-            <span class="stat-week">${copy.week} <b>${integer.format(weekKcal)}</b></span>
-          </div>
-        </section>
+        </div>
+        <button type="button" class="other-sport" data-action="open-sport">${icon("list", 1.1)}${copy.otherSport}</button>
+        <hr />
 
-        ${
-          outing
-            ? `<button type="button" class="card last-outing" data-action="open-detail">
-            <span class="tile" style="color:var(--sport-${outing.tint})">${icon(outing.icon, 2.6)}</span>
-            <span class="last-body">
-              <span class="last-top"><b>${outing.title}</b><b class="numeric">${clock(outing.seconds)}</b></span>
-              ${legsBar(outing.legs)}
-              <span class="sub">${outingLine(outing)}</span>
-            </span>
-            ${icon("chevronRight", 1.3, "chevron")}
-          </button>`
-            : ""
-        }
+        <button type="button" class="week" data-action="open-recap">
+          <span class="week-head"><b>${copy.yourWeek}</b><span>${fill(copy.daysMet, { a: TODAY + (done ? 1 : 0), b: 5 })}${icon("chevronRight", 0.9)}</span></span>
+          <ul>${copy.weekdays.map(weekday).join("")}</ul>
+        </button>
+
+        <button type="button" class="last-outing" data-action="open-detail">${panorama(
+          outing.sport,
+          `<small>${outing.sport.isOuting ? copy.lastOuting : copy.lastSession}</small><b>${outing.title}</b><span class="numeric">${[outing.when, outing.km > 0 ? `${decimal(outing.km)} km` : `${whole(outing.kcal)} kcal`, span(minutesOf(outing))].join(" · ")}</span>`,
+        )}</button>
+
+        <p class="day-figures numeric"><span>${icon("location", 1.1, "distance")}${decimal(state.km)} km</span><i></i><span>${icon("flame", 1.1, "calories")}${whole(state.kcal)} kcal</span></p>
 
         <section class="card water-card">
           <div class="water-top">
-            <button type="button" class="water-open" data-action="open-hydration">${icon("drop", 1.1, "teal")}<b>${litres(water)} / ${litres(state.waterGoal)} L</b></button>
-            <button type="button" class="pill-teal" data-action="drink">${icon("drop", 1)}${copy.hadGlass}</button>
+            <button type="button" class="water-open numeric" data-action="open-hydration">${icon("drop", 1, "teal")}${litres(water)} / ${litres(state.waterGoal)} L</button>
+            <button type="button" class="drink" data-action="drink">${icon("drop", 1)}${copy.hadGlass}</button>
           </div>
-          <span class="segments" aria-hidden="true">${Array.from({ length: segments }, (_, index) => `<i class="${index < Math.round(water / GLASS) ? "full" : ""}"></i>`).join("")}</span>
+          <span class="glasses" aria-hidden="true">${Array.from({ length: state.waterGoal / GLASS }, (_, index) => `<i style="--fill:${share(water - index * GLASS, GLASS) * 100}%"></i>`).join("")}</span>
         </section>
       </div>
-      <button class="capsule" type="button" data-action="start" tabindex="-1" aria-hidden="true">${icon(sport.icon, 1.1)}${fill(copy.start, { a: sport.label })}</button>`;
+      <div class="capsule" inert><button class="pill primary" type="button" data-action="start">${icon("play", 1)}${fill(copy.start, { a: sport.label })}</button></div>`;
   }
 
   // ---------- « Quel sport ? » ----------
   function sportView() {
-    const row = (sport: Sport) => `
-      <li class="sport-row${sport.id === state.sport.id ? " selected" : ""}">
-        <button type="button" class="sport-pick" data-action="pick-sport" data-sport="${sport.id}" aria-pressed="${sport.id === state.sport.id}">
-          <span class="sport-tile" style="background:var(--sport-${sport.tint})">${icon(sport.icon, 1.4)}</span>
-          <b>${sport.label}</b>
-          ${sport.id === state.sport.id ? icon("check", 1.2, "accent") : ""}
-        </button>
-        <button type="button" class="sport-go" data-action="start-sport" data-sport="${sport.id}" aria-label="${fill(copy.startNow, { a: sport.label })}">${icon("play", 1)}</button>
+    const row = (sport: Sport) => {
+      const current = sport.id === state.sport.id;
+      return `<li>
+        <button type="button" class="sport-pick" data-action="pick-sport" data-sport="${sport.id}" aria-pressed="${current}">${glyphTile(sport)}<b>${sport.label}</b>${current ? icon("check", 1.7) : ""}</button>
+        ${round("start-sport", fill(copy.startNow, { a: sport.label }), "play", current ? "start" : "ink", `data-sport="${sport.id}"`)}
       </li>`;
-    return `<div class="scroll">
-      ${header(copy.otherSport.toUpperCase(), copy.whichSport)}
-      <p class="section-title">${copy.favorites}</p>
-      <ul class="card list">${sports.filter((sport) => sport.favorite).map(row).join("")}</ul>
-      <p class="section-title">${copy.otherSports}</p>
-      <ul class="card list">${sports.filter((sport) => !sport.favorite).map(row).join("")}</ul>
-    </div>`;
+    };
+    const group = (title: string, favorite: boolean) => `<p class="eyebrow">${title}</p><ul class="sports">${sports.filter((sport) => sport.favorite === favorite).map(row).join("")}</ul>`;
+    return `<div class="scroll">${header(copy.whichSport)}${group(copy.favorites, true)}${group(copy.otherSports, false)}</div>`;
   }
 
   // ---------- The session ----------
+  const leadCaption = (sport: Sport) => ({ pace: copy.pace, speed: copy.speed, climb: copy.climbLead, calories: copy.estimatedKcal })[sport.lead];
+
   function sessionView(session: Session) {
-    const sport = session.sport;
-    const foot = sport.kind === "foot";
-    const ride = sport.kind === "ride";
-    return `<div class="scroll session">
-      <span class="chip progress-chip">${copy.inProgress}</span>
-      <h2 class="large-title">${sport.title}</h2>
-      <p class="big-clock numeric" data-bind="clock">${clock(session.seconds)}</p>
-      <p class="caption-caps">${copy.duration}</p>
-      <p class="sport-caps" style="color:var(--sport-${sport.tint})">${sport.label.toUpperCase()}</p>
-      <div class="lead-row">
-        <div><b class="lead-left numeric" data-bind="lead">—</b><span>${foot ? copy.pace : ride ? copy.speed : "bpm"}</span></div>
-        <div class="right"><b class="lead-right numeric" data-bind="km">${foot || ride ? decimal(session.km, 2) : integer.format(session.kcal)}</b><span>${foot || ride ? "km" : "kcal"}</span></div>
-      </div>
-      <div class="goal-row">
-        <div class="goal-ring">
-          ${ring(170, 20, 0, "url(#demo-accent)", "var(--track)", 'data-bind="goal-arc"')}
-          <span class="goal-center"><b data-bind="goal-left"></b><small data-bind="goal-caption">${copy.toGoal}</small></span>
-        </div>
-        <dl class="mini-grid">
-          <div><dt>${copy.stepsUnit}</dt><dd class="numeric" data-bind="steps">0</dd></div>
-          <div><dt>kcal</dt><dd class="numeric" data-bind="kcal">0</dd></div>
-          <div><dt>${copy.climb}</dt><dd class="numeric" data-bind="climb">↑ 0 m</dd></div>
-          <div><dt>${copy.descent}</dt><dd class="numeric">↓ 0 m</dd></div>
+    const { sport } = session;
+    const foot = sport.lead === "pace" || sport.lead === "climb";
+    const secondary: [string, string][] = [
+      ...(foot ? [["steps", copy.stepsUnit] as [string, string]] : []),
+      ...(sport.isOuting ? [["kcal", "kcal"] as [string, string]] : []),
+      ...(sport.lead === "pace" ? [["climb", copy.climb] as [string, string]] : []),
+      ...(foot ? [["descent", copy.descent] as [string, string]] : []),
+    ];
+    return `<div class="session">
+      <div class="scroll">
+        <div class="session-head"><h2 data-bind="title">${sport.isOuting ? copy.outingRunning : copy.sessionRunning}</h2><button type="button" class="pill compact" data-action="cancel" data-bind="cancel">${copy.cancel}</button></div>
+        <p class="sport-caps" style="color:var(--${sport.tint})">${icon(sport.icon, 1.2)}${sport.label}</p>
+        <p class="big-clock numeric" data-bind="clock">${clock(session.seconds)}</p>
+        <dl class="main-figures">
+          <div><dt>${leadCaption(sport)}</dt><dd class="numeric" data-bind="lead"></dd></div>
+          ${sport.isOuting ? `<div><dt>${copy.distanceKm}</dt><dd class="numeric" data-bind="km"></dd></div>` : ""}
         </dl>
+        <p class="goal-status" data-bind="goal"></p>
+        ${secondary.length > 0 ? `<dl class="secondary-figures">${secondary.map(([bind, caption]) => `<div><dt>${caption}</dt><dd class="numeric" data-bind="${bind}"></dd></div>`).join("")}</dl>` : ""}
+        ${sport.isOuting ? `<div class="map" aria-hidden="true">${routeMap([{ sport: sport.id, share: 1 }], true)}<span class="expand">${copy.expand}</span></div>` : `<p class="card watch-hint">${icon("heart", 1.2)}${copy.watchHint}</p>`}
       </div>
-      ${foot || ride ? `<div class="map-strip" aria-hidden="true"><span class="expand">${copy.expand}</span><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M40 70 C 80 60, 110 40, 150 44 S 210 30, 240 12" fill="none" stroke="var(--sport-${sport.tint})" stroke-width="5" stroke-linecap="round"/></svg><span class="map-dot" style="background:var(--sport-${sport.tint})">${icon(sport.icon, 1.2)}</span></div>` : ""}
       <div class="controls">
+        <div class="control">${round("pause", copy.pause, "pause", "pause large", 'data-bind="pause"')}<span data-bind="pause-label" aria-hidden="true">${copy.pause}</span></div>
         <div class="control">
-          <button type="button" class="stop" data-action="stop" aria-label="${copy.stop}">
-            ${ring(68, 4, 0, "var(--stop)", "transparent", 'data-bind="hold-arc"')}<i></i>
-          </button>
-          <span data-bind="stop-label">${copy.stop}</span>
-        </div>
-        <div class="control">
-          <button type="button" class="pause-button" data-action="pause" aria-label="${session.paused ? copy.resume : copy.pause}" data-bind="pause">${icon(session.paused ? "play" : "pause", 3.2)}</button>
-          <span data-bind="pause-label">${session.paused ? copy.resume : copy.pause}</span>
+          <button type="button" class="round stop large" data-action="stop" aria-label="${copy.holdToStop}">${icon("stop", 2.6)}${ring(72, 4, 0, "var(--action)", 'data-bind="hold-arc"', "transparent")}</button>
+          <span data-bind="stop-label" aria-hidden="true">${copy.holdToStop}</span>
         </div>
       </div>
     </div>`;
   }
+
+  const bound = (bind: string) => app.querySelector<HTMLElement>(`[data-bind="${bind}"]`);
 
   function updateSession() {
     const session = state.session;
     if (!session) return;
     const set = (bind: string, text: string) => {
-      const element = app.querySelector<HTMLElement>(`[data-bind="${bind}"]`);
+      const element = bound(bind);
       if (element && element.textContent !== text) element.textContent = text;
     };
-    const sport = session.sport;
+    const { sport } = session;
+    set("title", session.paused ? copy.paused : sport.isOuting ? copy.outingRunning : copy.sessionRunning);
     set("clock", clock(session.seconds));
-    if (sport.kind === "foot") set("lead", session.km > 0.05 ? pace(session.seconds / session.km) : "—");
-    else if (sport.kind === "ride") set("lead", session.seconds > 20 ? decimal((session.km / session.seconds) * 3600) : "—");
-    else set("lead", session.seconds > 20 ? String(118 + Math.round(Math.sin(session.seconds / 40) * 6)) : "—");
-    set("km", sport.kind === "gym" ? integer.format(Math.round(session.kcal)) : decimal(session.km, 2));
-    set("steps", integer.format(Math.round(session.steps)));
-    set("kcal", integer.format(Math.round(session.kcal)));
+    const waiting = (sport.lead === "pace" || sport.lead === "speed") && session.km < 0.05;
+    set(
+      "lead",
+      waiting
+        ? copy.computing
+        : { pace: pace(session.seconds / Math.max(session.km, 0.01)), speed: decimal((session.km / Math.max(session.seconds, 1)) * 3600), climb: whole(session.climb), calories: whole(session.kcal) }[sport.lead],
+    );
+    bound("lead")?.classList.toggle("placeholder", waiting);
+    set("km", decimal(session.km, 2));
+    set("steps", whole(session.steps));
+    set("kcal", whole(session.kcal));
     set("climb", `↑ ${Math.round(session.climb)} m`);
-    const done = state.minutes + session.seconds / 60;
-    const left = Math.ceil(state.goal - done);
-    set("goal-left", left > 0 ? `${left} min` : "✓");
-    set("goal-caption", left > 0 ? copy.toGoal : copy.goalReached);
-    const arc = app.querySelector<SVGCircleElement>('[data-bind="goal-arc"]');
-    if (arc) arc.style.strokeDashoffset = String(Number(arc.dataset.length) * (1 - Math.min(done / state.goal, 1)));
+    set("descent", `↓ ${Math.round(session.climb * 0.6)} m`);
+    const left = Math.ceil(state.goal - state.minutes - session.seconds / 60);
+    const goal = bound("goal");
+    if (goal && left > 0) set("goal", fill(copy.toGoal, { n: left }));
+    else if (goal && !goal.classList.contains("reached")) {
+      goal.classList.add("reached");
+      goal.innerHTML = `${icon("check", 1.1)}${copy.goalReached}`;
+    }
+    const cancel = bound("cancel");
+    if (cancel) cancel.hidden = session.seconds > CANCEL;
+    bound("route")?.setAttribute("stroke-dasharray", `${Math.min(session.km / (sport.lead === "speed" ? 9 : 3), 1)} 1`);
   }
 
   function tick() {
     const session = state.session;
     if (!session || session.paused || state.finished) return;
+    const { sport } = session;
+    const slow = sport.id === "walking" || sport.id === "hiking";
+    const metres = { pace: slow ? 1.4 : 2.9, climb: slow ? 1.2 : 2.4, speed: 6, calories: 0 }[sport.lead];
     session.seconds += SPEED;
-    const perSecond = { foot: session.sport.id === "walk" || session.sport.id === "hike" ? 1.4 : 2.9, ride: 6, gym: 0 }[session.sport.kind];
-    session.km += (perSecond * SPEED) / 1000;
-    session.steps += session.sport.kind === "foot" ? (session.sport.id === "walk" || session.sport.id === "hike" ? 1.85 : 2.75) * SPEED : 0;
-    session.kcal += (session.sport.kind === "gym" ? 0.14 : session.sport.kind === "ride" ? 0.13 : 0.09) * SPEED;
-    if (session.sport.kind !== "gym" && Math.floor(session.seconds / 40) !== Math.floor((session.seconds - SPEED) / 40)) session.climb += 1;
+    session.km += (metres * SPEED) / 1000;
+    session.steps += sport.lead === "pace" || sport.lead === "climb" ? (slow ? 1.85 : 2.75) * SPEED : 0;
+    session.kcal += sport.kcal * SPEED;
+    session.climb += sport.isOuting ? (sport.lead === "climb" ? 0.12 : 0.025) * SPEED : 0;
     updateSession();
   }
 
   // ---------- The end of a session ----------
+  /** The session's three first figures: distance, pace or speed, energy. */
+  function headline(outing: Outing): [string, string][] {
+    const energy: [string, string] = [`${whole(outing.kcal)} kcal`, copy.energy];
+    if (outing.km < 0.05) return [energy];
+    const speed: [string, string] = outing.sport.lead === "speed" ? [`${decimal((outing.km / outing.seconds) * 3600)} km/h`, copy.speedLabel] : [`${pace(outing.seconds / outing.km)}/km`, copy.paceLabel];
+    return [[`${decimal(outing.km, 2)} km`, copy.distance], speed, energy];
+  }
+  const banner = (outing: Outing, title: string, corner = "") =>
+    panorama(outing.sport, `<em>${icon(outing.sport.icon, 1.2)}${title}</em><strong class="numeric">${clock(outing.seconds)}</strong><span>${outing.range}</span>`, corner);
+
   function finishedView(outing: Outing) {
-    const minutes = state.minutes;
-    const reached = minutes >= state.goal;
-    const outingMinutes = Math.max(1, Math.round(outing.seconds / 60));
-    const sport = sports.find((candidate) => candidate.icon === outing.icon) ?? state.sport;
-    const figures: [string, string][] = [
-      [clock(outing.seconds), copy.durationLabel],
-      sport.kind === "gym" ? [`${integer.format(outing.steps)}`, copy.stepsUnit] : [`${decimal(outing.km, 2)} km`, copy.distance],
-      sport.kind === "foot" && outing.km > 0.05 ? [pace(outing.seconds / outing.km), copy.paceLabel] : sport.kind === "ride" ? [`${decimal((outing.km / outing.seconds) * 3600)} km/h`, copy.paceLabel] : ["118 bpm", copy.hrAvg],
-      [`${integer.format(outing.kcal)} kcal`, copy.calories],
-    ];
-    return `<div class="scroll finished">
-      ${sport.kind === "gym" ? `<div class="finished-badge" style="background:var(--sport-${outing.tint})">${icon(outing.icon, 4)}</div>` : `<div class="route-card" aria-hidden="true"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="var(--map-bg)"/><path d="M0 60h400M0 130h400M90 0v190M230 0v190M330 0v190" stroke="var(--map-street)" stroke-width="10"/><path d="M60 150 C 100 120, 120 70, 180 80 S 270 120, 330 40" fill="none" stroke="var(--sport-${outing.tint})" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="150" r="9" fill="#30d158" stroke="#fff" stroke-width="3"/><circle cx="330" cy="40" r="9" fill="#ff453a" stroke="#fff" stroke-width="3"/></svg></div>`}
-      <p class="hours">${timeOfDay(outing.start)} → ${timeOfDay(outing.start + outing.seconds / 60)}</p>
-      <h2 class="large-title">${fill(copy.finishedTitle, { a: outing.noun ?? "" })}</h2>
-      <dl class="figures">${figures.map(([value, caption]) => `<div><dd class="numeric">${value}</dd><dt>${caption}</dt></div>`).join("")}</dl>
-      <section class="card goal-card">
-        ${ring(64, 9, minutes / state.goal, "url(#demo-activity)")}
-        <div>
-          <b>${reached ? copy.dayGoalReached : fill(copy.minutesLeft, { n: state.goal - minutes })}</b>
-          <span class="sub">${fill(copy.goalLine, { a: minutes, b: state.goal, c: outingMinutes })}</span>
-          <span class="streak-line">${icon("flame", 1)}${fill(copy.streakLine, { n: streak() })}</span>
-        </div>
-      </section>
+    const { noun } = outing.sport;
+    const done = reached();
+    return `<div class="finished">
+      <div class="scroll">
+        <h2 class="visually-hidden">${fill(copy.finishedTitle, { a: noun })}</h2>
+        ${banner(outing, fill(copy.finishedTitle, { a: noun.charAt(0).toUpperCase() + noun.slice(1) }), `<span class="corner">${icon("check", 2.2)}</span>`)}
+        ${outing.sport.isOuting ? `<div class="map" aria-hidden="true">${routeMap(outing.legs)}</div>` : ""}
+        ${columns(headline(outing))}
+        <section class="card goal-result">
+          <span class="goal-ring${done ? " reached" : ""}">${ring(64, 8, share(state.minutes, state.goal), "currentColor")}${done ? icon("check", 2.4) : ""}</span>
+          <div>
+            <b>${done ? copy.dayGoalReached : fill(copy.minutesLeft, { n: state.goal - state.minutes })}</b>
+            <p>${fill(outing.sport.isOuting ? copy.goalLineOuting : copy.goalLineSession, { a: state.minutes, b: state.goal, c: minutesOf(outing) })}</p>
+            <p class="streak-line">${icon("flame", 1.1)}${fill(copy.streakLine, { n: streak() })}</p>
+          </div>
+        </section>
+      </div>
       <div class="finish-buttons">
-        <button type="button" class="secondary" data-action="see-detail">${copy.seeDetail}</button>
-        <button type="button" class="primary" data-action="finish">${copy.finish}</button>
+        <button type="button" class="pill" data-action="see-detail">${copy.seeDetail}</button>
+        <button type="button" class="pill primary" data-action="finish">${copy.ok}</button>
+        ${roundStill("share", "regular")}
       </div>
     </div>`;
   }
 
   // ---------- The Bilan ----------
   function recapView() {
-    const { reached } = today();
-    const days = [...state.week.minutes, state.minutes];
-    const met = days.filter((minutes) => minutes >= state.goal).length;
-    const total = days.reduce((a, b) => a + b, 0);
     const month = state.recapTab === "month";
-    const monthDaysMet = 10 + (reached ? 0 : -1);
-    const ringValue = month ? `${monthDaysMet}/${10}` : `${met}/${days.length}`;
-    const perfect = month ? monthDaysMet === 10 : met === days.length;
-    const line = perfect ? (month ? copy.perfectMonth : copy.perfectWeek) : fill(copy.goalMet, { a: month ? monthDaysMet : met, b: month ? 10 : days.length });
-    const monthTotal = 7 * 60 + 24 - 42 + total - 149;
-    const dayRing = (minutes: number | null, index: number) => {
-      const isToday = index === 3;
-      if (minutes === null) return `<li><span class="day-ring empty"></span><b>${copy.weekdays[index]}</b><small></small></li>`;
-      return `<li class="${isToday ? "today" : ""}">${ring(48, 6, minutes / state.goal, "var(--activity-2)")}<b>${copy.weekdays[index]}</b><small>${minutes}</small></li>`;
+    const week = weekMinutes();
+    const days = month ? [...state.month.minutes, ...week] : week;
+    const planned = days.filter((_, index) => !month || (index + 4) % 7 < 5); // May 1 is a Friday; the week-end is for rest
+    const met = planned.filter((minutes) => minutes >= state.goal).length;
+    const sport = state.outings[0]!.sport;
+    const broke = state.pausedFor;
+
+    const bars = () => {
+      const busiest = Math.max(...week);
+      return `<ul class="bars">${copy.weekdays
+        .map((day, index) => {
+          const minutes = week[index];
+          if (minutes === undefined) return `<li><span class="column"><i class="flat"></i></span><small>${day}</small></li>`;
+          return `<li><button type="button" class="${index === state.recapDay ? "on" : ""}" data-action="pick-day" data-day="${index}" aria-pressed="${index === state.recapDay}"><span class="column"><b class="numeric">${minutes}</b><i style="height:${Math.max((minutes / busiest) * 10, 0.8)}em"></i></span><small>${day}</small></button></li>`;
+        })
+        .join("")}</ul>`;
     };
-    const monthGrid = () => {
-      const cells: string[] = [];
-      for (let blank = 0; blank < 4; blank++) cells.push("<span></span>");
-      for (let day = 1; day <= 31; day++) {
-        const past = day < 14 || (day === 14 && reached);
-        const rest = day % 7 === 2 || day % 7 === 3;
-        const isToday = day === 14;
-        cells.push(
-          `<span class="cal${past && !rest ? " met" : ""}${rest && day < 14 ? " rest" : ""}${isToday ? " today" : ""}${day > 14 ? " future" : ""}">${day}</span>`,
-        );
-      }
-      return `<div class="cal-grid">${copy.weekdays.map((label) => `<b>${label}</b>`).join("")}${cells.join("")}</div>`;
+    const calendar = () =>
+      `<div class="calendar">${copy.initials.map((day) => `<b>${day}</b>`).join("")}${"<span></span>".repeat(4)}${Array.from({ length: 31 }, (_, index) => {
+        const minutes = days[index];
+        return `<span class="day${index === 13 ? " today" : ""}">${ring(44, 3, minutes === undefined ? 0 : share(minutes, state.goal), "var(--minutes)", "", minutes === undefined ? "var(--surface-2)" : "var(--track)")}<small>${index + 1}</small></span>`;
+      }).join("")}</div>
+      <p class="legend">${ring(16, 2.5, 1, "var(--minutes)")}${copy.goalReached}${ring(16, 2.5, 0.5, "var(--minutes)")}${copy.partial}<i></i>${copy.rest}</p>`;
+
+    const outingRow = (outing: Outing, index: number) => `<button type="button" class="outing-row" data-action="open-detail" data-outing="${index}">
+      ${glyphTile(outing.sport)}<span class="outing-text"><b>${outing.title}</b><small>${outing.when} · ${timeOfDay(outing.start)}</small>${outing.legs.length > 1 ? legsBar(outing) : ""}</span>
+      <span class="outing-figures numeric"><b>${headline(outing)[0]![0]}</b><small>${span(minutesOf(outing))}</small></span>${icon("chevronRight", 1.2, "chevron")}</button>`;
+
+    const totals = {
+      minutes: sum(days),
+      steps: sum(state.week.steps) + state.steps + (month ? state.month.steps : 0),
+      km: sum(state.week.km) + state.km + (month ? state.month.km : 0),
+      sessions: (month ? 11 : 3) + outingsToday(),
     };
-    const todays = state.outings.filter((outing) => outing.isToday);
-    const listed = month ? state.outings : [...todays, ...state.outings.filter((outing) => !outing.isToday)];
-    const count = listed.length + (month ? 9 : 2);
-    return `<div class="scroll">
-      ${header(copy.recapEyebrow, copy.yourRecap, `<span class="round ghost" aria-hidden="true">${icon("share", 1)}</span>`)}
-      <section class="card streak-card">
-        <div class="streak-top">
-          <span class="flame-tile">${icon("flame", 2.4)}</span>
-          <div><p class="eyebrow">${copy.currentStreak}</p><p class="streak-big"><b>${streak()}</b> ${copy.days}</p></div>
+    const before = month ? { minutes: 402, steps: 98200, km: 74.9, sessions: 12 } : { minutes: 141, steps: 31200, km: 22.4, sessions: 4 };
+    const comparison = (label: string, glyph: string, tint: string, now: number, then: number, text: (value: number) => string) => {
+      const change = Math.round((now / then - 1) * 100);
+      const top = Math.max(now, then);
+      return `<div class="compare" style="--tint:${tint}"><p>${icon(glyph, 1.2)}<b>${label}</b><strong class="numeric">${text(now)}</strong>${now >= then ? `<em>${change === 0 ? "=" : `${icon("arrowUp", 0.9)}${percent(change)}`}</em>` : ""}</p>
+        <i style="width:${(now / top) * 100}%"></i><i class="then" style="width:${(then / top) * 100}%"></i>
+        <small>${fill(copy.before, { a: text(then) })}${now < then ? `<b>${fill(copy.toMatch, { a: text(then - now) })}</b>` : ""}</small></div>`;
+    };
+    const best = Math.max(...days);
+    const record = Math.max(state.record, streak());
+
+    return `<div class="scroll recap">
+      <div class="sheet-head"><h2 class="large-title">${copy.recap}</h2><div class="head-actions">${roundStill("share")}${closeButton()}</div></div>
+      <div class="streak-banner">${panorama(sport, `<em>${icon("flame", 1.2)}${copy.daysInARow}</em><strong class="numeric">${streak()}</strong><span>${fill(copy.record, { n: record })}</span>`)}
+        <button type="button" class="corner${state.yearShown ? " open" : ""}" data-action="toggle-year" aria-expanded="${state.yearShown}" aria-label="${copy.twelveMonths}">${icon("chevronDown", 1.7)}</button></div>
+      <section class="card break">
+        <div><b>${broke === null ? copy.sick : `${icon("pause", 0.9)} ${copy.breaks[broke]![1]}`}</b><p>${broke === null ? copy.sickLine : copy.breakLine}</p></div>
+        <div class="has-menu">
+          <button type="button" class="pill compact" data-action="${broke === null ? "menu-break" : "resume-streak"}" ${broke === null ? `aria-expanded="${state.menu === "break"}"` : ""}>${broke === null ? copy.takeBreak : copy.resume}</button>
+          ${menu("break", copy.breaks.map(([label], index) => (index === 0 && reached() ? "" : `<button type="button" data-action="take-break" data-break="${index}">${label}</button>`)).join(""))}
         </div>
-        <p class="record-line"><b>${fill(copy.toRecord, { n: state.record - streak() })}</b><span>${streak()} / ${state.record}</span></p>
-        <span class="bar"><i style="width:${(streak() / state.record) * 100}%"></i></span>
       </section>
-      <div class="segmented" role="tablist">
-        <button type="button" role="tab" aria-selected="${!month}" data-action="tab-week">${copy.week}</button>
-        <button type="button" role="tab" aria-selected="${month}" data-action="tab-month">${copy.month}</button>
+      ${state.yearShown ? `<section class="card"><b class="card-title">${copy.twelveMonths}</b><dl class="figure-row">${copy.yearFigures.map(([value, caption]) => `<div><dt>${caption}</dt><dd class="numeric">${value}</dd></div>`).join("")}</dl></section>` : ""}
+      ${segmented(copy.period, [
+        [copy.week, "tab-week", !month],
+        [copy.month, "tab-month", month],
+      ])}
+      <p class="range">${roundStill("chevronLeft")}<b>${month ? copy.monthRange : copy.weekRange}</b>${roundStill("chevronRight", "off")}</p>
+      <p class="headline"><b>${fill(copy.activity, { a: span(sum(days)) })}</b><span>${fill(copy.daysMet, { a: met, b: planned.length })}</span></p>
+      ${month ? calendar() : bars()}
+      <hr />
+      <h3>${copy.yourSessions}</h3>
+      ${state.outings.map(outingRow).join("")}
+      <section class="card">
+        <b class="card-title">${month ? copy.sameDaysMonth : copy.sameDaysWeek}</b><p class="sub">${month ? copy.monthBefore : copy.weekBefore}</p>
+        ${comparison(copy.minutes, "timer", "var(--minutes)", totals.minutes, before.minutes, span)}
+        ${comparison(copy.steps, "shoe", "var(--steps)", totals.steps, before.steps, whole)}
+        ${comparison(copy.onFoot, "location", "var(--distance)", totals.km, before.km, (value) => `${decimal(value)} km`)}
+        ${comparison(copy.sessions, "calendar", "var(--accent)", totals.sessions, before.sessions, String)}
+      </section>
+      <div class="highlights">
+        <section class="card"><p class="calories">${icon("trophy", 1.1)}${copy.bestDay}</p><b class="numeric">${span(best)}</b></section>
+        <section class="card"><p class="danger">${icon("flame", 1.1)}${copy.energy}</p><b class="numeric">${whole((month ? 4210 : 1046) + state.kcal)}</b> <small>${copy.activeKcal}</small></section>
       </div>
-      <p class="range">${icon("chevronLeft", 1.2)}<b>${month ? copy.monthRange : copy.weekRange}</b>${icon("chevronRight", 1.2, "faint")}</p>
-      <section class="card week-goal">
-        <div class="week-ring">${ring(150, 22, perfect ? 1 : month ? monthDaysMet / 10 : met / days.length, "var(--activity-2)")}<span><b>${ringValue}</b><small>${copy.goals}</small></span></div>
-        <div><p class="week-total">${span(month ? monthTotal : total)}</p><p class="week-line">${line}</p></div>
-      </section>
-      <section class="card">
-        <p class="card-title">${month ? copy.monthGlance : copy.dayByDay}</p>
-        ${month ? monthGrid() : `<ul class="day-rings">${[...days, null, null, null].map(dayRing).join("")}</ul>`}
-        <p class="key"><i class="key-met"></i>${copy.goalHeld}<i class="key-rest"></i>${copy.restDay}</p>
-      </section>
-      <section class="card">
-        <p class="card-title row"><b>${copy.weekOutings}</b><small>${fill(copy.outingsCount, { n: count, a: span(month ? monthTotal : total) })}</small></p>
-        ${listed
-          .map(
-            (outing) => `<button type="button" class="recap-outing" data-action="open-detail" data-outing="${state.outings.indexOf(outing)}">
-            <span class="tile small" style="color:var(--sport-${outing.tint})">${icon(outing.icon, 2)}</span>
-            <span class="last-body"><span class="last-top"><b>${outing.title}</b><b>${Math.round(outing.seconds / 60)} min</b></span>
-            <span class="sub">${timeOfDay(outing.start)}${outing.km > 0 ? ` · ${decimal(outing.km)} km` : ""} · ${integer.format(outing.kcal)} kcal</span>${legsBar(outing.legs)}</span>
-          </button>`,
-          )
-          .join("")}
-      </section>
     </div>`;
   }
 
   // ---------- Hydration ----------
   function hydrationView() {
     const total = waterTotal();
-    const level = Math.min(total / state.waterGoal, 1);
+    const goal = state.waterGoal / 1000;
     const week = [...state.waterWeek, total / 1000];
-    const met = week.filter((value) => value >= state.waterGoal / 1000).length;
-    const average = week.reduce((a, b) => a + b, 0) / week.length;
-    const amounts = [150, 250, 400, 500];
-    const glassIcons = ["dropOutline", "drop", "dropOutline", "bottle"];
+    const met = week.filter((value) => value >= goal).length;
+    const drop = "M50 2 Q94 60 94 86 A44 44 0 0 1 6 86 Q6 60 50 2z";
     return `<div class="scroll">
-      ${header(copy.hydrationEyebrow, copy.today)}
+      ${header(copy.today, copy.hydration)}
       <section class="card water-hero">
-        <svg class="big-drop" viewBox="0 0 100 130" aria-hidden="true"><defs><clipPath id="demo-drop"><path d="M50 4 C 50 4 6 60 6 86 a44 44 0 0 0 88 0 C 94 60 50 4 50 4z"/></clipPath><linearGradient id="demo-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee6f0"/><stop offset="1" stop-color="#00b5c8"/></linearGradient></defs>
-          <g clip-path="url(#demo-drop)"><rect width="100" height="130" fill="var(--drop-empty)"/><rect class="drop-level" y="${130 - 126 * level}" width="100" height="130" fill="url(#demo-water)"/></g>
-          <path d="M50 4 C 50 4 6 60 6 86 a44 44 0 0 0 88 0 C 94 60 50 4 50 4z" fill="none" stroke="#3fd3e0" stroke-width="2"/></svg>
-        <div><p class="water-big"><b>${litres(total)}</b><small> / ${litres(state.waterGoal)} L</small></p><p class="pace-line">${icon("rabbit", 1.2)}${copy.ahead}</p></div>
+        <svg viewBox="0 0 100 132" aria-hidden="true"><defs><clipPath id="demo-drop"><path d="${drop}"/></clipPath></defs>
+          <g clip-path="url(#demo-drop)" fill="var(--water)"><rect width="100" height="132" opacity=".12"/><rect y="${130 - 128 * share(total, state.waterGoal)}" width="100" height="132"/></g><path d="${drop}" fill="none" stroke="var(--water)" stroke-width="2"/></svg>
+        <div><p class="water-big"><b class="numeric">${litres(total)}</b> / ${litres(state.waterGoal)} L</p><p class="water-pace">${total >= state.waterGoal ? `${icon("checkCircle", 1.2)}${copy.goalReached}` : `${icon("rabbit", 1.2)}${copy.ahead}`}</p></div>
       </section>
-      <div class="glass-grid">${amounts
+      <div class="servings">${copy.glasses
         .map(
-          (amount, index) =>
-            `<button type="button" class="card glass" data-action="add-water" data-ml="${amount}">${icon(glassIcons[index]!, 1.6, "teal")}<b>${copy.glasses[index]![0]}</b><small>${copy.glasses[index]![1]}</small></button>`,
+          ([amount, name], index) =>
+            `<button type="button" class="card" data-action="add-water" data-ml="${[150, 250, 400, 500][index]}">${icon(["dropOutline", "drop", "dropOutline", "bottle"][index]!, 2.1, "teal")}<b class="numeric">${amount}</b><small>${name}</small></button>`,
         )
         .join("")}</div>
       <section class="card">
-        <p class="card-title">${copy.glassByGlass}</p>
-        <ol class="timeline">${[...state.water]
-          .reverse()
-          .map((entry) => `<li><small>${timeOfDay(entry.at)}</small><i></i><b>${entry.ml} mL</b><span>${entry.source}</span></li>`)
-          .join("")}</ol>
+        <b class="card-title">${copy.glassByGlass}</b>
+        <ol class="timeline">${[...state.water].reverse().map((entry) => `<li><small class="numeric">${timeOfDay(entry.at)}</small><i></i><b class="numeric">${entry.ml} mL</b><span>${entry.source}</span></li>`).join("")}</ol>
       </section>
       <section class="card">
-        <p class="card-title">${copy.thisWeek}</p>
-        <ul class="day-rings water-rings">${[...week, null, null, null]
-          .map((value, index) =>
-            value === null
-              ? `<li><span class="day-ring empty"></span><b>${copy.weekdays[index]}</b><small></small></li>`
-              : `<li>${ring(48, 6, value / (state.waterGoal / 1000), "var(--water)")}<b>${copy.weekdays[index]}</b><small>${decimal(value)}</small></li>`,
-          )
+        <b class="card-title">${copy.thisWeek}</b>
+        <ul class="water-week">${copy.initials
+          .map((day, index) => {
+            const value = week[index];
+            return `<li>${ring(46, 4.5, value === undefined ? 0 : share(value, goal), "var(--water)")}<b>${day}</b><small class="numeric">${value === undefined ? "" : decimal(value)}</small></li>`;
+          })
           .join("")}</ul>
-        <p class="key teal-text">${icon("checkCircle", 1.2)}${fill(copy.waterGoal, { a: met, b: week.length })} <span class="sub">${fill(copy.waterAverage, { a: decimal(average) })}</span></p>
+        <p class="water-goal">${icon("checkCircle", 1.2)}${fill(copy.waterGoal, { a: met, b: week.length })} <span>${fill(copy.waterAverage, { a: decimal(sum(week) / week.length) })}</span></p>
       </section>
-      <p class="settings-link">${icon("sliders", 1.2)}${copy.waterSettings}</p>
+      <span class="pill still">${icon("sliders", 1.2)}${copy.waterSettings}</span>
     </div>`;
   }
 
   // ---------- Settings ----------
   function settingsView() {
-    const tints: Record<string, string> = {
-      goals: "#30d158",
-      schedule: "#5e5ce6",
-      hydration: "#00b5c8",
-      routines: "#5e5ce6",
-      gyms: "#5e5ce6",
-      notifications: "#ff453a",
-      access: "#ff9f0a",
-      appearance: "#bf5af2",
-      garmin: "#7c3aed",
-      about: "#8e8e93",
+    const looks: Record<string, [string, string]> = {
+      goals: ["target", "var(--hike)"],
+      hydration: ["drop", "var(--water)"],
+      notifications: ["bell", "var(--danger)"],
+      watch: ["watch", "var(--square-lilas)"],
+      display: ["circleHalf", "var(--square-indigo)"],
+      access: ["hand", "var(--run)"],
+      about: ["info", "var(--square-grey)"],
     };
-    const icons: Record<string, string> = {
-      goals: "target",
-      schedule: "calendar",
-      hydration: "drop",
-      routines: "figureStrength",
-      gyms: "building",
-      notifications: "bell",
-      access: "hand",
-      appearance: "circleHalf",
-      garmin: "watch",
-      about: "info",
+    const row = ([title, detail, key]: string[]) => {
+      const [glyph, tint] = looks[key!]!;
+      return `<li><span class="square" style="background:${tint}">${icon(glyph, 1.7)}</span><span class="settings-text"><b>${title}</b><small>${detail}</small></span>${icon("chevronRight", 1.2, "chevron")}</li>`;
     };
-    const groups = [copy.settingsRows.slice(0, 5), copy.settingsRows.slice(5, 8), copy.settingsRows.slice(8)];
     return `<div class="scroll">
-      ${header(copy.settingsEyebrow, copy.settings)}
-      ${groups
-        .map(
-          (rows) =>
-            `<ul class="card list settings-list">${rows
-              .map(
-                ([title, detail, key]) =>
-                  `<li><span class="settings-icon" style="background:${tints[key]}">${icon(icons[key]!, 1.3)}</span><span class="settings-text"><b>${title}</b><small>${detail}</small></span>${icon("chevronRight", 1.1, "chevron")}</li>`,
-              )
-              .join("")}</ul>`,
-        )
-        .join("")}
+      ${header(copy.settings, "Foulée")}
+      ${[copy.settingsRows.slice(0, 4), copy.settingsRows.slice(4, 6), copy.settingsRows.slice(6)].map((rows) => `<ul class="card settings-list">${rows.map(row).join("")}</ul>`).join("")}
     </div>`;
   }
 
   // ---------- An outing's detail ----------
   function detailView(outing: Outing) {
-    const end = outing.start + outing.seconds / 60;
-    const date = outing.isToday ? fill(copy.detailDate, { a: timeOfDay(outing.start), b: timeOfDay(end) }) : copy.yesterdayDate;
-    const figures = [
-      outing.km > 0 ? [`${decimal(outing.km, 2)} km`, copy.distance] : [integer.format(outing.steps), copy.stepsUnit],
-      [`↑ ${outing.climb} m`, copy.climb],
-      [`${integer.format(outing.kcal)} kcal`, copy.calories],
-      ["114", "bpm"],
-    ];
+    const figures = headline(outing).slice(0, outing.bpm ? 2 : 3);
+    if (outing.bpm) figures.push([String(outing.bpm), copy.avgBpm]);
+    let from = 0;
+    const bands = outing.legs
+      .map((leg) => {
+        const band = `<rect x="${from * 300}" width="${leg.share * 300}" height="90" fill="var(--${sportNamed(leg.sport).tint})" opacity=".14"/>`;
+        from += leg.share;
+        return band;
+      })
+      .join("");
+    const curve = "M0 60 C 40 52, 60 50, 100 48 S 160 50, 200 40 S 260 30, 300 22";
     return `<div class="scroll detail">
-      <div class="nav-bar">
-        <button class="round" type="button" data-action="close" aria-label="${copy.back}">${icon("chevronLeft", 1.1)}</button>
-        <b>${copy.detail}</b>
-        <span class="round ghost" aria-hidden="true">${icon("share", 1)}</span>
-      </div>
-      <section class="card detail-hero">
-        <p class="eyebrow">${date}</p>
-        <p class="detail-time numeric">${clock(outing.seconds)}</p>
-        <p class="sub">${outing.title} · ${copy.measuredBy}</p>
-        <dl class="figures">${figures.map(([value, caption]) => `<div><dd class="numeric">${value}</dd><dt>${caption}</dt></div>`).join("")}</dl>
-      </section>
-      <section class="card">
-        <p class="eyebrow">${copy.parts}</p>
-        ${legsBar(outing.legs).replace('class="legs"', 'class="legs thick"')}
+      <h2 class="visually-hidden">${outing.title}</h2>
+      <div class="detail-bar">${round("close", copy.back, "chevronLeft")}${roundStill("share")}</div>
+      ${banner(outing, outing.title)}
+      ${columns(figures)}
+      <p class="sub">${copy.measuredBy}</p>
+      ${outing.sport.isOuting ? `<div class="map" aria-hidden="true">${routeMap(outing.legs)}</div>` : ""}
+      ${
+        outing.legs.length > 1
+          ? `<section class="card"><p class="eyebrow">${copy.portions}</p>${legsBar(outing, true)}<p class="sub">${copy.portionsHint}</p>
         ${outing.legs
           .map((leg) => {
-            const sport = sports.find((candidate) => candidate.tint === leg.tint && candidate.kind !== "gym") ?? state.sport;
-            const seconds = outing.seconds * leg.share;
-            return `<p class="leg-row"><span style="color:var(--sport-${leg.tint})">${icon(sport.icon, 1.6)}</span><span><b style="color:var(--sport-${leg.tint})">${outing.legs.length > 1 ? sport.label : outing.title}</b><small>${outing.km > 0 ? `${decimal(outing.km * leg.share, 2)} km` : ""}</small></span><b class="numeric">${clock(seconds)}</b></p>`;
+            const sport = sportNamed(leg.sport);
+            const [km, seconds] = [outing.km * leg.share, outing.seconds * leg.share];
+            return `<p class="leg-row" style="--tint:var(--${sport.tint});--label:var(--${sport.tint}-text)">${icon(sport.icon, 1.7)}<span><b>${sport.label}</b><small class="numeric">${decimal(km, 2)} km · ${pace(seconds / km)}/km</small></span><b class="numeric">${clock(seconds)}</b></p>`;
           })
-          .join("")}
-      </section>
-      <section class="card">
-        <p class="card-title row"><b>${icon("heart", 1.1, "red")} ${copy.heartRate}</b><b class="red">114 bpm</b></p>
-        <dl class="figures three"><div><dd>102</dd><dt>${copy.hrMin}</dt></div><div><dd>114</dd><dt>${copy.hrAvg}</dt></div><div><dd>131</dd><dt>${copy.hrMax}</dt></div></dl>
-        <svg class="hr-chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><rect width="${300 * (outing.legs[0]?.share ?? 1)}" height="90" fill="var(--sport-${outing.legs[0]?.tint ?? outing.tint})" opacity=".14"/><rect x="${300 * (outing.legs[0]?.share ?? 1)}" width="300" height="90" fill="var(--sport-${outing.legs[1]?.tint ?? outing.tint})" opacity=".14"/><path d="M0 60 C 40 52, 60 50, 100 48 S 160 50, 200 40 S 260 30, 300 22" fill="none" stroke="#ff453a" stroke-width="2.5"/></svg>
-      </section>
+          .join("")}</section>`
+          : ""
+      }
+      ${
+        outing.bpm
+          ? `<section class="card"><b class="card-title">${icon("heart", 1.1, "danger")} ${copy.heartRate}</b>
+        <dl class="figure-row"><div><dt>Min</dt><dd class="numeric">102</dd></div><div><dt>Max</dt><dd class="numeric">131</dd></div></dl>
+        <svg class="hr-chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">${bands}<path d="${curve} V90 H0z" fill="var(--danger)" opacity=".18"/><path d="${curve}" fill="none" stroke="var(--danger)" stroke-width="2.5"/></svg></section>`
+          : ""
+      }
+      ${
+        outing.steps > 0
+          ? `<p class="eyebrow">${copy.statistics}</p><div class="highlights">
+        <section class="card"><p class="steps">${icon("shoe", 1.1)}${copy.steps}</p><b class="numeric">${whole(outing.steps)}</b></section>
+        <section class="card"><p class="success">${icon("arrowUp", 1.1)}${copy.elevation}</p><b class="numeric">${outing.climb} m</b></section></div>`
+          : ""
+      }
     </div>`;
   }
 
-  // ---------- Stats ----------
+  // ---------- Statistics ----------
   function statsView(metric: "steps" | "minutes") {
-    const values = metric === "steps" ? [...state.week.steps, state.steps] : [...state.week.minutes, state.minutes];
-    const goal = metric === "steps" ? state.stepsGoal : state.goal;
-    const top = metric === "steps" ? 12000 : 45;
-    const total = values.reduce((a, b) => a + b, 0);
-    const best = Math.max(...values);
-    const format = (value: number) => (metric === "steps" ? `${integer.format(value)} ${copy.stepsUnit}` : span(value));
-    return `<div class="scroll">
-      ${header(locale === "fr" ? "STATISTIQUES" : "STATISTICS", metric === "steps" ? copy.steps : copy.minutes)}
+    const isSteps = metric === "steps";
+    const values = isSteps ? [...state.week.steps, state.steps] : weekMinutes();
+    const goal = isSteps ? state.stepsGoal : state.goal;
+    const top = Math.max(goal, ...values) * 1.25;
+    const format = (value: number) => (isSteps ? `${whole(value)} ${copy.stepsUnit}` : span(value));
+    const figures: [string, string][] = [
+      [format(sum(values)), copy.total],
+      [format(Math.round(sum(values) / values.length)), copy.average],
+      [format(Math.max(...values)), copy.bestDay],
+    ];
+    return `<div class="scroll" style="--tint:var(--${metric})">
+      <div class="sheet-head"><div class="stats-title"><span class="tile">${icon(isSteps ? "shoe" : "timer", 2.3)}</span><div><p class="eyebrow">${copy.statistics}</p><h2 class="large-title">${isSteps ? copy.steps : copy.minutes}</h2></div></div>${closeButton()}</div>
+      ${segmented(copy.period, [copy.dayTab, copy.week, copy.month, copy.year].map((label) => [label, "", label === copy.week]))}
       <section class="card">
-        <div class="bars" aria-hidden="true">
-          <span class="goal-line" style="bottom:${(goal / top) * 100}%"></span>
-          ${values.map((value, index) => `<i class="${metric}${value >= goal ? "" : " under"}" style="height:${(value / top) * 100}%"><b>${copy.weekdays[index]}</b></i>`).join("")}
-          ${[0, 0, 0].map(() => "<i class='empty'></i>").join("")}
-        </div>
+        <b class="card-title">${isSteps ? copy.stepsPerDay : copy.minutesPerDay}</b>
+        <div class="chart" aria-hidden="true"><span class="goal-mark" style="bottom:${(goal / top) * 100}%">${copy.goal}</span>${copy.initials.map((day, index) => `<i class="${(values[index] ?? 0) >= goal ? "" : "under"}" style="height:${((values[index] ?? 0) / top) * 100}%"><b>${day}</b></i>`).join("")}</div>
       </section>
-      <dl class="card figures three"><div><dd>${format(total)}</dd><dt>Total</dt></div><div><dd>${format(Math.round(total / values.length))}</dd><dt>${locale === "fr" ? "Moyenne / jour" : "Average / day"}</dt></div><div><dd>${format(best)}</dd><dt>${locale === "fr" ? "Meilleur jour" : "Best day"}</dt></div></dl>
+      <dl class="card figure-row">${figures.map(([value, caption]) => `<div><dt>${caption}</dt><dd class="numeric">${value}</dd></div>`).join("")}</dl>
+      ${isSteps ? "" : `<button type="button" class="pill" data-action="stats-recap">${icon("sparkles", 1.1)}${copy.seeRecap}</button>`}
     </div>`;
   }
 
@@ -643,9 +697,12 @@ function setUp(root: HTMLElement) {
   dim.dataset.action = "close";
   const sheetHost = document.createElement("div");
   sheetHost.className = "sheets";
-  app.replaceChildren();
-  app.insertAdjacentHTML("afterbegin", gradients);
-  app.append(base, cover, dim, sheetHost);
+  // « Rappel à 10:11 », said for a moment over the home.
+  const toast = document.createElement("p");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  const brand = root.querySelector("template")!.innerHTML;
+  app.replaceChildren(base, cover, dim, sheetHost, toast);
   const openers: (HTMLElement | null)[] = [];
 
   function keepScroll(layer: HTMLElement, render: () => string) {
@@ -717,6 +774,7 @@ function setUp(root: HTMLElement) {
   }
 
   function openSheet(sheet: Sheet, opener: HTMLElement | null) {
+    if (state.menu) closeMenu();
     state.sheets.push(sheet);
     openers.push(opener);
     const element = document.createElement("div");
@@ -725,7 +783,7 @@ function setUp(root: HTMLElement) {
     element.setAttribute("aria-modal", "true");
     element.innerHTML = sheetContent(sheet);
     // The dialog is named after its title, as VoiceOver reads a sheet in the app.
-    element.setAttribute("aria-label", element.querySelector(".large-title, .nav-bar b")?.textContent ?? "");
+    element.setAttribute("aria-label", element.querySelector("h2")?.textContent ?? "");
     sheetHost.append(element);
     animateIn(element, "entering");
     refreshInert();
@@ -753,20 +811,50 @@ function setUp(root: HTMLElement) {
     refreshInert();
   }
 
+  function closeMenu() {
+    const name = state.menu;
+    state.menu = null;
+    renderBase();
+    renderSheets();
+    if (name) app.querySelector<HTMLElement>(`.layer:not([inert]) [data-action="menu-${name}"]`)?.focus({ preventScroll: true });
+  }
+
+  function openMenu(name: Menu) {
+    state.menu = name;
+    renderBase();
+    renderSheets();
+    app.querySelector<HTMLElement>(".menu button")?.focus({ preventScroll: true });
+  }
+
+  let toastTimer: number | undefined;
+  function showToast(text: string) {
+    toast.innerHTML = `${icon("checkCircle", 1.2)}${text}`;
+    toast.classList.add("shown");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("shown"), 2800);
+  }
+
+  /** Swaps what the cover shows: the live session is dark in both themes. */
+  function showCover(html: string, isLive: boolean) {
+    cover.innerHTML = html;
+    cover.classList.toggle("theme-dark", isLive);
+    cover.hidden = false;
+  }
+
   let timer: number | undefined;
   function startSession(sport: Sport) {
     state.sport = sport;
     closeAllSheets();
     state.session = { sport, seconds: 0, paused: false, km: 0, steps: 0, kcal: 0, climb: 0 };
     state.finished = null;
-    cover.innerHTML = sessionView(state.session);
-    cover.hidden = false;
+    state.menu = null;
+    showCover(sessionView(state.session), true);
     animateIn(cover, "entering");
     refreshInert();
     updateSession();
     window.clearInterval(timer);
     timer = window.setInterval(tick, 1000);
-    cover.querySelector<HTMLElement>(".pause-button")?.focus({ preventScroll: true });
+    cover.querySelector<HTMLElement>(".round.pause")?.focus({ preventScroll: true });
     renderBase();
   }
 
@@ -774,35 +862,39 @@ function setUp(root: HTMLElement) {
     const session = state.session;
     if (!session) return;
     window.clearInterval(timer);
-    const minutes = Math.max(1, Math.round(session.seconds / 60));
+    const { sport } = session;
+    const seconds = Math.max(session.seconds, 60);
     const outing: Outing = {
-      title: session.sport.label,
-      icon: session.sport.icon,
-      tint: session.sport.tint,
-      seconds: Math.max(session.seconds, 60),
-      km: session.sport.kind === "gym" ? 0 : Math.round(session.km * 100) / 100,
+      title: sport.label,
+      sport,
+      seconds,
+      km: Math.round(session.km * 100) / 100,
       climb: Math.round(session.climb),
-      kcal: Math.max(5, Math.round(session.kcal)),
+      kcal: Math.max(1, Math.round(session.kcal)),
       steps: Math.round(session.steps),
       start: NOW,
-      when: copy.justNow,
-      legs: [{ tint: session.sport.tint, share: 1 }],
-      isToday: true,
-      noun: session.sport.noun.charAt(0).toUpperCase() + session.sport.noun.slice(1),
+      when: copy.thisMorning,
+      range: fill(copy.todayRange, { a: timeOfDay(NOW), b: timeOfDay(NOW + seconds / 60) }),
+      legs: [{ sport: sport.id, share: 1 }],
     };
-    state.minutes += minutes;
+    state.minutes += minutesOf(outing);
     state.steps += outing.steps;
-    if (session.sport.kind === "foot") state.km = Math.round((state.km + outing.km) * 10) / 10;
+    if (sport.lead === "pace" || sport.lead === "climb") state.km += outing.km;
     state.kcal += outing.kcal;
+    // The goal reached ends a break.
+    if (reached()) state.pausedFor = null;
     state.outings.unshift(outing);
     state.finished = outing;
     state.session = null;
-    cover.innerHTML = finishedView(outing);
+    showCover(finishedView(outing), false);
     cover.querySelector<HTMLElement>(".primary")?.focus({ preventScroll: true });
     renderBase();
   }
 
-  function finish() {
+  /** Leaves the session's cover for the home, at its top. */
+  function leaveCover() {
+    window.clearInterval(timer);
+    state.session = null;
     state.finished = null;
     animateOut(cover, "leaving", () => {
       cover.hidden = true;
@@ -821,7 +913,11 @@ function setUp(root: HTMLElement) {
     const hero = base.querySelector<HTMLElement>("[data-hero]");
     const capsule = base.querySelector<HTMLElement>(".capsule");
     if (!scroll || !hero || !capsule) return;
-    const update = () => capsule.classList.toggle("shown", scroll.scrollTop > hero.offsetTop + hero.offsetHeight - 40);
+    const update = () => {
+      const shown = scroll.scrollTop > hero.offsetTop + hero.offsetHeight + 20;
+      capsule.classList.toggle("shown", shown);
+      capsule.inert = !shown;
+    };
     scroll.addEventListener("scroll", update, { passive: true });
     update();
   }
@@ -829,8 +925,10 @@ function setUp(root: HTMLElement) {
   // ---------- Actions ----------
   app.addEventListener("click", (event) => {
     const target = (event.target as HTMLElement).closest<HTMLElement>("[data-action]");
+    const action = target?.dataset.action;
+    // A tap beside an open menu only closes it.
+    if (state.menu && !(event.target as HTMLElement).closest(".menu")) return closeMenu();
     if (!target || !app.contains(target)) return;
-    const action = target.dataset.action;
     const sport = sports.find((candidate) => candidate.id === target.dataset.sport);
     switch (action) {
       case "start":
@@ -845,7 +943,12 @@ function setUp(root: HTMLElement) {
         return openSheet("sport", target);
       case "open-recap":
         state.recapTab = "week";
+        state.recapDay = TODAY;
         return openSheet("recap", target);
+      case "stats-recap":
+        closeSheet();
+        state.recapTab = "week";
+        return openSheet("recap", null);
       case "open-recap-month":
         state.recapTab = "month";
         return openSheet("recap", target);
@@ -869,29 +972,56 @@ function setUp(root: HTMLElement) {
       case "tab-month":
         state.recapTab = action === "tab-month" ? "month" : "week";
         return renderSheets();
+      case "pick-day":
+        state.recapDay = Number(target.dataset.day);
+        renderSheets();
+        return app.querySelector<HTMLElement>(`[data-day="${state.recapDay}"]`)?.focus({ preventScroll: true });
+      case "toggle-year":
+        state.yearShown = !state.yearShown;
+        renderSheets();
+        return app.querySelector<HTMLElement>('[data-action="toggle-year"]')?.focus({ preventScroll: true });
+      case "menu-bell":
+        return openMenu("bell");
+      case "menu-break":
+        return openMenu("break");
+      case "snooze":
+        closeMenu();
+        return showToast(fill(copy.reminderAt, { a: timeOfDay(NOW + Number(target.dataset.minutes)) }));
+      case "toggle-reminders":
+        state.remindersOn = !state.remindersOn;
+        return closeMenu();
+      case "take-break":
+        state.pausedFor = Number(target.dataset.break);
+        return closeMenu();
+      case "resume-streak":
+        state.pausedFor = null;
+        renderBase();
+        return renderSheets();
+      case "cancel":
+        return leaveCover();
       case "drink":
       case "add-water":
         state.water.push({ at: NOW, ml: Number(target.dataset.ml ?? GLASS), source: copy.measuredBy });
         renderBase();
         renderSheets();
-        target.classList.add("pulse");
-        return;
+        // The button was drawn again: give the new one the focus.
+        return app.querySelector<HTMLElement>(`.layer:not([inert]) [data-action="${action}"]${target.dataset.ml ? `[data-ml="${target.dataset.ml}"]` : ""}`)?.focus({ preventScroll: true });
       case "pause": {
         const session = state.session;
         if (!session) return;
         session.paused = !session.paused;
-        target.innerHTML = icon(session.paused ? "play" : "pause", 3.2);
+        target.innerHTML = icon(session.paused ? "play" : "pause", 2.6);
         target.setAttribute("aria-label", session.paused ? copy.resume : copy.pause);
-        const label = app.querySelector<HTMLElement>('[data-bind="pause-label"]');
+        const label = bound("pause-label");
         if (label) label.textContent = session.paused ? copy.resume : copy.pause;
-        return;
+        return updateSession();
       }
       case "stop":
         // « Arrêter » is held about a second in the app; a keyboard press stops at once.
         if ((event as MouseEvent).detail === 0) return stopSession();
         return;
       case "finish":
-        return finish();
+        return leaveCover();
     }
   });
 
@@ -914,8 +1044,8 @@ function setUp(root: HTMLElement) {
       arc.style.transition = "stroke-dashoffset 0.9s linear";
       arc.style.strokeDashoffset = "0";
     }
-    const label = app.querySelector<HTMLElement>('[data-bind="stop-label"]');
-    if (label) label.textContent = copy.holdToStop;
+    const label = bound("stop-label");
+    if (label) label.textContent = copy.hold;
     hold = window.setTimeout(() => {
       hold = undefined;
       stopSession();
@@ -925,15 +1055,16 @@ function setUp(root: HTMLElement) {
     app.addEventListener(type, () => {
       if (hold === undefined) return;
       cancelHold();
-      const label = app.querySelector<HTMLElement>('[data-bind="stop-label"]');
-      if (label) setTimeout(() => (label.textContent = copy.stop), 900);
+      const label = bound("stop-label");
+      if (label) label.textContent = copy.holdToStop;
     });
   }
 
   app.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && state.sheets.length > 0) {
+    if (event.key === "Escape" && (state.menu || state.sheets.length > 0)) {
       event.preventDefault();
-      closeSheet();
+      if (state.menu) closeMenu();
+      else closeSheet();
     }
   });
 

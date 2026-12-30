@@ -2,6 +2,7 @@
   "order": 3,
   "tint": "swim",
   "icon": "swim",
+  "illustration": "openWaterSwimming",
   "fr": {
     "slug": "natation",
     "name": "Natation",

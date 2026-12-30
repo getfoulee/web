@@ -11,24 +11,12 @@ const { title, description } = Astro.props;
 
 <Base title={title} description={description}>
   <slot name="head" slot="head" />
-  <div class="glow" aria-hidden="true"></div>
   <article class="container prose">
     <slot />
   </article>
 </Base>
 
 <style>
-  .glow {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 520px;
-    z-index: -1;
-    background:
-      radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--blob-1) 70%, transparent), transparent 60%),
-      radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--blob-2) 45%, transparent), transparent 50%);
-    pointer-events: none;
-  }
-
   .prose {
     max-width: calc(760px + 2 * var(--gutter));
     padding-block: clamp(48px, 8vw, 96px) 40px;
@@ -39,7 +27,7 @@ const { title, description } = Astro.props;
     margin: 0 0 12px;
     color: var(--text);
     font-size: clamp(2.2rem, 5vw, 3.4rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.035em;
     text-wrap: balance;
@@ -121,7 +109,7 @@ const { title, description } = Astro.props;
   .prose :global(blockquote) {
     margin: 24px 0;
     padding: 4px 20px;
-    border-left: 3px solid var(--accent-mid);
+    border-left: 3px solid var(--accent);
     background: var(--surface);
     border-radius: 0 12px 12px 0;
   }

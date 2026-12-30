@@ -1,4 +1,5 @@
 ---
+import BrandMark from "./BrandMark.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
 import { campaignLink } from "../lib/site";
 import { localePath, locales, pageLocale } from "../lib/i18n";
@@ -33,7 +34,7 @@ const copy = {
 <header class="header">
   <div class="container bar">
     <a class="brand" href={home} aria-label={copy.brand}>
-      <img src="/app-icon-128.png" alt="" width="32" height="32" />
+      <BrandMark height={26} />
       <span>Foulée</span>
     </a>
     <nav aria-label={copy.nav}>
@@ -123,13 +124,9 @@ const copy = {
     align-items: center;
     gap: 10px;
     font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: -0.01em;
+    font-size: 1.5rem;
+    letter-spacing: -0.04em;
     text-decoration: none;
-  }
-
-  .brand img {
-    border-radius: 8px;
   }
 
   nav {
@@ -202,20 +199,16 @@ const copy = {
   .cta {
     padding: 8px 18px;
     border-radius: var(--radius-pill);
-    background: var(--accent-gradient);
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 600;
+    background: var(--action-gradient);
+    color: var(--on-action);
+    font-size: 0.95rem;
+    font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 4px 18px rgb(191 90 242 / 0.35);
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+    transition: transform 0.2s;
   }
 
   .cta:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 26px rgb(191 90 242 / 0.5);
   }
 
   @media (max-width: 720px) {

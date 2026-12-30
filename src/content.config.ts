@@ -33,6 +33,8 @@ const sports = defineCollection({
     /** A colour token from global.css, after the app's ActivityPalette. */
     tint: z.enum(["walk", "run", "ride", "swim", "training", "snow"]),
     icon: z.enum(["walk", "run", "bike", "swim", "dumbbell", "snow"]),
+    /** Its picture in public/illustrations/, a SportID of the app. */
+    illustration: z.string().regex(/^[a-zA-Z]+$/),
     fr: sportText,
     en: sportText,
   }),

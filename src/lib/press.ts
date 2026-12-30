@@ -1,6 +1,7 @@
 /** The press kit in each language: what /presse and /en/press show and what their archives hold. */
 import { site } from "./site";
 import type { Locale } from "./i18n";
+import { screenshotsAreCurrent } from "./screenshots";
 
 /** The icons, the same in both kits. Files in public/presse/, made by `npm run assets`. */
 const icons = {
@@ -11,6 +12,22 @@ const icons = {
   en: [
     { file: "foulee-icone.png", title: "Icon", detail: "PNG, 1024 × 1024, square", preview: "/apercus/icone.webp", shape: "icon" },
     { file: "foulee-icone-arrondie.png", title: "Rounded icon", detail: "PNG, 1024 × 1024, transparent background", preview: "/apercus/icone.webp", shape: "icon" },
+  ],
+};
+
+/** The app's screens, left out of the kit while they show an older design. */
+const screens = {
+  fr: [
+    { file: "foulee-ecran-accueil.png", title: "Écran Aujourd'hui", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-accueil.webp", shape: "tall" },
+    { file: "foulee-ecran-seance.png", title: "Écran d'une séance", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-seance.webp", shape: "tall" },
+    { file: "foulee-ecran-bilan.png", title: "Écran du Bilan", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-bilan.webp", shape: "tall" },
+    { file: "foulee-ecran-hydratation.png", title: "Écran de l'hydratation", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-hydratation.webp", shape: "tall" },
+  ],
+  en: [
+    { file: "foulee-screen-home.png", title: "Today screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-home.webp", shape: "tall" },
+    { file: "foulee-screen-session.png", title: "Session screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-session.webp", shape: "tall" },
+    { file: "foulee-screen-recap.png", title: "Recap screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-recap.webp", shape: "tall" },
+    { file: "foulee-screen-hydration.png", title: "Hydration screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-hydration.webp", shape: "tall" },
   ],
 };
 
@@ -54,10 +71,7 @@ export const press = {
       ...icons.fr,
       { file: "foulee-visuel-sombre.png", title: "Visuel, thème sombre", detail: "PNG, 2400 × 1260", preview: "/apercus/visuel-dark.webp", shape: "wide" },
       { file: "foulee-visuel-clair.png", title: "Visuel, thème clair", detail: "PNG, 2400 × 1260", preview: "/apercus/visuel-light.webp", shape: "wide" },
-      { file: "foulee-ecran-accueil.png", title: "Écran Aujourd'hui", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-accueil.webp", shape: "tall" },
-      { file: "foulee-ecran-seance.png", title: "Écran d'une séance", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-seance.webp", shape: "tall" },
-      { file: "foulee-ecran-bilan.png", title: "Écran du Bilan", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-bilan.webp", shape: "tall" },
-      { file: "foulee-ecran-hydratation.png", title: "Écran de l'hydratation", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-ecran-hydratation.webp", shape: "tall" },
+      ...(screenshotsAreCurrent ? screens.fr : []),
     ],
     /** The archive of the whole kit, written into presse/ at build time. */
     archive: { name: "foulee-kit-presse", textFile: "foulee-textes.md" },
@@ -104,10 +118,7 @@ export const press = {
       ...icons.en,
       { file: "foulee-visual-dark.png", title: "Visual, dark theme", detail: "PNG, 2400 × 1260", preview: "/apercus/visual-dark.webp", shape: "wide" },
       { file: "foulee-visual-light.png", title: "Visual, light theme", detail: "PNG, 2400 × 1260", preview: "/apercus/visual-light.webp", shape: "wide" },
-      { file: "foulee-screen-home.png", title: "Today screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-home.webp", shape: "tall" },
-      { file: "foulee-screen-session.png", title: "Session screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-session.webp", shape: "tall" },
-      { file: "foulee-screen-recap.png", title: "Recap screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-recap.webp", shape: "tall" },
-      { file: "foulee-screen-hydration.png", title: "Hydration screen", detail: "PNG, 1320 × 2868", preview: "/apercus/foulee-screen-hydration.webp", shape: "tall" },
+      ...(screenshotsAreCurrent ? screens.en : []),
     ],
     archive: { name: "foulee-press-kit", textFile: "foulee-texts.md" },
     heading: "press kit",

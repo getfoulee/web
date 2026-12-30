@@ -17,12 +17,15 @@ export async function rounded(size) {
     .toBuffer();
 }
 
+/** DM Sans, the app's face, from the files the app embeds: the machine that
+ *  builds the site does not have it. */
+const fonts = { 400: "assets/fonts/DMSans-Regular.ttf", 700: "assets/fonts/DMSans-Bold.ttf" };
+
 /** The two themes of the card. Copies of global.css tokens (--bg, --text,
- *  --blob-2, --accent-text, the accent gradient; light --blob-1), except the
- *  dark blob1, kept as the card has always drawn it. */
+ *  --text-2, --minutes, --minutes-text). */
 const themes = {
-  dark: { bg: "#07040e", blob1: "#4a1380", blob2: "#5a1450", text: "#f7f3ff", sub: "#ebe4ff", link: "#d97aff", gradient: ["#d97aff", "#bf5af2", "#7c3aed"] },
-  light: { bg: "#fbf7ff", blob1: "#f7d6ff", blob2: "#ffe6f3", text: "#1d1233", sub: "#1d1233", link: "#7c3aed", gradient: ["#bf5af2", "#7c3aed", "#5e5ce6"] },
+  dark: { bg: "#17101f", text: "#fbf7f0", sub: "#b8aec4", mark: "#ff6036", link: "#ff7a55" },
+  light: { bg: "#fbf7f0", text: "#241731", sub: "#5f566b", mark: "#e8521f", link: "#b83a14" },
 };
 
 /** The line under the title, in the page's language. */
@@ -33,9 +36,9 @@ const platforms = {
 
 /** Title sizes from largest down, with the characters a line holds left of the icon. */
 const sizes = [
-  { size: 92, chars: 14 },
-  { size: 76, chars: 17 },
-  { size: 64, chars: 20 },
+  { size: 92, chars: 15 },
+  { size: 76, chars: 18 },
+  { size: 64, chars: 22 },
 ];
 
 /** `text` cut into lines of at most `chars` characters, between words.
@@ -53,40 +56,50 @@ function wrap(text, chars) {
 /** @param {string} text */
 const escape = (text) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
+/** One line of text as an image, its top left corner at `left`, `baseline` given
+ *  for the bottom of the letters.
+ *  @param {{ text: string, size: number, weight: 400 | 700, color: string, left: number, baseline: number, scale: number }} line */
+async function textLine({ text, size, weight, color, left, baseline, scale }) {
+  // At 72 dpi a point is a pixel. The « x » measures the baseline, whatever the line's own letters.
+  const draw = (content) =>
+    sharp({ text: { text: `<span foreground="${color}" letter_spacing="${Math.round(size * scale * -20)}">${escape(content)}</span>`, font: `DM Sans ${weight === 700 ? "Bold " : ""}${Math.round(size * scale)}`, fontfile: fonts[weight], dpi: 72, rgba: true, wrap: "none" } })
+      .png()
+      .toBuffer({ resolveWithObject: true });
+  const [line, tall] = await Promise.all([draw(text), draw("Hx")]);
+  // The image is cropped to its ink: letters that go under the baseline or above the capitals move it.
+  const below = /[gjpqy,;ç]/.test(text) ? (await draw("Hxg")).info.height - tall.info.height : 0;
+  return { input: line.data, left: Math.round(left * scale), top: Math.round(baseline * scale - line.info.height + below) };
+}
+
 /** The card for `title` and the page at `address` (getfoulee.app/…), drawn at
- *  `scale`, as PNG, in `locale`. The last line of the title takes the accent gradient.
+ *  `scale`, as PNG, in `locale`: the app's two tracks run under the icon, and
+ *  the last line of the title is said in Piste.
  *  @param {{ title: string, address: string, theme?: "dark" | "light", scale?: number, locale?: "fr" | "en" }} card */
 export async function shareCard({ title, address, theme = "dark", scale = 1, locale = "fr" }) {
   const c = themes[theme];
   const fit = sizes.find(({ chars }) => wrap(title, chars).length <= 2) ?? sizes.at(-1);
   const lines = wrap(title, fit.chars);
   const leading = Math.round(fit.size * 1.09);
-  const font = `font-family="Segoe UI, Helvetica, Arial, sans-serif"`;
-  const titleLines = lines
-    .map((line, index) => {
-      const y = 400 - (lines.length - 1 - index) * leading;
-      const fill = index === lines.length - 1 ? "url(#t)" : c.text;
-      return `<text x="80" y="${y}" ${font} font-size="${fit.size}" font-weight="800" fill="${fill}" letter-spacing="-3">${escape(line)}</text>`;
-    })
-    .join("\n  ");
+  const texts = [
+    ...lines.map((text, index) => ({ text, size: fit.size, weight: 700, color: index === lines.length - 1 ? c.mark : c.text, baseline: 340 - (lines.length - 1 - index) * leading })),
+    { text: platforms[locale], size: 32, weight: 400, color: c.sub, baseline: 410 },
+    { text: address, size: 28, weight: 700, color: c.link, baseline: 456 },
+  ];
 
   const background = Buffer.from(`
 <svg width="${1200 * scale}" height="${630 * scale}" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="a" cx="15%" cy="10%" r="70%"><stop offset="0" stop-color="${c.blob1}"/><stop offset="1" stop-color="${c.bg}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="95%" cy="90%" r="60%"><stop offset="0" stop-color="${c.blob2}"/><stop offset="1" stop-color="${c.bg}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.gradient[0]}"/><stop offset="0.5" stop-color="${c.gradient[1]}"/><stop offset="1" stop-color="${c.gradient[2]}"/></linearGradient>
-  </defs>
-  <rect width="100%" height="100%" fill="${c.bg}"/>
-  <rect width="100%" height="100%" fill="url(#a)"/>
-  <rect width="100%" height="100%" fill="url(#b)"/>
-  ${titleLines}
-  <text x="80" y="480" ${font} font-size="32" fill="${c.sub}" fill-opacity="0.7">${platforms[locale]}</text>
-  <text x="80" y="560" ${font} font-size="26" font-weight="600" fill="${c.link}">${escape(address)}</text>
+  <rect width="1200" height="630" fill="${c.bg}"/>
+  <g fill="none" stroke-width="30" stroke-linecap="round">
+    <path d="M60 660 L82 598 Q106 530 180 530 L1230 530" stroke="#ff6036"/>
+    <path d="M150 660 L160 632 Q178 586 230 586 L1230 586" stroke="${theme === "dark" ? "#c5afff" : "#7254d6"}"/>
+  </g>
 </svg>`);
 
   return sharp(background)
-    .composite([{ input: await rounded(300 * scale), left: 830 * scale, top: 165 * scale }])
+    .composite([
+      ...(await Promise.all(texts.map((line) => textLine({ ...line, weight: line.weight === 700 ? 700 : 400, left: 80, scale })))),
+      { input: await rounded(280 * scale), left: 850 * scale, top: 140 * scale },
+    ])
     .png()
     .toBuffer();
 }

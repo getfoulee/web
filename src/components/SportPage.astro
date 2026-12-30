@@ -2,6 +2,7 @@
 import Prose from "../layouts/Prose.astro";
 import LinkCard from "./LinkCard.astro";
 import Icon from "./Icon.astro";
+import Panorama from "./Panorama.astro";
 import { campaignLink } from "../lib/site";
 import { localePath, locales, pageLocale } from "../lib/i18n";
 import { sportPath } from "../lib/sport-paths";
@@ -9,7 +10,7 @@ import { sports, type Sport } from "../lib/sports";
 
 /* One sport family's page, in each language: /sports/<slug> and
    /en/sports/<slug>. Its text comes from src/content/sports/; the mockup is
-   drawn in the family's colour token, the app's own for that sport. */
+   the app's live session, in the family's colour token. */
 interface Props {
   sport: Sport;
 }
@@ -45,11 +46,10 @@ const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([l
 ---
 
 <Prose title={sport.title} description={sport.description}>
-  <p class="sport-kicker" style={`--tint:var(--${sport.tint})`}>
-    <span class="sport-icon"><Icon name={sport.icon} size={18} /></span>
-    {copy.kicker}
-  </p>
-  <h1>{sport.title}</h1>
+  <Panorama sport={sport.illustration} sizes="(max-width: 760px) 92vw, 760px" class="sport-banner" eager>
+    <p class="sport-kicker"><Icon name={sport.icon} size={20} />{copy.kicker}</p>
+    <h1>{sport.title}</h1>
+  </Panorama>
   <p class="lead">{sport.lead}</p>
   <ul class="chips">
     {sport.sports.map((name) => <li>{name}</li>)}
@@ -57,7 +57,7 @@ const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([l
 
   <div class="mockup theme-dark" style={`--tint:var(--${sport.tint})`} role="img" aria-label={mockup}>
     <p class="mock-head">
-      <span class="sport-icon"><Icon name={sport.icon} size={16} /></span>
+      <Icon name={sport.icon} size={18} />
       {sport.live}
     </p>
     <p class="mock-main"><b class="numeric">{sport.main[0]}</b> <small>{sport.main[1]}</small></p>
@@ -121,16 +121,28 @@ const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([l
 </Prose>
 
 <style>
+  /* The app's SessionBanner, with the page's title. Doubled to win over the prose's own title. */
+  :global(.sport-banner.sport-banner) {
+    aspect-ratio: auto;
+    min-height: clamp(220px, 40vw, 320px);
+    margin-bottom: 28px;
+    border-radius: var(--radius-hero);
+  }
+
+  :global(.sport-banner.sport-banner) h1 {
+    max-width: 14ch;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.9rem, 5vw, 2.9rem);
+  }
+
   .sport-kicker {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 16px;
-    color: var(--accent-text);
-    font-size: 0.8rem;
+    gap: 8px;
+    margin: 0 0 6px;
+    color: var(--highlight);
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   .sport-icon {
@@ -140,8 +152,8 @@ const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([l
     width: 32px;
     height: 32px;
     border-radius: 10px;
-    background: var(--tint);
-    color: #fff;
+    background: color-mix(in srgb, var(--tint) 18%, transparent);
+    color: var(--tint);
   }
 
   /* Doubled to win over the prose lists' indent and bullets. */
@@ -170,37 +182,37 @@ const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([l
     margin: 36px auto;
     padding: 22px 24px 24px;
     border-radius: var(--radius-card);
-    background: #000;
+    background: var(--bg);
     border: 0.5px solid var(--hairline);
     box-shadow: var(--shadow);
-    color: #fff;
+    text-align: center;
   }
 
   .mock-head {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 8px;
     margin: 0;
-    color: color-mix(in srgb, var(--tint) 70%, #fff);
+    color: var(--tint);
     font-weight: 700;
   }
 
   .mock-main {
-    margin: 18px 0 16px;
-    color: #fff;
+    margin: 14px 0 18px;
+    color: var(--text);
   }
 
   .mock-main b {
-    font-size: 3.2rem;
+    font-size: 4rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1;
   }
 
   .mock-main small {
-    color: color-mix(in srgb, var(--tint) 70%, #fff);
+    color: var(--text-2);
     font-size: 1.1rem;
-    font-weight: 600;
   }
 
   .mock-figures {
@@ -212,19 +224,18 @@ const mockup = `${sport.live} : ${sport.main.join(" ")}, ${sport.figures.map(([l
   .mock-figures span {
     display: grid;
     gap: 2px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: rgb(255 255 255 / 0.08);
+    align-content: start;
   }
 
   .mock-figures small {
-    color: rgb(255 255 255 / 0.62);
-    font-size: 0.75rem;
+    order: 1;
+    color: var(--text-2);
+    font-size: 0.8rem;
   }
 
   .mock-figures b {
-    color: #fff;
-    font-size: 0.95rem;
+    color: var(--text);
+    font-size: 1.05rem;
   }
 
   .others.others {

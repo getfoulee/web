@@ -32,3 +32,9 @@ export const screenshots = {
 
 /** Where a board's WebP files live for `locale`. */
 export const screenshotFolder = (locale: Locale) => (locale === "en" ? "/captures/en" : "/captures");
+
+/** Whether the captures (public/captures/, and the press kit's screens) show the
+ *  app as it is. They date from v1.72.0, before the iPhone's redesign, so the home
+ *  page and the press kit leave them out. Set to true with the next
+ *  `npm run screenshots`, the alt texts above rewritten after the new boards. */
+export const screenshotsAreCurrent: boolean = false;
