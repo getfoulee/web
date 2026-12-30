@@ -1,8 +1,8 @@
 # getfoulee.app
 
-The marketing site of [Foulée](https://github.com/getfoulee/foulee), the iPhone, Apple Watch and Garmin app that keeps a daily walking and running streak going.
+The marketing site of [Foulée](https://github.com/getfoulee/foulee), the iPhone, Apple Watch and Garmin app that helps you move every day, whatever the sport.
 
-Static [Astro](https://astro.build) site, French only like the app, hosted on Cloudflare. Light and dark themes, like the app: it follows the device, and the switch in the header overrides it (remembered in localStorage until it lands back on the device's theme).
+Static [Astro](https://astro.build) site, in French and English like the app, hosted on Cloudflare. Light and dark themes, like the app: it follows the device, and the switch in the header overrides it (remembered in localStorage until it lands back on the device's theme).
 
 ## Run locally
 
@@ -19,11 +19,12 @@ npm run preview   # serve dist/
 
 ```
 src/
-├── pages/            # One file per page: /, /assistance, /assistance/garmin, /confidentialite, /mentions-legales, 404
-├── components/       # The phone and watch mockups, store buttons, icons, header, footer
+├── pages/            # One file per address: French at the root, English under en/
+├── components/       # Each page's content in both languages, the mockups, header, footer
 ├── layouts/          # Base (head, meta, scroll reveal) and Prose (long-form pages)
-├── content/          # Copies of the app's privacy policy and Garmin FAQ
+├── content/          # Copies from the app and the Garmin app, and the sport pages' texts
 ├── lib/site.ts       # Every outside link: App Store, Connect IQ, GitHub, contact
+├── lib/i18n.ts       # The two languages, and which page translates which
 └── styles/global.css # The app's palette and type, as CSS tokens
 public/               # Icons, social card, _headers, robots.txt
 assets/app-icon.png   # Source of the generated icons
@@ -31,14 +32,22 @@ assets/app-icon.png   # Source of the generated icons
 
 The visuals are the app's own screens redrawn in HTML and CSS, with its identity (`FouleeDesignSystem` and ADR 0038 in the app repo): Encre, Piste, Lilas, Soleil and Ivoire, one role each, DM Sans, the goal card's two tracks and the sport illustrations. The watches keep their own look, as in the app. In `global.css`, a color that changes with the theme is a `light-dark()` pair.
 
-## Content kept in sync with the app
+## Two languages
 
-The app repository is the source of truth:
+French is at the root, English under `/en`. `translations` in `src/lib/i18n.ts` pairs each French address with its English one: the language switch, the `hreflang` links and the sitemap follow, and `npm test` checks that both pages exist. A page without a pair, like `/bilan`, stays in French only.
 
-- `src/content/privacy.md` is `docs/privacy.md`;
-- `src/content/faq-garmin.md` is `docs/faq-garmin.md`, with its link to the policy pointing at `/confidentialite`.
+## Content kept in sync with the apps
 
-`npm run sync` copies them again from `../foulee` (or the checkout given as `npm run sync -- <path>`). Every morning, the Sync workflow does the same from the app's `main` and opens a pull request when they differ.
+The apps' repositories are the source of truth:
+
+| In `src/content/` | From |
+|---|---|
+| `privacy.md`, `privacy.en.md` | `docs/` in [getfoulee/foulee](https://github.com/getfoulee/foulee) |
+| `faq-garmin.md`, `faq-garmin.en.md` | `docs/` in getfoulee/foulee |
+| `releases.json` | The published releases of getfoulee/foulee |
+| `garmin-devices.json` | `devices.json` in [getfoulee/garmin](https://github.com/getfoulee/garmin) |
+
+Links between the documents become the site's addresses. `npm run sync` copies everything again from `../foulee` and `../garmin` (or `npm run sync -- <foulee> <garmin>`). Every morning, the Sync workflow does the same from their `main` and opens a pull request when something differs.
 
 ## Icons and share cards
 
