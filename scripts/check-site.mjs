@@ -256,7 +256,7 @@ for (const [pattern, headers] of rules) {
 }
 
 // Files without a hash in their name: cached a day, never immutable.
-for (const pattern of ["/captures/*", "/apercus/*", "/badges/*", "/partage/*", "/presse/*", "/app-icon-*"]) {
+for (const pattern of ["/captures/*", "/apercus/*", "/illustrations/*", "/badges/*", "/partage/*", "/presse/*", "/app-icon-*"]) {
   const cache = rules.get(pattern)?.find((header) => header.startsWith("Cache-Control:"));
   if (!cache?.includes("max-age=86400")) failures.push(`_headers: ${pattern} is not cached a day`);
   if (cache?.includes("immutable")) failures.push(`_headers: ${pattern} is immutable but keeps its name when it changes`);

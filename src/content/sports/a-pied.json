@@ -2,6 +2,7 @@
   "order": 1,
   "tint": "run",
   "icon": "walk",
+  "illustration": "walking",
   "fr": {
     "slug": "a-pied",
     "name": "À pied",

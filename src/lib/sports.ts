@@ -7,7 +7,7 @@ import type { Locale } from "./i18n";
 export async function sports(locale: Locale) {
   return (await getCollection("sports"))
     .sort((a, b) => a.data.order - b.data.order)
-    .map(({ data }) => ({ tint: data.tint, icon: data.icon, ...data[locale] }));
+    .map(({ data }) => ({ tint: data.tint, icon: data.icon, illustration: data.illustration, ...data[locale] }));
 }
 
 export type Sport = Awaited<ReturnType<typeof sports>>[number];

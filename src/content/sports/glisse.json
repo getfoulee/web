@@ -2,6 +2,7 @@
   "order": 5,
   "tint": "snow",
   "icon": "snow",
+  "illustration": "downhillSkiing",
   "fr": {
     "slug": "glisse",
     "name": "Glisse",

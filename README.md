@@ -29,7 +29,7 @@ public/               # Icons, social card, _headers, robots.txt
 assets/app-icon.png   # Source of the generated icons
 ```
 
-The visuals are the app's own screens redrawn in HTML and CSS, with the colors of its design system (`Foulee/DesignSystem` in the app repo): the accent gradient, the dark wallpaper, the glass cards, the rings.
+The visuals are the app's own screens redrawn in HTML and CSS, with its identity (`FouleeDesignSystem` and ADR 0038 in the app repo): Encre, Piste, Lilas, Soleil and Ivoire, one role each, DM Sans, the goal card's two tracks and the sport illustrations. The watches keep their own look, as in the app. In `global.css`, a color that changes with the theme is a `light-dark()` pair.
 
 ## Content kept in sync with the app
 
@@ -41,6 +41,10 @@ The app repository is the source of truth:
 `npm run sync` copies them again from `../foulee` (or the checkout given as `npm run sync -- <path>`). Every morning, the Sync workflow does the same from the app's `main` and opens a pull request when they differ.
 
 ## Icons and share cards
+
+`node scripts/import-identity.mjs <foulee>` copies the app's icon, sport illustrations and DM Sans from a checkout of the app. `node scripts/capture-demo.mjs` takes the picture of the demo shown without JavaScript, from the built site.
+
+The App Store captures (`public/captures/`) and the press kit's screens date from v1.72.0, before the iPhone's redesign: the site leaves them out until `npm run screenshots` brings new ones and `screenshotsAreCurrent` in `src/lib/screenshots.ts` is set to `true`.
 
 `npm run assets` regenerates the favicons, the touch icon and the press kit visuals from `assets/app-icon.png`. The outputs are committed.
 

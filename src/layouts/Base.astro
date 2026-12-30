@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import regular from "../assets/fonts/dm-sans-400.woff2?url";
+import bold from "../assets/fonts/dm-sans-700.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
@@ -40,11 +42,12 @@ const ogImage = new URL(`/partage${path === "/" ? "/accueil" : path}.png`, site.
       ))
     }
     {translated.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(translated[0].path, site.url).href} />}
-    <meta name="theme-color" content="#fbf7ff" media="(prefers-color-scheme: light)" data-scheme="light" />
-    <meta name="theme-color" content="#07040e" media="(prefers-color-scheme: dark)" data-scheme="dark" />
+    <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" data-scheme="light" />
+    <meta name="theme-color" content="#17101f" media="(prefers-color-scheme: dark)" data-scheme="dark" />
 
     <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}${appArgument ? `, app-argument=${appArgument}` : ""}`} />
 
+    {[regular, bold].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 

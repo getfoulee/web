@@ -1,4 +1,5 @@
 ---
+import BrandMark from "./BrandMark.astro";
 import Icon from "./Icon.astro";
 import { pageLocale } from "../lib/i18n";
 
@@ -7,7 +8,7 @@ import { pageLocale } from "../lib/i18n";
    seven day rings, three figures, the best day, signed Foulée. Like the
    app's image, it says nothing about where or when, and carries no change
    against the week before (nothing on an image says what it compares
-   with). Its background is the app's sheet gradient, in the site's theme. */
+   with). The app always draws it light, on Ivoire: so does the site. */
 
 const goal = 30;
 const minutes = [34, 28, 41, 31, 36, 52, 30];
@@ -58,7 +59,7 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
 ---
 
 <div
-  class="share-card"
+  class="share-card theme-light"
   role="img"
   aria-label={copy.label}
 >
@@ -69,13 +70,6 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
 
   <div class="hero">
     <svg class="ring" viewBox="0 0 84 84" aria-hidden="true">
-      <defs>
-        <linearGradient id="share-activity" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#5be36b"></stop>
-          <stop offset="0.5" stop-color="#30d158"></stop>
-          <stop offset="1" stop-color="#1fa845"></stop>
-        </linearGradient>
-      </defs>
       <circle class="track" cx="42" cy="42" r="34" stroke-width="10"></circle>
       <circle class="arc" cx="42" cy="42" r="34" stroke-width="10" style={`--len:${heroRing};--to:${heroRing * (1 - met / 7)}`}></circle>
       <text x="42" y="49" class="ring-label">{met}/7</text>
@@ -121,20 +115,14 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
     }
   </div>
 
-  <p class="best"><span aria-hidden="true">🏆</span> {copy.best}</p>
-
-  <p class="signature">
-    <Icon name="walk" size={16} />
-    Foulée
-  </p>
+  <div class="foot">
+    <p class="best"><span aria-hidden="true">🏆</span> {copy.best}</p>
+    <p class="signature"><BrandMark height={15} />Foulée</p>
+  </div>
 </div>
 
 <style>
   .share-card {
-    --share-bg: linear-gradient(135deg, #1a0a3a, #350a30 50%, #0a0a20);
-    --share-tile: rgb(255 255 255 / 0.08);
-    --share-track: rgb(142 142 147 / 0.25);
-
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -142,28 +130,12 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
     aspect-ratio: 4 / 5;
     padding: 24px;
     border-radius: 32px;
-    background: var(--share-bg);
+    background: var(--bg);
     border: 0.5px solid var(--glass-border);
-    box-shadow:
-      0 40px 80px -24px rgb(40 10 80 / 0.45),
-      0 0 80px rgb(191 90 242 / 0.2);
+    box-shadow: 0 40px 80px -24px color-mix(in srgb, var(--encre) 40%, transparent);
     color: var(--text);
     transform: rotateY(-10deg) rotateX(4deg);
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme="dark"])) .share-card {
-      --share-bg: linear-gradient(135deg, #f7d6ff, #ffe6f3 50%, #d6e4ff);
-      --share-tile: rgb(255 255 255 / 0.6);
-      --share-track: rgb(142 142 147 / 0.18);
-    }
-  }
-
-  :global(:root[data-theme="light"]) .share-card {
-    --share-bg: linear-gradient(135deg, #f7d6ff, #ffe6f3 50%, #d6e4ff);
-    --share-tile: rgb(255 255 255 / 0.6);
-    --share-track: rgb(142 142 147 / 0.18);
   }
 
   .share-card:hover {
@@ -175,7 +147,6 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
   }
 
   .heading {
-    font-family: var(--font-rounded);
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.1;
@@ -207,22 +178,18 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
 
   .track {
     fill: none;
-    stroke: var(--share-track);
+    stroke: var(--track);
   }
 
   .arc {
     fill: none;
-    stroke: url(#share-activity);
+    stroke: var(--minutes);
     stroke-linecap: round;
     stroke-dasharray: var(--len);
     stroke-dashoffset: var(--to);
     transform: rotate(-90deg);
     transform-box: fill-box;
     transform-origin: center;
-  }
-
-  .days .arc {
-    stroke: #30d158;
   }
 
   :global(.js) .share-card .arc {
@@ -237,7 +204,7 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
 
   .ring-label {
     fill: var(--text);
-    font: 700 19px var(--font-rounded);
+    font: 700 19px var(--font);
     text-anchor: middle;
   }
 
@@ -256,7 +223,7 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
 
   .goal-line {
     margin-top: 4px;
-    color: var(--minutes);
+    color: var(--success);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -279,7 +246,7 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
   }
 
   .met {
-    fill: rgb(48 209 88 / 0.16);
+    fill: color-mix(in srgb, var(--success) 16%, transparent);
   }
 
   .day span {
@@ -299,11 +266,11 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
     gap: 4px;
     padding: 10px;
     border-radius: 14px;
-    background: var(--share-tile);
+    background: var(--bg-raised);
   }
 
   .stat :global(svg) {
-    color: var(--accent-mid);
+    color: var(--accent);
   }
 
   .stat b {
@@ -316,9 +283,16 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
     font-weight: 500;
   }
 
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+  }
+
   .best {
     color: var(--calories);
-    font-family: var(--font-rounded);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -328,13 +302,11 @@ const stats = (["pin", "shoe", "walk"] as const).map((icon, index) => ({ icon, v
     align-items: center;
     justify-content: flex-end;
     gap: 6px;
-    margin-top: auto;
-    font-family: var(--font-rounded);
     font-size: 0.95rem;
     font-weight: 700;
   }
 
   .signature :global(svg) {
-    color: var(--accent-mid);
+    color: var(--accent);
   }
 </style>

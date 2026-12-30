@@ -20,6 +20,9 @@
 /apercus/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/illustrations/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /badges/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

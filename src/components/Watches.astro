@@ -14,7 +14,7 @@ const copy = {
     apple: "Une séance de course en cours sur l'Apple Watch : 24 minutes, 3,48 km, 147 battements par minute.",
     run: "Course",
     decimal: ",",
-    garmin: "L'app Foulée sur une montre Garmin : une série de 42 jours, 7 842 pas et 22 minutes d'activité.",
+    garmin: "L'app Foulée sur une montre Garmin : 42 jours d'affilée, 7 842 pas et 22 minutes d'activité.",
     streak: "jours de série",
     steps: ["7 842", "pas"],
   },
@@ -61,8 +61,8 @@ const copy = {
             <p class="g-streak numeric">42</p>
             <p class="g-label">{copy.streak}</p>
             <div class="g-bars">
-              <span><i style="--w:78%; --c:var(--steps)"></i></span>
-              <span><i style="--w:73%; --c:var(--minutes)"></i></span>
+              <span><i style="--w:78%; --c:var(--watch-steps)"></i></span>
+              <span><i style="--w:73%; --c:var(--watch-minutes)"></i></span>
             </div>
             <p class="g-figures numeric"><b>{copy.steps[0]}</b> {copy.steps[1]} · <b>22</b> min</p>
           </div>
@@ -82,7 +82,13 @@ const copy = {
     align-items: center;
     justify-content: center;
     gap: clamp(12px, 5vw, 56px);
+    /* The watches keep the system's face, rounded for the figures. */
+    font-family: var(--font-system);
     font-size: min(16px, 2.9vw);
+  }
+
+  .watches .numeric {
+    font-family: var(--font-rounded);
   }
 
   figure {

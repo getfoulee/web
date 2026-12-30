@@ -2,6 +2,7 @@
   "order": 2,
   "tint": "ride",
   "icon": "bike",
+  "illustration": "cycling",
   "fr": {
     "slug": "velo",
     "name": "Vélo",

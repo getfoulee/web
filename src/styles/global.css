@@ -1,167 +1,151 @@
-/* Foulée's palette, taken from the app's design system (FouleeColor,
-   MetricPalette, ActivityPalette, Wallpaper, GlassCard). The brand colors
-   are the same in both themes; the surfaces follow the app's two
-   wallpapers: deep purple and navy in dark, pastel pinks and lavenders in
-   light. The theme follows the device unless the visitor picks one, which
-   the head script stores as data-theme on <html>. */
+/* Foulée's identity, taken from the app's design system (FouleeColor+Identity,
+   ReadablePalette, FouleeRadius, FouleeFont): Encre, Piste, Lilas, Soleil and
+   Ivoire, each with one role, set in DM Sans (SIL Open Font License, see
+   src/assets/fonts/OFL.txt). Every colour that changes with the theme is a
+   light-dark() pair: the theme follows the device unless the visitor picks one,
+   which the head script stores as data-theme on <html>. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-400.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-700.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
 :root {
-  --accent-start: #d97aff;
-  --accent-mid: #bf5af2;
-  --accent-end: #7c3aed;
-  --accent-secondary: #5e5ce6;
-  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid) 50%, var(--accent-end));
+  color-scheme: light dark;
 
+  /* The guide's five colours. */
+  --encre: #241731;
+  --piste: #ff6036;
+  --lilas: #c5afff;
+  --soleil: #ffe67b;
+
+  /* Text and surfaces. */
+  --bg: light-dark(#fbf7f0, #17101f);
+  --bg-raised: light-dark(#ffffff, #241731);
+  --text: light-dark(#241731, #fbf7f0);
+  --text-2: light-dark(#5f566b, #b8aec4);
+  --text-3: light-dark(#6b6277, #a89eb5);
+  --hairline: light-dark(rgb(36 23 49 / 0.13), rgb(251 247 240 / 0.14));
+  --glass: light-dark(rgb(255 255 255 / 0.66), rgb(51 39 63 / 0.5));
+  --glass-border: light-dark(rgb(36 23 49 / 0.1), rgb(251 247 240 / 0.12));
+  --surface: light-dark(rgb(239 233 226 / 0.6), rgb(51 39 63 / 0.55));
+  --surface-2: light-dark(#efe9e2, #33273f);
+  --shadow: 0 8px 28px light-dark(rgb(36 23 49 / 0.07), rgb(0 0 0 / 0.28));
+  --header-bg: light-dark(rgb(251 247 240 / 0.82), rgb(23 16 31 / 0.8));
+  --track: light-dark(rgb(142 142 147 / 0.2), rgb(142 142 147 / 0.28));
+  --muted: light-dark(rgb(142 142 147 / 0.35), rgb(142 142 147 / 0.4));
+
+  /* Surfaces that stay dark in both themes: the goal's card, the bands. */
+  --ink-surface: var(--encre);
+  --track-on-ink: #48374e;
+  /* Under white text laid over an illustration (SportPanorama). */
+  --panorama-shade: rgb(26 14 46 / 0.85);
+  --panorama-shade-mid: rgb(26 14 46 / 0.75);
+  --panorama-control: rgb(26 14 46 / 0.55);
+
+  /* Actions: Encre on Piste and Soleil, never white. */
+  --action: var(--piste);
+  --action-gradient: linear-gradient(135deg, #ff6036, #f2502a);
+  --on-action: var(--encre);
+  --highlight: var(--soleil);
+  /* Lilas: a selected choice, a link. */
+  --accent: light-dark(#7254d6, #c5afff);
+  --accent-text: light-dark(#6a4bd0, #c5afff);
+
+  /* The day's figures. */
+  --steps: var(--accent);
+  --minutes: light-dark(#e8521f, #ff6036);
+  --minutes-text: light-dark(#b83a14, #ff7a55);
+  --minutes-tint: light-dark(rgb(255 96 54 / 0.16), rgb(255 96 54 / 0.2));
+  --distance: light-dark(#0050a5, #0a84ff);
+  --calories: light-dark(#894000, #ff9f0a);
+  --success: light-dark(#15632a, #30d158);
+  --danger: light-dark(#c01e43, #ff5c7a);
+  --water: light-dark(#00bccb, #00d2e0);
+  --water-text: light-dark(#0b6b78, #40cbe0);
+  --on-water: var(--encre);
+
+  /* The sports (ActivityPalette). */
+  --walk: light-dark(#0097b7, #64d2ff);
+  --run: light-dark(#d96c00, #ff9f0a);
+  --hike: light-dark(#239f42, #30d158);
+  --ride: light-dark(#0050a5, #0a84ff);
+  --swim: light-dark(#6a4bd0, #c5afff);
+  --training: light-dark(#3230df, #8c8aff);
+  --snow: light-dark(#0097b7, #64d2ff);
+
+  /* Walking and running on small text (cyanText, orangeText). */
+  --walk-text: light-dark(#006577, #64d2ff);
+  --run-text: light-dark(#894000, #ff9f0a);
+
+  /* Under a white glyph, the same in both themes: a settings row's square. */
+  --square-lilas: #6a4bd0;
+  --square-indigo: #5e5ce6;
+  --square-grey: #8e8e93;
+
+  /* The symbol: its sun and wave deepen on Ivoire (FouleeMark). */
+  --symbol-sun: light-dark(#ffad1f, #ffe67b);
+  --symbol-wave: light-dark(#805cce, #c5afff);
+
+  /* The watches keep the look they had before the iPhone's redesign. */
+  --watch-steps: #bf5af2;
+  --watch-minutes: #30d158;
   --streak-start: #ff9f0a;
-  --streak-end: #ff6b00;
-  --streak-gradient: linear-gradient(135deg, var(--streak-start), var(--streak-end));
+  --streak-gradient: linear-gradient(135deg, #ff9f0a, #ff6b00);
 
-  --activity-gradient: linear-gradient(135deg, #5be36b, #30d158 50%, #1fa845);
+  /* The route map. */
+  --map-road: light-dark(#ffffff, #352a42);
+  --map-block: light-dark(#efe9e2, #1d1427);
+  --map-lane: light-dark(#f7f2ea, #2b2137);
+  --map-park: light-dark(#d4ecd2, #143222);
+  --map-park-path: light-dark(#bfe1bc, #23493a);
+  --map-water: light-dark(#a9d1f3, #0f2547);
+  --map-casing: light-dark(rgb(36 23 49 / 0.18), rgb(0 0 0 / 0.45));
+  --map-walk: light-dark(#32ade6, #64d2ff);
+  --map-run: light-dark(#ff9500, #ff9f0a);
 
-  --steps: #bf5af2;
-  --minutes: #30d158;
-  --distance: #0a84ff;
-  --calories: #ff9f0a;
-  --walk: #64d2ff;
-  --run: #ff9f0a;
-  /* The app's ActivityPalette, deeper shades: white glyphs sit on them. */
-  --ride: #0a84ff;
-  --swim: #bf5af2;
-  --training: #5e5ce6;
-  --snow: #0097b7;
-  --water: #40cbe0;
-
-  --radius-card: 28px;
+  --radius-hero: 28px;
+  --radius-card: 22px;
   --radius-pill: 999px;
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui,
-    sans-serif;
-  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  /* The watches' face, and iOS's own status bar. */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font-system);
 
   --gutter: clamp(20px, 5vw, 48px);
   --max: 1200px;
 }
 
-/* Dark: the default, and the scope of the showcase pieces (watch screens,
-   the map, the share card) that stay dark in both themes, as in the app. */
-:root,
-.theme-dark {
-  color-scheme: dark;
-
-  --bg: #07040e;
-  --bg-raised: #0f0a1c;
-  --text: #f7f3ff;
-  --text-2: rgb(235 228 255 / 0.68);
-  --text-3: rgb(235 228 255 / 0.55);
-  --hairline: rgb(255 255 255 / 0.12);
-  --glass: rgb(38 26 62 / 0.55);
-  --glass-border: rgb(255 255 255 / 0.12);
-  --surface: rgb(255 255 255 / 0.04);
-  --surface-2: rgb(255 255 255 / 0.07);
-  --shadow: 0 6px 24px rgb(0 0 0 / 0.4);
-  --header-bg: rgb(7 4 14 / 0.6);
-  --footer-tint: rgb(42 10 74 / 0.25);
-  --accent-text: #d97aff;
-  --water-text: #40cbe0;
-  --track: rgb(255 255 255 / 0.08);
-  --screen: #000;
-  --blob-1: #3b0f6e;
-  --blob-2: #5a1450;
-  --blob-3: #12205a;
-  --wall-1: #2a0a4a;
-  --wall-2: #350a30;
-  --wall-3: #1a0a3a;
-  --wall-4: #061030;
-  --map-road: #2b2438;
-  --map-block: #17121f;
-  --map-lane: #241e30;
-  --map-park: #143222;
-  --map-park-path: #23493a;
-  --map-water: #0f2547;
-  --map-casing: rgb(0 0 0 / 0.45);
-  --map-walk: #64d2ff;
-  --map-run: #ff9f0a;
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
-.theme-dark {
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The pieces that keep one theme, as in the app: the live session is always
+   dark, a shared picture always light. */
+.theme-dark,
+.theme-light {
   color: var(--text);
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-
-    --bg: #fbf7ff;
-    --bg-raised: #ffffff;
-    --text: #1d1233;
-    --text-2: rgb(29 18 51 / 0.7);
-    --text-3: rgb(29 18 51 / 0.62);
-    --hairline: rgb(76 40 130 / 0.12);
-    --glass: rgb(255 255 255 / 0.6);
-    --glass-border: rgb(255 255 255 / 0.8);
-    --surface: rgb(255 255 255 / 0.55);
-    --surface-2: rgb(255 255 255 / 0.72);
-    --shadow: 0 6px 24px rgb(80 40 140 / 0.1);
-    --header-bg: rgb(251 247 255 / 0.72);
-    --footer-tint: rgb(233 212 255 / 0.5);
-    --accent-text: #7c3aed;
-    --water-text: #0e8ea3;
-    --track: rgb(0 0 0 / 0.06);
-    --screen: #fff;
-    --blob-1: #f7d6ff;
-    --blob-2: #ffe6f3;
-    --blob-3: #d6e4ff;
-    --wall-1: #f7d6ff;
-    --wall-2: #e9d4ff;
-    --wall-3: #d6e4ff;
-    --wall-4: #ffe6f3;
-    --map-road: #ffffff;
-    --map-block: #ece7f3;
-    --map-lane: #f6f3fa;
-    --map-park: #d4ecd2;
-    --map-park-path: #bfe1bc;
-    --map-water: #a9d1f3;
-    --map-casing: rgb(40 20 80 / 0.18);
-    --map-walk: #32ade6;
-    --map-run: #ff9500;
-  }
+.theme-dark {
+  color-scheme: dark;
 }
 
-:root[data-theme="light"] {
+.theme-light {
   color-scheme: light;
-
-  --bg: #fbf7ff;
-  --bg-raised: #ffffff;
-  --text: #1d1233;
-  --text-2: rgb(29 18 51 / 0.7);
-  --text-3: rgb(29 18 51 / 0.62);
-  --hairline: rgb(76 40 130 / 0.12);
-  --glass: rgb(255 255 255 / 0.6);
-  --glass-border: rgb(255 255 255 / 0.8);
-  --surface: rgb(255 255 255 / 0.55);
-  --surface-2: rgb(255 255 255 / 0.72);
-  --shadow: 0 6px 24px rgb(80 40 140 / 0.1);
-  --header-bg: rgb(251 247 255 / 0.72);
-  --footer-tint: rgb(233 212 255 / 0.5);
-  --accent-text: #7c3aed;
-  --water-text: #0e8ea3;
-  --track: rgb(0 0 0 / 0.06);
-  --screen: #fff;
-  --blob-1: #f7d6ff;
-  --blob-2: #ffe6f3;
-  --blob-3: #d6e4ff;
-  --wall-1: #f7d6ff;
-  --wall-2: #e9d4ff;
-  --wall-3: #d6e4ff;
-  --wall-4: #ffe6f3;
-  --map-road: #ffffff;
-  --map-block: #ece7f3;
-  --map-lane: #f6f3fa;
-  --map-park: #d4ecd2;
-  --map-park-path: #bfe1bc;
-  --map-water: #a9d1f3;
-  --map-casing: rgb(40 20 80 / 0.18);
-  --map-walk: #32ade6;
-  --map-run: #ff9500;
 }
 
 *,
@@ -205,7 +189,8 @@ a {
 }
 
 ::selection {
-  background: rgb(191 90 242 / 0.45);
+  background: var(--lilas);
+  color: var(--encre);
 }
 
 .container {
@@ -215,19 +200,15 @@ a {
   padding-inline: var(--gutter);
 }
 
-.gradient-text {
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* The words of a title said in Piste. */
+.mark {
+  color: var(--minutes);
 }
 
 .glass {
   background: var(--glass);
   border: 0.5px solid var(--glass-border);
   border-radius: var(--radius-card);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
   box-shadow: var(--shadow);
 }
 
@@ -237,14 +218,15 @@ a {
   gap: 8px;
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-text);
 }
 
 .numeric {
-  font-family: var(--font-rounded);
   font-variant-numeric: tabular-nums;
+  /* Tabular digits widen DM Sans's punctuation too; its set 10 keeps it narrow. */
+  font-feature-settings: "ss10";
 }
 
 .visually-hidden {
