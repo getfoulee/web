@@ -1,5 +1,55 @@
 [
   {
+    "version": "1.78.0",
+    "date": "2026-12-29",
+    "highlights": {
+      "fr": [
+        {
+          "title": "Faire une pause.",
+          "text": "Une grippe, un voyage ? Dans le Bilan, « Faire une pause » gèle tes jours d'affilée. Pas de quota, pas de raison à donner. Ton premier objectif atteint y met fin."
+        },
+        {
+          "title": "Tes capteurs, sans montre.",
+          "text": "Jumelle une ceinture, un brassard ou des écouteurs cardio à ton iPhone : ta fréquence cardiaque s'affiche pendant ta sortie. Un capteur de foulée donne son allure, ta cadence et ta puissance : choisis-le dans Réglages › Ta montre › Capteurs."
+        },
+        {
+          "title": "Ton parcours dans Santé.",
+          "text": "Le tracé d'une sortie enregistrée par ton iPhone rejoint ta séance dans Santé."
+        },
+        {
+          "title": "Toutes les montres.",
+          "text": "Le détail d'une séance nomme la montre qui l'a enregistrée. Sur l'Apple Watch, un repère indique quand un capteur mesure ton cœur."
+        },
+        {
+          "title": "Suppression plus complète.",
+          "text": "Supprimer une séance de Foulée retire aussi de Santé les mesures que Foulée y a écrites, si tu l'autorises."
+        }
+      ],
+      "en": [
+        {
+          "title": "Take a break.",
+          "text": "The flu, a trip? In the Recap, \"Take a break\" freezes your streak. No quota, no reason to give. The first goal you reach ends it."
+        },
+        {
+          "title": "Your sensors, without a watch.",
+          "text": "Pair a heart-rate strap, armband or earphones with your iPhone: your heart rate shows during your outing. A foot pod gives its pace, your cadence and your power: choose it in Settings › Your watch › Sensors."
+        },
+        {
+          "title": "Your route in Health.",
+          "text": "The route of an outing recorded by your iPhone joins your workout in Health."
+        },
+        {
+          "title": "Every watch.",
+          "text": "A session's details name the watch that recorded it. On Apple Watch, a sign shows when a sensor measures your heart rate."
+        },
+        {
+          "title": "A fuller delete.",
+          "text": "Deleting a Foulée session also removes from Health the measures Foulée wrote there, if you allow it."
+        }
+      ]
+    }
+  },
+  {
     "version": "1.77.0",
     "date": "2026-12-28",
     "highlights": {
