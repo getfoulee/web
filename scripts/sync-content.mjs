@@ -1,6 +1,7 @@
-// Copies the app's documents that the site shows, and the Garmin watches it
-// supports, into src/content/, from a checkout of getfoulee/foulee
-// (`../foulee` by default, or the path given as the first argument). Links
+// Copies the app's documents that the site shows into src/content/, from a
+// checkout of getfoulee/foulee (`../foulee` by default, or the path given as
+// the first argument), and the watches the Garmin app supports, from one of
+// getfoulee/garmin (`../garmin`, or the second argument). Links
 // between the app's documents become the site's addresses. Also writes the
 // app's GitHub releases to src/content/releases.json, for the « Nouveautés »
 // and « What's new » pages (GH_TOKEN, when set, lifts the API's rate limit).
@@ -10,8 +11,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const app = process.argv[2] ?? "../foulee";
+const garmin = process.argv[3] ?? "../garmin";
 
-/** File in the app → copy in the site, with the links to rewrite. */
+/** File in its repository (the app's unless said) → copy in the site, with the links to rewrite. */
 const copies = [
   { from: "docs/privacy.md", to: "src/content/privacy.md", links: { "privacy.en.md": "/en/privacy" } },
   { from: "docs/privacy.en.md", to: "src/content/privacy.en.md", links: { "privacy.md": "/confidentialite" } },
@@ -25,7 +27,7 @@ const copies = [
     to: "src/content/faq-garmin.en.md",
     links: { "privacy.en.md": "/en/privacy", "faq-garmin.md": "/assistance/garmin" },
   },
-  { from: "FouleeConnectIQ/devices.json", to: "src/content/garmin-devices.json" },
+  { repository: garmin, from: "devices.json", to: "src/content/garmin-devices.json" },
 ];
 
 /** A file's text with LF line endings: a Windows checkout turns LF into CRLF. */
@@ -38,8 +40,8 @@ function update(to, text, from) {
   console.log(`${to} ← ${from}`);
 }
 
-for (const { from, to, links = {} } of copies) {
-  let text = read(join(app, from));
+for (const { repository = app, from, to, links = {} } of copies) {
+  let text = read(join(repository, from));
   for (const [link, address] of Object.entries(links)) {
     text = text.replaceAll(`](${link})`, `](${address})`);
   }
@@ -91,5 +93,8 @@ const releases = (await response.json())
   })
   .filter((release) => release.highlights.fr.length > 0)
   .sort((a, b) => b.date.localeCompare(a.date));
+
+// A token that sees the app's drafts gets a page full of them, and no version.
+if (releases.length === 0) throw new Error("GitHub releases: no published version in the answer");
 
 update("src/content/releases.json", `${JSON.stringify(releases, null, 2)}\n`, "getfoulee/foulee releases");
