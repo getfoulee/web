@@ -75,7 +75,8 @@ const { title, description } = Astro.props;
     font-size: 1.15rem;
   }
 
-  .prose :global(p),
+  /* A mockup's lines keep the sizes it draws them at. */
+  .prose :global(p:where(:not(.device *))),
   .prose :global(li) {
     font-size: 1.05rem;
   }
